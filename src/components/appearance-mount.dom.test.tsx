@@ -91,7 +91,7 @@ describe("AppearanceMount", () => {
     expect(loader.requests).toBe(1);
   });
 
-  it("closes the dialog when it asks to close, and keeps it mounted for the exit animation", async () => {
+  it("closes the dialog when it asks to close, and keeps it mounted for a second open", async () => {
     render(<AppearanceMount />);
     act(() => openAppearanceDialog());
     await dialog();

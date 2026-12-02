@@ -124,7 +124,9 @@ export function AppearanceDialog({
 }: AppearanceDialogProps) {
   const { theme, setTheme } = useTheme();
   const { palette, setPalette, resetPalette } = useAppearance();
-  // Focus stays on the Reset button while the radios change, so say what happened.
+  // Focus stays on the Reset button while the radios change, so say what happened. The text is
+  // cleared whenever a radio changes: a live region only speaks when its text changes, so a second
+  // Reset after a manual change would otherwise set the same string and stay silent.
   const [announcement, setAnnouncement] = useState("");
 
   const reset = () => {
@@ -201,7 +203,10 @@ export function AppearanceDialog({
                     name="appearance-theme"
                     value={option.value}
                     checked={theme === option.value}
-                    onSelect={() => setTheme(option.value)}
+                    onSelect={() => {
+                      setAnnouncement("");
+                      setTheme(option.value);
+                    }}
                     layout="row"
                   >
                     <span className="text-fg-muted">{option.icon}</span>
@@ -224,7 +229,10 @@ export function AppearanceDialog({
                     name="appearance-palette"
                     value={id}
                     checked={palette === id}
-                    onSelect={() => setPalette(id)}
+                    onSelect={() => {
+                      setAnnouncement("");
+                      setPalette(id);
+                    }}
                     layout="stack"
                   >
                     <PaletteSwatch id={id} theme={theme} />

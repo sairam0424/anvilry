@@ -144,13 +144,22 @@ describe("mobile navigation drawer", () => {
     return menuButton;
   }
 
-  it("shows an Appearance button next to the theme toggle", () => {
+  it("keeps its own theme toggle and puts the Appearance button right after it", () => {
     openDrawer();
 
     const drawer = screen.getByRole("dialog", { name: "Site navigation" });
-    expect(
-      drawer.querySelector('button[aria-label="Appearance"]'),
-    ).not.toBeNull();
+    // The icon row, in order: the two links, the drawer's own sun, then Appearance. The desktop
+    // header dropped its sun; the drawer keeps one so a phone visitor still has a one-tap theme switch.
+    const row = drawer.querySelector('a[aria-label="GitHub"]')?.parentElement;
+    const labels = Array.from(row?.querySelectorAll("a, button") ?? []).map(
+      (element) => element.getAttribute("aria-label"),
+    );
+    expect(labels).toEqual([
+      "GitHub",
+      "LinkedIn",
+      "Switch to light theme",
+      "Appearance",
+    ]);
   });
 
   it("closes the drawer, opens the dialog, and sends focus back to the menu button rather than the vanished drawer button", () => {

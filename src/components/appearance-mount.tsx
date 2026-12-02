@@ -50,7 +50,7 @@ class DialogLoadBoundary extends Component<
 /**
  * The one global mount for the Appearance dialog (rendered by Providers). Until the dialog has been
  * opened once it renders nothing and downloads nothing. After that it stays mounted, closed, so
- * Radix can play the exit animation and a second open is instant.
+ * a second open is instant (the chunk is loaded, and Radix hands focus back to the opener).
  */
 export function AppearanceMount() {
   const { open, everOpened } = useAppearanceDialogState();

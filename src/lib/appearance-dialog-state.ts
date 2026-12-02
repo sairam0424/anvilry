@@ -16,7 +16,7 @@ import { useSyncExternalStore } from "react";
 
 export type AppearanceDialogState = {
   readonly open: boolean;
-  /** True from the first open on, so the loaded dialog stays mounted for its exit animation. */
+  /** True from the first open on, so the loaded dialog stays mounted and a second open is instant. */
   readonly everOpened: boolean;
 };
 

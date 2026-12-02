@@ -244,6 +244,28 @@ describe("AppearanceDialog choices", () => {
     expect(status.textContent).toBe("");
   });
 
+  it("clears the reset message when a choice changes, so a second Reset is announced again", () => {
+    // A live region only speaks when its text changes: if the message stayed after a manual change,
+    // the second Reset would set the same string and a screen-reader user would hear nothing.
+    renderDialog();
+    const status = screen.getByRole("status");
+    const reset = () =>
+      fireEvent.click(
+        screen.getByRole("button", { name: "Reset to defaults" }),
+      );
+
+    reset();
+    expect(status.textContent).toMatch(/reset/i);
+
+    fireEvent.click(radio("Orchid"));
+    expect(status.textContent).toBe("");
+    reset();
+    expect(status.textContent).toMatch(/reset/i);
+
+    fireEvent.click(radio("Light"));
+    expect(status.textContent).toBe("");
+  });
+
   it("opens on the visitor's saved choices", () => {
     storage = createMemoryStorage({
       initial: {

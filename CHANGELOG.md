@@ -24,7 +24,7 @@ All notable changes to Anvilry are documented here. The format follows
   choice (the dialog's own code, a lazy chunk, is fetched from this site the first time it opens). The inline
   no-flash script in the root layout now comes from `src/lib/appearance-bootstrap.ts` and also applies the saved
   palette before first paint (about 270 bytes, one `try`/`catch`, only allowlisted ids are ever written to the
-  page). First-load JS of `/` grows by 3,179 B, from the code the page loads eagerly (the trigger buttons, the two small stores and the mount; the dialog and the command-palette entry load later) (969,134 B on a clean build of
+  page). First-load JS of `/` grows by 3,179 B, from the code the page loads eagerly (the trigger buttons, the dialog-open store and the mount; the dialog, the saved-choice store and the command-palette entry load later) (969,134 B on a clean build of
   the base commit, 972,313 B with the dialog; 15,687 B of headroom remain under the 988,000 B ceiling). The desktop header was
   already over-full on production, so it now has one Appearance button in place of the sun (Dark/Light is the dialog's
   first group; the mobile menu keeps its sun) and drops the duplicate Résumé icon (the text link stays); the page links sit
@@ -37,7 +37,7 @@ All notable changes to Anvilry are documented here. The format follows
   close button has no tooltip on purpose: Radix focuses it on open, a tooltip would open and swallow the first
   Escape press. `/privacy` names the new saved setting. Light-mode text selection now uses the page text colour
   (the old white-on-tint rule was about 1.6:1 in light), except in the chat image viewer, which is dark in both
-  themes and keeps white. The suite is 199 test files and 2989 tests (2987 pass, 2 skipped; 13 new files: palette
+  themes and keeps white. The suite is 199 test files and 2990 tests (2988 pass, 2 skipped; 13 new files: palette
   contrast, distinctness and cascade checks, the bootstrap script run in an isolated context, the stores, the
   dialog, the mount and its failure path, the four entry points, wiring guards, and a privacy guard that parses
   the source with the TypeScript compiler), and `e2e/appearance.spec.ts` adds 12 end-to-end tests (all pass on

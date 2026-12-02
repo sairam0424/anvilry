@@ -40,7 +40,7 @@ describe("appearance dialog state", () => {
     expect(result.current).toEqual({ open: true, everOpened: true });
   });
 
-  it("closes but stays marked as opened, so the mounted dialog can play its exit animation", () => {
+  it("closes but stays marked as opened, so the mounted dialog stays loaded for a second open", () => {
     const { result } = renderHook(() => useAppearanceDialogState());
     act(() => openAppearanceDialog());
 

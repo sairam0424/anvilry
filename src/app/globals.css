@@ -37,7 +37,7 @@
 
 /*
   Light theme override — applied via `document.documentElement.dataset.theme`
-  (src/lib/theme-context.tsx), toggled by <ThemeToggle> in site-nav.tsx/mobile-nav.tsx.
+  (src/lib/theme-context.tsx), set by the Appearance dialog and <ThemeToggle> in mobile-nav.tsx.
   Re-declares every custom property from :root above so @theme inline's Tailwind
   mapping needs zero utility-class changes anywhere else in the app.
 

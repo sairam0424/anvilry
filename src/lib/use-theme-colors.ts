@@ -51,10 +51,10 @@ function readThemeColors(): ThemeColors {
 
 /**
  * Resolves `--accent` / `--violet` / `--green` / `--amber` / `--graph-edge` into
- * plain hex strings, re-resolving whenever the site theme (dark/light, see
- * `useTheme()` in theme-context.tsx) changes — that's the only time these custom
- * properties' resolved values actually change, since `[data-theme="light"]`
- * re-declares them all in globals.css.
+ * plain hex strings, re-resolving whenever the site theme (dark/light, `useTheme()` in
+ * theme-context.tsx) or the accent palette (`useAppearance()` in appearance-context.tsx)
+ * changes — the only times these custom properties' resolved values change, since
+ * `[data-theme="light"]` and `[data-palette]` re-declare them in globals.css.
  *
  * Builds on top of `useTheme()`'s existing module-level external store rather than
  * inventing a separate subscription mechanism (no MutationObserver, no new store):

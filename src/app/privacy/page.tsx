@@ -61,7 +61,7 @@ export default function PrivacyPage() {
           </ProseP>
           <ProseList
             items={[
-              "Your theme choice (dark or light).",
+              "Your theme choice (dark or light) and your accent colour palette. The palette is saved only if you pick one other than the default, in the Appearance dialog.",
               "Your voice settings: whether the microphone and spoken replies are on, which engines and voice you picked, and whether the one-time voice introduction has been shown.",
               `The last ${F.recentCommandsKept} items you ran from the command palette (only their ids, never what you typed).`,
               "Whether you dismissed the hint about the other views, and which of four small discoveries you have triggered.",

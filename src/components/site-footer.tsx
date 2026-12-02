@@ -12,6 +12,7 @@ import {
   Substack,
 } from "@/components/icons";
 import { profile } from "@/lib/profile";
+import { AppearanceTrigger } from "@/components/appearance-trigger";
 import { useView } from "@/components/view-context";
 
 const VISIT_CACHE_KEY = "anvilry:visits:total";
@@ -246,6 +247,7 @@ export function SiteFooter() {
           <Link href="/privacy" className="transition-colors hover:text-accent">
             Privacy
           </Link>
+          <AppearanceTrigger variant="link" />
           <a
             href="/feed.xml"
             className="inline-flex items-center gap-1 transition-colors hover:text-accent"

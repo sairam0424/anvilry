@@ -527,3 +527,45 @@ body::before {
   display: none;
 }
 
+/* ── Appearance palettes ──────────────────────────────────────────────────────
+   Accent-led presets chosen in the Appearance dialog (src/components/appearance-dialog.tsx).
+   A palette overrides only the accent family, --accent and --accent-strong, in each mode;
+   surfaces, text and the categorical tokens (violet, green, amber, red) are untouched, so a
+   palette combines freely with light/dark and cannot lower body-text contrast. The attribute
+   goes on <html>: the saved choice is applied before first paint by the inline script built in
+   src/lib/appearance-bootstrap.ts, later changes by src/lib/appearance-context.tsx.
+
+   Every selector is explicit about the mode (":not([data-theme=light])" for dark, which has no
+   attribute on a first visit, and "[data-theme=light]" for light), so no rule relies on source
+   order. The default palette, cyan, normally sets NO attribute and is just :root and the light
+   block above; its rules here repeat those values only so a swatch element carrying
+   data-palette="cyan" shows cyan while the page is on another palette. appearance-palettes.test.ts
+   parses this file: it checks that cyan equals the base tokens and that every pair clears
+   4.5:1 on all three surfaces in both modes, so a retune cannot slip below the floor.
+
+   Not themed by a palette, by design: the social/OG images, favicon, manifest and browser
+   theme-color, the mascots and the 3D voice orb canvas (hard-coded cyan in
+   components/chat/voice-orb-*.tsx) keep the default brand look. Known leftover, not by design:
+   the "Essay" badge (components/platform-badge.tsx) is hard-coded cyan. The header orb is plain
+   CSS on var(--accent), so it DOES follow the palette. */
+[data-palette="cyan"]:not([data-theme="light"]) { --accent: #38e1ff; --accent-strong: #0fb8db; }
+[data-palette="cyan"][data-theme="light"] { --accent: #0e7490; --accent-strong: #0b5b73; }
+
+[data-palette="azure"]:not([data-theme="light"]) { --accent: #2ab8ff; --accent-strong: #0a9be0; }
+[data-palette="azure"][data-theme="light"] { --accent: #115fb0; --accent-strong: #0b4a8c; }
+
+[data-palette="orchid"]:not([data-theme="light"]) { --accent: #fe9fe4; --accent-strong: #e07dc5; }
+[data-palette="orchid"][data-theme="light"] { --accent: #8e2a8a; --accent-strong: #6f1d6c; }
+
+/* Selected text on the light theme: the rule above forces white on an accent-tinted highlight,
+   which is 9.9:1 in dark but about 1.6:1 in light. Light selections use the page text colour. */
+[data-theme="light"] ::selection {
+  color: var(--fg);
+}
+
+/* The one surface that stays dark in both themes (the chat image viewer, bg-black/85 with white
+   text) keeps white selected text in light mode too; the rule above would make it near-black. */
+[data-theme="light"] .on-dark-surface ::selection {
+  color: #fff;
+}
+

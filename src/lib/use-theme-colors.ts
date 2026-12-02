@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
+import { useAppearance } from "@/lib/appearance-context";
 import { useTheme } from "@/lib/theme-context";
 
 /**
@@ -73,10 +74,13 @@ function readThemeColors(): ThemeColors {
  */
 export function useThemeColors(): ThemeColors {
   const { theme } = useTheme();
-  // `theme` isn't read inside the callback — it's a deliberate memo key: the
-  // callback reads `document.documentElement`'s COMPUTED style (an external,
-  // mutable value theme-context.tsx's `apply()` just changed), and `theme` is the
-  // one React-visible signal that tells us that external value is now stale.
+  const { palette } = useAppearance();
+  // `theme` and `palette` aren't read inside the callback — they are deliberate memo keys: the
+  // callback reads `document.documentElement`'s COMPUTED style (an external, mutable value that
+  // theme-context.tsx's and appearance-context.tsx's `apply()` just changed), and these are the
+  // React-visible signals that tell us that external value is now stale. Both stores write their
+  // attribute on <html> before they notify, so even a synchronous subscriber would see the new
+  // colours (React itself re-renders only after the write returns).
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  return useMemo(() => readThemeColors(), [theme]);
+  return useMemo(() => readThemeColors(), [theme, palette]);
 }

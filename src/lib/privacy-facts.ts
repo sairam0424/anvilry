@@ -27,5 +27,5 @@ export const PRIVACY_FACTS = {
   /** The audio cap for private transcription, in bytes (src/app/api/transcribe/route.ts). */
   transcribeMaxMegabytes: 5,
   /** Last edit of the privacy text. */
-  lastUpdated: "1 November 2026",
+  lastUpdated: "2 December 2026",
 } as const;

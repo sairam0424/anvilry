@@ -7,6 +7,7 @@ import { Menu, X } from "lucide-react";
 import { Github, Linkedin } from "@/components/icons";
 import { profile } from "@/lib/profile";
 import { Tooltip } from "@/components/ui/tooltip";
+import { AppearanceTrigger } from "@/components/appearance-trigger";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { ViewSwitcher } from "@/components/view-switcher";
 
@@ -157,6 +158,14 @@ export function MobileNav({ links }: { links: NavLink[] }) {
                 <div className="[&>button]:rounded-lg [&>button]:p-3 [&>button:hover]:bg-bg-elevated">
                   <ThemeToggle size={20} />
                 </div>
+                {/* Opens the Appearance dialog (accent palette). The drawer closes first and
+                    focus goes back to the menu button when the dialog closes. */}
+                <AppearanceTrigger
+                  variant="icon"
+                  size={20}
+                  onOpen={() => setOpen(false)}
+                  getOpener={() => triggerRef.current}
+                />
               </div>
             </div>
           </>,

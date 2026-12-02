@@ -4,7 +4,7 @@ All notable changes to Anvilry are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [3.19.0] — 2026-12-02
 
 - **Appearance: pick an accent colour, and light or dark, from one dialog.** A new Appearance dialog (opened from
   a palette button in the desktop header, the command palette's "Appearance…" entry, the mobile menu and the
@@ -41,7 +41,7 @@ All notable changes to Anvilry are documented here. The format follows
   contrast, distinctness and cascade checks, the bootstrap script run in an isolated context, the stores, the
   dialog, the mount and its failure path, the four entry points, wiring guards, and a privacy guard that parses
   the source with the TypeScript compiler), and `e2e/appearance.spec.ts` adds 12 end-to-end tests (all pass on
-  Chromium; the `mobile-safari` project needs WebKit, which was not installed where they were run).
+  Chromium; CI also runs them on the `mobile-safari` project, where the two desktop-header tests skip by design).
 
 - **MCP: an unknown tool is now a JSON-RPC error.** A single `tools/call` that names a tool the server does not
   have answers `-32602` with `Unknown tool: <name>` (HTTP 200, the request's `id` echoed, the name cut at 64

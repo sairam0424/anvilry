@@ -10,8 +10,8 @@ import { Tooltip } from "@/components/ui/tooltip";
  * active, and `aria-label` names the action the click will perform — matching the
  * pattern used by mic-button.tsx / read-aloud-button.tsx for state-dependent labels.
  *
- * `size` mirrors how site-nav.tsx (18px) and mobile-nav.tsx's drawer (20px) size
- * the adjacent GitHub/LinkedIn icons, so the toggle matches whichever row it's in.
+ * `size` mirrors how mobile-nav.tsx's drawer (20px) sizes the adjacent GitHub/LinkedIn
+ * icons; the desktop header has no sun now (its Appearance button opens the dialog).
  */
 export function ThemeToggle({ size = 18 }: { size?: number }) {
   const { theme, toggleTheme } = useTheme();

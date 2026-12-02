@@ -7,6 +7,7 @@ import { Menu, X } from "lucide-react";
 import { Github, Linkedin } from "@/components/icons";
 import { profile } from "@/lib/profile";
 import { Tooltip } from "@/components/ui/tooltip";
+import { AppearanceTrigger } from "@/components/appearance-trigger";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { ViewSwitcher } from "@/components/view-switcher";
 
@@ -149,14 +150,22 @@ export function MobileNav({ links }: { links: NavLink[] }) {
                     <Linkedin size={20} />
                   </a>
                 </Tooltip>
-                {/* ThemeToggle's own button (theme-toggle.tsx) isn't padded — it's shared
-                    with the 18px desktop nav row where a bigger hit target isn't needed.
+                {/* ThemeToggle's own button (theme-toggle.tsx) isn't padded — it is a bare
+                    icon button (the desktop header no longer uses it).
                     Padding is added here, scoped to just this drawer instance, via an
                     arbitrary child-selector variant so the real <button> box (not just a
                     visual wrapper) grows to match the GitHub/LinkedIn targets above. */}
                 <div className="[&>button]:rounded-lg [&>button]:p-3 [&>button:hover]:bg-bg-elevated">
                   <ThemeToggle size={20} />
                 </div>
+                {/* Opens the Appearance dialog (accent palette). The drawer closes first and
+                    focus goes back to the menu button when the dialog closes. */}
+                <AppearanceTrigger
+                  variant="icon"
+                  size={20}
+                  onOpen={() => setOpen(false)}
+                  getOpener={() => triggerRef.current}
+                />
               </div>
             </div>
           </>,

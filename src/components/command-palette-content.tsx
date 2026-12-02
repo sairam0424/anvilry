@@ -41,6 +41,7 @@ import {
   Sparkles,
   CalendarDays,
   GitBranch,
+  Palette,
 } from "lucide-react";
 import {
   Github,
@@ -54,6 +55,7 @@ import { profile, resumeVariants } from "@/lib/profile";
 import { unlockAll, DISCOVERY_TOTAL } from "@/lib/discovery-store";
 import { allProjects, allWork } from "@/lib/content";
 import { useView, setPendingChatQuery } from "@/components/view-context";
+import { openAppearanceDialog } from "@/lib/appearance-dialog-state";
 import { useVoiceSettings } from "@/lib/voice-settings-context";
 import { openTalkMode } from "@/components/chat/talk-overlay-store";
 import { isVoiceViewActive } from "@/components/chat/voice-surface-mutex";
@@ -380,6 +382,22 @@ export function CommandPaletteContent({
       icon: <Plug size={16} />,
       run: () => go("/mcp"),
       keywords: "ai agent model context protocol tools api",
+    },
+    {
+      id: "appearance",
+      label: "Appearance…",
+      hint: "theme and accent colour",
+      icon: <Palette size={16} />,
+      run: () => {
+        setOpen(false);
+        // The dialog is mounted once, globally (appearance-mount.tsx); focus returns to the
+        // palette's own trigger when it closes, as for the voice dialogs below.
+        openAppearanceDialog(triggerRef.current);
+      },
+      keywords:
+        "appearance theme colour color palette accent dark light customise customize look",
+      value:
+        "Appearance theme colour color palette accent dark light customise customize look",
     },
   ];
 

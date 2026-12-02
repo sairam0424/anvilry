@@ -4,6 +4,54 @@ All notable changes to Anvilry are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.19.0] — 2026-12-02
+
+- **Appearance: pick an accent colour, and light or dark, from one dialog.** A new Appearance dialog (opened from
+  a palette button in the desktop header, the command palette's "Appearance…" entry, the mobile menu and the
+  footer) lets a visitor choose Dark or Light
+  and one of three accent palettes: Cyan (today's look, the default), Azure and Orchid. A palette changes only the
+  accent family (`--accent` and `--accent-strong`, in each mode), so links, focus rings, highlights and the 3D
+  graph follow it while text, backgrounds and the four categorical colours (violet, green, amber, red) stay
+  exactly as they were. The colours live in `src/app/globals.css` (one `[data-palette="…"]` rule per palette and
+  mode); `src/lib/appearance-palettes.test.ts` parses that file, rule nesting included (a palette rule moved into
+  `@layer` or `@media` fails), and fails if any accent or accent-strong colour drops below 4.5:1 on the three
+  surfaces in either mode, if an accent comes within a perceptual distance of 12 of violet, green, amber or red,
+  if two palettes' accents come within 8 of each other, or if selected text on the accent-tinted highlight (read
+  from the `::selection` rules) drops below 4.5:1. The choice is one new `localStorage` key, `anvilry:appearance`
+  (`{"palette":"azure"}`), written only for a non-default palette, so a visitor who never opens the dialog sees
+  the same colours as before; the theme keeps its own key, `anvilry:theme`, and "Reset to defaults" writes it only
+  when it really changes the theme. No cookie, no URL parameter, no cross-tab sync and no request that carries the
+  choice (the dialog's own code, a lazy chunk, is fetched from this site the first time it opens). The inline
+  no-flash script in the root layout now comes from `src/lib/appearance-bootstrap.ts` and also applies the saved
+  palette before first paint (about 270 bytes, one `try`/`catch`, only allowlisted ids are ever written to the
+  page). First-load JS of `/` grows by 3,179 B, from the code the page loads eagerly (the trigger buttons, the dialog-open store and the mount; the dialog, the saved-choice store and the command-palette entry load later) (969,134 B on a clean build of
+  the base commit, 972,313 B with the dialog; 15,687 B of headroom remain under the 988,000 B ceiling). The desktop header was
+  already over-full on production, so it now has one Appearance button in place of the sun (Dark/Light is the dialog's
+  first group; the mobile menu keeps its sun) and drops the duplicate Résumé icon (the text link stays); the page links sit
+  16 px apart, the orb keeps its 44 px tap target and nothing overflows the nav padding, even with production's Writing link (CLAUDE.md, "Appearance"). If the
+  dialog's chunk fails to load (a tab left open across a deploy, a dropped connection) the dialog does not open
+  and the page keeps working, instead of reaching the global error screen. Focus is drawn as an outline, which
+  survives Windows High Contrast, the swatches keep their colours there, and "Reset to defaults" is announced to
+  screen readers. The social images, favicon, manifest, browser theme colour, mascots and the 3D voice orb keep the
+  default look, and the "Essay" badge is still hard-coded cyan; the header orb follows the palette. The dialog's
+  close button has no tooltip on purpose: Radix focuses it on open, a tooltip would open and swallow the first
+  Escape press. `/privacy` names the new saved setting. Light-mode text selection now uses the page text colour
+  (the old white-on-tint rule was about 1.6:1 in light), except in the chat image viewer, which is dark in both
+  themes and keeps white. The suite is 199 test files and 2990 tests (2988 pass, 2 skipped; 13 new files: palette
+  contrast, distinctness and cascade checks, the bootstrap script run in an isolated context, the stores, the
+  dialog, the mount and its failure path, the four entry points, wiring guards, and a privacy guard that parses
+  the source with the TypeScript compiler), and `e2e/appearance.spec.ts` adds 12 end-to-end tests (all pass on
+  Chromium; CI also runs them on the `mobile-safari` project, where the two desktop-header tests skip by design).
+
+- **MCP: an unknown tool is now a JSON-RPC error.** A single `tools/call` that names a tool the server does not
+  have answers `-32602` with `Unknown tool: <name>` (HTTP 200, the request's `id` echoed, the name cut at 64
+  characters and kept well-formed), as the protocol specifies. It used to answer a result with `isError: true` and
+  the text `MCP error -32602: Tool <name> not found`. Inside a batch the answer is unchanged (this wrapper can
+  only reject a batch as a whole, which would discard the other members' results), and a notification still gets
+  its empty 202. Arguments that a tool that exists rejects stay a tool result with `isError: true`, where the
+  2025-11-25 spec puts a tool's input validation. The OpenAPI description of the MCP endpoint (`/openapi.json`)
+  says so. The suite is 186 test files and 2745 tests (2743 pass, 2 skipped).
+
 ## [3.18.1] — 2026-11-02
 
 - **Security: `zod` 3.25.76 to 4.6.7 (GHSA-mrhx-c7xc-m3w5).** Before zod 4.6.6 an array was validated element by

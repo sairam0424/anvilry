@@ -21,6 +21,7 @@ import {
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { profile } from "@/lib/profile";
+import { APPEARANCE_BOOTSTRAP_SCRIPT } from "@/lib/appearance-bootstrap";
 import { hasNotes, hasArticles } from "@/lib/content";
 import { getDiscoveryBadgesEnabled } from "@/lib/flags";
 import { OpenToWorkBanner } from "@/components/open-to-work-banner";
@@ -117,12 +118,11 @@ export default async function RootLayout({
             `<html>` never carries `data-theme` as a React prop, so this imperative
             write can never cause a hydration diff (same reasoning as
             commitViewChange() imperatively setting `data-view-dir` today). See
-            src/lib/theme-context.tsx for the persisted store this mirrors. */}
+            src/lib/theme-context.tsx for the persisted store this mirrors. The same
+            script also applies a saved accent palette (`data-palette`); it is built in
+            src/lib/appearance-bootstrap.ts from the constants both stores use. */}
         <script
-          dangerouslySetInnerHTML={{
-            __html:
-              '(function(){try{var t=localStorage.getItem("anvilry:theme");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;}}catch(e){}})();',
-          }}
+          dangerouslySetInnerHTML={{ __html: APPEARANCE_BOOTSTRAP_SCRIPT }}
         />
         <PersonJsonLd />
         <OrganizationJsonLd />

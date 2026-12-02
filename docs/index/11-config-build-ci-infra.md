@@ -181,7 +181,7 @@ in the `ci`, `claims-integrity-autocommit` and `e2e` jobs (`.github/workflows/ci
 
 **Node version is pinned three ways, and the pin is load-bearing.** `package.json:5-7` declares
 `engines: { node: ">=22 <23" }`, `.nvmrc:1` is `22` and every `setup-node` step in `ci.yml` uses `node-version: 22`
-(`:29`, `:113`, `:160`, `:235`) — deliberately a *ceiling*, not just a floor. `CHANGELOG.md:1162-1165` records the
+(`:29`, `:113`, `:160`, `:235`) — deliberately a *ceiling*, not just a floor. `CHANGELOG.md:1199-1202` records the
 failure that motivated it: a contributor on Node 26 saw **9 failing tests and a red `pnpm build` with no explanation**,
 because Node 26 exposes a native `localStorage` global (unavailable without `--localstorage-file`) that collides with
 vitest's happy-dom global injection. Widening the range re-opens that trap. Limits: `engines` **warns rather than
@@ -277,7 +277,7 @@ All defined in `next.config.ts`. `securityHeaders` (`next.config.ts:121-147`) ha
 
 **`worker-src` outlived the package it was written for.** The directive was added for an R3F
 `@react-three/offscreen` worker/`OffscreenCanvas` offload that **never existed in `src/`** — that package was
-declared but imported nowhere, and it was **removed from `package.json` in v3.5.0** (`CHANGELOG.md:1181-1185`). The
+declared but imported nowhere, and it was **removed from `package.json` in v3.5.0** (`CHANGELOG.md:1218-1222`). The
 directive itself is still correct and still needed, but for a different reason than the one it was written for:
 `'self'` is what lets pdf.js start its worker. `blob:` is the residue — a repo-wide grep finds **no
 `new Worker(` and no `OffscreenCanvas` anywhere under `src/`**, and the only `URL.createObjectURL` call sites are
@@ -326,7 +326,7 @@ grep of every `process.env.*` read under `src/`. "Required?" reflects what the c
 | `BEDROCK_SECRET_ACCESS_KEY` | Yes for chat | `src/lib/llm.ts:273` | Bedrock creds | Same base64/raw handling |
 | `BEDROCK_SESSION_TOKEN` | No | `src/lib/llm.ts:274-275` | Temporary STS creds only | `.env.example:15` |
 | `BEDROCK_REGION` | No (default `us-east-1`) | `src/lib/llm.ts:280` | Bedrock region | **Use this, never `AWS_REGION`** — see the corruption note below |
-| `AWS_REGION` | No | `src/lib/llm.ts:280` (2nd fallback); `src/instrumentation.ts:43` (region label) | Legacy region fallback | **CORRUPTION:** `AWS_REGION` is a reserved var on Vercel/Lambda and was observed in production as `"s-east-1"` — the leading `u` stripped (`.env.example:16-18`; `CLAUDE.md:442`, "Critical gotcha"). Resolution order is `BEDROCK_REGION \|\| AWS_REGION \|\| "us-east-1"`, so a corrupted `AWS_REGION` is only reached when `BEDROCK_REGION` is unset. **`.env.example:20` nonetheless sets `AWS_REGION=us-east-1` uncommented**, directly under its own warning |
+| `AWS_REGION` | No | `src/lib/llm.ts:280` (2nd fallback); `src/instrumentation.ts:43` (region label) | Legacy region fallback | **CORRUPTION:** `AWS_REGION` is a reserved var on Vercel/Lambda and was observed in production as `"s-east-1"` — the leading `u` stripped (`.env.example:16-18`; `CLAUDE.md:453`, "Critical gotcha"). Resolution order is `BEDROCK_REGION \|\| AWS_REGION \|\| "us-east-1"`, so a corrupted `AWS_REGION` is only reached when `BEDROCK_REGION` is unset. **`.env.example:20` nonetheless sets `AWS_REGION=us-east-1` uncommented**, directly under its own warning |
 | `ANTHROPIC_API_KEY` | Only when `LLM_PROVIDER=anthropic` | `src/lib/llm.ts:290` | Direct Anthropic API key | `.env.example:24` (commented) |
 | `UPSTASH_REDIS_REST_URL` | No | `src/lib/redis.ts:26`; `scripts/replay-trace.mjs:27` | Redis singleton for rate-limit + FAQ cache + telemetry + admin | **Fails open:** unset → limiter is a no-op and chat still works (`.env.example:48-50`). `src/lib/rate-limit.ts:62` logs a warning when unset *and* `NODE_ENV === "production"`. Rate limiting is **three independent sliding-window buckets** — `chat` (`/api/chat`), `voice` (`/api/tts`, `/api/tts-google`, `/api/transcribe`), `beacon` (`/api/error`) — each 8 requests / 60 s per IP with its own prefix `anvilry:chat` / `anvilry:voice` / `anvilry:beacon` (`src/lib/rate-limit.ts:19-29`), so TTS traffic cannot 429 the user's chat. `.env.example:47` (and the production warning at `rate-limit.ts:64-66`) name only `/api/chat`, `/api/tts` and `/api/transcribe`, omitting `/api/tts-google` and `/api/error` |
 | `UPSTASH_REDIS_REST_TOKEN` | No | `src/lib/redis.ts:27`; `scripts/replay-trace.mjs:28` | Redis auth | Both must be set together; `replay-trace.mjs:30-37` hard-exits(1) if either is missing |
@@ -342,7 +342,7 @@ grep of every `process.env.*` read under `src/`. "Required?" reflects what the c
 | `FLAGS_SECRET` | Required iff `FLAG_DRIVER=vercel` | `src/lib/flags.ts:51` (presence only, logged) | Signs Flags SDK override cookies | Presence-checked, never used directly outside the log line (`.env.example:243-245`) |
 | `FLAGS` | No | `src/instrumentation.ts:50` (presence only) | The **Vercel Flags SDK's own** connection string (not a project concept) | Undocumented in `.env.example`; only surfaced as `flags_sdk_configured` in the `[config]` cold-start log |
 | `EXTENDED_THINKING` | No (default on) | `src/app/api/chat/route.ts:287` | Server-side toggle; `"false"` disables extended thinking and also stops an exact-tier FAQ-cache hit from replaying its stored reasoning summary (`src/app/api/chat/route.ts:313-315`) | Undocumented in `.env.example`. Distinct from the client-side `NEXT_PUBLIC_EXTENDED_THINKING` |
-| `NEXT_PUBLIC_BUILD_YEAR` | Set by build | written `next.config.ts:159`; read `src/components/site-footer.tsx:240` (`?? "2026"`) | Stable footer copyright year | Exists because under `cacheComponents`, `new Date()` during render fails the prerender and cannot be deferred with `instant = false` (`next.config.ts:153-158`) |
+| `NEXT_PUBLIC_BUILD_YEAR` | Set by build | written `next.config.ts:159`; read `src/components/site-footer.tsx:241` (`?? "2026"`) | Stable footer copyright year | Exists because under `cacheComponents`, `new Date()` during render fails the prerender and cannot be deferred with `instant = false` (`next.config.ts:153-158`) |
 | `NEXT_PUBLIC_DISCOVERY_BADGES` | No (default off) | `src/lib/flags.ts:58,65` | ★ N/4 discovery badge | The only flag routed through the two-driver resolver |
 | `NEXT_PUBLIC_ARTICLES_ENABLED` | No (**default TRUE**) | `src/lib/writing-flags.ts:20` | `/articles` route + nav + sitemap + RSS | Inverted polarity: `!== "false"` |
 | `NEXT_PUBLIC_NOTES_ENABLED` | No (default false in a default build and in GitHub CI; on in the Vercel build environment: observed, not in the repository, see 10 UNVERIFIED) | `src/lib/writing-flags.ts:22`; data-layer gate `src/lib/content.ts:66` (`allNotes = NOTES_ENABLED ? publishedNotes : []`, import at `:15`) | `/notes` section | `=== "true"` opt-in. **Hidden at the data layer, not only in the UI:** with the flag off, `allNotes` is empty for every consumer — llms.txt, the feed, MCP, the chat corpus and the `.md` handlers — so nothing can publish a note the `/notes` pages would 404. Only the `/notes` route files read `publishedNotes` (`content.ts:60`), because `cacheComponents` needs `generateStaticParams` to return at least one entry even while the section is dark |
@@ -364,16 +364,16 @@ grep of every `process.env.*` read under `src/`. "Required?" reflects what the c
 | `NEXT_PUBLIC_INK_TRANSITION` | No (default off) | `src/components/view-context.tsx:125` | Opt-in WebGL2 ink-bleed on view switch; the default is the plain View Transitions crossfade (`src/components/view-context.tsx:120-124`) | `prefers-reduced-motion` short-circuits before either path and swaps the view instantly (`src/components/view-context.tsx:106-117`) |
 | `NEXT_PUBLIC_SKILL_TREE` | No (default off) | `src/components/game/game-view.tsx:57` | SVG RPG skill tree in the Play view | — |
 | `NEXT_PUBLIC_404_ORB` | No (default off) | `src/app/not-found.tsx:46` | Distressed orb on the 404 page | — |
-| `NEXT_PUBLIC_VISITOR_COUNTER` | No (default off) | `src/components/site-footer.tsx:119` | Footer visitor-count badge | Requires both Upstash vars (`.env.example:189-190`) |
+| `NEXT_PUBLIC_VISITOR_COUNTER` | No (default off) | `src/components/site-footer.tsx:120` | Footer visitor-count badge | Requires both Upstash vars (`.env.example:189-190`) |
 | `NEXT_PUBLIC_VOICE_TEST_AUDIO` | No (default off) | `src/components/chat/talk-mode.tsx:494` | "🔊 Test audio" button (dev/QA only) | — |
-| `NEXT_PUBLIC_RESUME_VARIANTS` | No (default off) | `src/app/resume/page.tsx:29`; `src/components/home/resume-view.tsx:46`; `src/components/command-palette-content.tsx:365`; `src/components/game/terminal/commands.ts:297` | Show every `resumeVariants` entry vs only `resumeVariants[0]` | **Undocumented in `.env.example`** despite 4 call sites. Currently a **no-op in effect**: `resumeVariants` has a single entry (`src/lib/profile.ts:139-145`), so "all" and "first" are the same list |
+| `NEXT_PUBLIC_RESUME_VARIANTS` | No (default off) | `src/app/resume/page.tsx:29`; `src/components/home/resume-view.tsx:46`; `src/components/command-palette-content.tsx:367`; `src/components/game/terminal/commands.ts:297` | Show every `resumeVariants` entry vs only `resumeVariants[0]` | **Undocumented in `.env.example`** despite 4 call sites. Currently a **no-op in effect**: `resumeVariants` has a single entry (`src/lib/profile.ts:139-145`), so "all" and "first" are the same list |
 | `NEXT_PUBLIC_HERO_MODE` | No | `src/components/home/hero.tsx:26`; `src/components/hero-avatar/index.tsx:50` | Selects hero treatment (`"avatar"` puts the 1.05 MB GLB on the hero path; `"mascot"` renders the drawn page-mascot head, `src/components/home/hero-mascot.tsx`) | Documented in `.env.example:199-201`; referenced by `src/lib/avatar-glb.test.ts:18-20` |
 | `NEXT_PUBLIC_AVATAR_POSITION` | No (default `hero-side`) | `src/components/hero-avatar/index.tsx:51` | Avatar placement | Documented in `.env.example:202` |
 | `NEXT_PUBLIC_ABOUT_MASCOT` | No (default off) | `src/lib/mascot-flags.ts:11` | About portrait beside the intro (`src/app/about/page.tsx`); only the exact string `"true"` enables it | Documented in `.env.example:203` |
 | `NEXT_PUBLIC_404_MASCOT` | No (default on) | `src/lib/mascot-flags.ts:16` | Rotating thirteen-character 404 mascot (`src/components/mascot/not-found-mascot.tsx`); only the exact string `"false"` removes it | Documented in `.env.example:204` |
-| `NEXT_PUBLIC_GRAPH_PHYSICS` | No (default off) | `src/components/hero-graph/index.tsx:10` | `"true"` swaps the lazy hero-graph chunk from `./scene` to `./scene-physics`'s `HeroGraphScenePhysics` (`src/components/hero-graph/index.tsx:18-23`) | **Not Rapier physics — and there is no longer a Rapier dependency at all.** `scene-physics.tsx` wraps `HeroGraphInner` in a `<group>` and *sets* `position.x/y/z` from `Math.sin`/`Math.cos(clock.elapsedTime)` each `useFrame` (`src/components/hero-graph/scene-physics.tsx:37-45`); its own header says "No RigidBody / Rapier needed for this effect" (`:10-16`). `@react-three/rapier` was declared but imported nowhere; **removed from `package.json` in v3.5.0** (`CHANGELOG.md:1181-1185`) — measured impact 3 packages removed, 0 added, and `@dimforge/rapier3d-compat` 0.19.2 → 0.12.0, correct because `@types/three` was its only remaining consumer. Neither package appears in the current dependency set; both are documented as deleted in [13 § Removed in v3.5.0](./13-dependencies-and-versions.md#removed-in-v350) — a count-free anchor, deliberately, because the earlier link embedded the prod-dependency count and died the moment that count moved. The call-site comment (`src/components/hero-graph/index.tsx:13-17`) is now accurate: it says "a drift variant is loaded instead of the static scene", "despite the flag name, there is no physics engine involved", and that `@react-three/rapier` "was declared in package.json but imported nowhere, and was removed in v3.5.0". Only the flag name and the filename remain historical (the stale comment was corrected in v3.5.0, `CHANGELOG.md:1144-1146`). Undocumented in `.env.example` (listed in `ARCHITECTURE.md:110`) |
+| `NEXT_PUBLIC_GRAPH_PHYSICS` | No (default off) | `src/components/hero-graph/index.tsx:10` | `"true"` swaps the lazy hero-graph chunk from `./scene` to `./scene-physics`'s `HeroGraphScenePhysics` (`src/components/hero-graph/index.tsx:18-23`) | **Not Rapier physics — and there is no longer a Rapier dependency at all.** `scene-physics.tsx` wraps `HeroGraphInner` in a `<group>` and *sets* `position.x/y/z` from `Math.sin`/`Math.cos(clock.elapsedTime)` each `useFrame` (`src/components/hero-graph/scene-physics.tsx:37-45`); its own header says "No RigidBody / Rapier needed for this effect" (`:10-16`). `@react-three/rapier` was declared but imported nowhere; **removed from `package.json` in v3.5.0** (`CHANGELOG.md:1218-1222`) — measured impact 3 packages removed, 0 added, and `@dimforge/rapier3d-compat` 0.19.2 → 0.12.0, correct because `@types/three` was its only remaining consumer. Neither package appears in the current dependency set; both are documented as deleted in [13 § Removed in v3.5.0](./13-dependencies-and-versions.md#removed-in-v350) — a count-free anchor, deliberately, because the earlier link embedded the prod-dependency count and died the moment that count moved. The call-site comment (`src/components/hero-graph/index.tsx:13-17`) is now accurate: it says "a drift variant is loaded instead of the static scene", "despite the flag name, there is no physics engine involved", and that `@react-three/rapier` "was declared in package.json but imported nowhere, and was removed in v3.5.0". Only the flag name and the filename remain historical (the stale comment was corrected in v3.5.0, `CHANGELOG.md:1181-1183`). Undocumented in `.env.example` (listed in `ARCHITECTURE.md:110`) |
 | `NEXT_PUBLIC_MULTIMODAL_ATTACHMENTS` | No (default off) | `src/components/chat/chat-view.tsx:259` | Image/file attachments in chat | Undocumented in `.env.example` |
-| `NEXT_PUBLIC_PDF_ATTACHMENTS` | No (default off) | `src/components/chat/file-picker-button.tsx:7` | PDF attachments (client-side `pdfjs-dist` parse) | Undocumented in `.env.example`. This is the code path the v3.4.2 `pdfjs-dist` advisory was reachable through (`CHANGELOG.md:1196-1198`), and the only thing on the site that starts a Web Worker — so it is what `worker-src 'self'` actually covers |
+| `NEXT_PUBLIC_PDF_ATTACHMENTS` | No (default off) | `src/components/chat/file-picker-button.tsx:7` | PDF attachments (client-side `pdfjs-dist` parse) | Undocumented in `.env.example`. This is the code path the v3.4.2 `pdfjs-dist` advisory was reachable through (`CHANGELOG.md:1233-1235`), and the only thing on the site that starts a Web Worker — so it is what `worker-src 'self'` actually covers |
 | `NEXT_PUBLIC_EXTENDED_THINKING` | No (default on) | `src/components/chat/chat-messages.tsx:165` | Client-side thinking-block rendering (`!== "false"`) | Undocumented in `.env.example` |
 | `VERCEL` | Platform | `next.config.ts:84` | Set only by Vercel's own infrastructure (Preview and Production); gates `upgrade-insecure-requests` in the CSP | Never set by `next dev` or `next start`, even in production mode — this is what keeps local WebKit/Playwright `mobile-safari` runs working (see the CSP table) |
 | `VERCEL_URL` | Platform | `src/app/api/chat/route.ts:40-41`; `cron/{eval:105-106, github-sync:32-33, seo-audit:20-21}`; `src/lib/health-expectations.ts:56` | Self-referential base URL | Set by Vercel; absent locally. **`cron/health-check` never reads it directly** — it resolves its base through `probeBase()` (`src/app/api/cron/health-check/route.ts:155`), where `VERCEL_URL` is only the *fallback* (`src/lib/health-expectations.ts:56`). `VERCEL_URL` is the per-deployment host, which is SSO-protected on this project; `src/lib/health-expectations.test.ts:140-145` asserts the route never reads `process.env.VERCEL_URL` directly |
@@ -522,7 +522,7 @@ Three `ignore` entries on the npm ecosystem, each with a recorded root cause:
   `@babel/eslint-parser` lacks `ScopeManager#addGlobals`. Re-check trigger: `jsx-eslint/eslint-plugin-react#4022`
   (`:95-101`).
 
-**Gotcha:** `CHANGELOG.md:1236-1237` records that Dependabot reads `dependabot.yml` from the **default branch
+**Gotcha:** `CHANGELOG.md:1273-1274` records that Dependabot reads `dependabot.yml` from the **default branch
 only**, so these ignores were inert while they lived on `develop`.
 
 **CodeRabbit** (`.coderabbit.yaml`): `quiet` profile, auto-review only when the PR base is `^develop$`
@@ -535,8 +535,8 @@ it — `gitleaks.yml`'s header records it "currently lives only on develop" (`gi
 
 **`package.json` has no `pnpm` field at all.** Every setting group lives in `pnpm-workspace.yaml`, the single source
 of truth: two groups moved there in v3.5.0, one was already there, `allowBuilds` was added in v3.6.0 (see
-`CHANGELOG.md:995-1035`). The `patchedDependencies` entry and the `browserslist` override landed later and have
-no CHANGELOG entry (`grep -n "browserslist\|patchedDependencies" CHANGELOG.md` finds nothing); the exact `fast-uri` pin and the `qs`, `proxy-addr` and `source-map-js` overrides are listed in the `[3.17.0]` Security bullet (`CHANGELOG.md:388-390`):
+`CHANGELOG.md:1032-1072`). The `patchedDependencies` entry and the `browserslist` override landed later and have
+no CHANGELOG entry (`grep -n "browserslist\|patchedDependencies" CHANGELOG.md` finds nothing); the exact `fast-uri` pin and the `qs`, `proxy-addr` and `source-map-js` overrides are listed in the `[3.17.0]` Security bullet (`CHANGELOG.md:425-427`):
 
 | Setting | Location | Reads it | Value |
 |---|---|---|---|
@@ -561,7 +561,7 @@ resolved tree and runs both inside `pnpm build` (via `vitest run`) and in the `i
 `13-dependencies-and-versions.md`.
 
 **Why it moved out of `package.json`, and why this counts as a security fix** (`pnpm-workspace.yaml:1-12`,
-`CHANGELOG.md:1168-1178` — filed under `### Security`, not `### Changed`): **pnpm v11 no longer reads the `pnpm` field of
+`CHANGELOG.md:1205-1215` — filed under `### Security`, not `### Changed`): **pnpm v11 no longer reads the `pnpm` field of
 `package.json`**. It prints `The "pnpm" field in package.json is no longer read by pnpm` and skips it — a warning line
 that reads like boilerplate. Nothing was broken yet, because `pnpm-lock.yaml` already encoded the resolved graph and CI
 pins pnpm 10 (`ci.yml:24`) — but **one `pnpm install` on pnpm 11 would have regenerated the lockfile without the
@@ -573,11 +573,11 @@ pnpm 10 → byte-identical again (the proof CI's resolution does not move); then
 exit 0. The ten pins that existed at the time were re-confirmed **applied in the resolved graph, not merely declared**:
 `hono` 4.13.2 · `@hono/node-server` 1.19.17 · `ip-address` 10.5.0 · `fast-uri` 3.1.5 · `js-yaml` 4.3.1 ·
 `postcss` 8.5.23/8.5.26 · `sharp` 0.35.3 · `body-parser` 2.3.0 · `brace-expansion` 1.1.18 and 5.0.9
-(`CHANGELOG.md:1174-1178`).
+(`CHANGELOG.md:1211-1215`).
 
 This is also what unblocked the v3.5.0 dependency removals: pruning `@react-three/rapier` and
 `@react-three/offscreen` requires regenerating the lockfile, which was unsafe until the overrides lived somewhere
-both pnpm majors read — `CHANGELOG.md:1181-1182` records the removal as "deferred until the overrides migration
+both pnpm majors read — `CHANGELOG.md:1218-1219` records the removal as "deferred until the overrides migration
 made lockfile regeneration safe". Both landed in the same commit (`ceae0d1`), which also added `.nvmrc` and
 `engines.node`. The third package the lockfile lost was `mitt`, a transitive of the two removed packages.
 
@@ -586,22 +586,22 @@ made lockfile regeneration safe". Both landed in the same commit (`ceae0d1`), wh
 one (`pnpm why <pkg>` plus the 3.4.2 CHANGELOG entry). The YAML carries those comments; `package.json` never could.
 Its header at `:5` still says "the ten security `overrides` shipped in v3.4.2" — historically accurate, because it
 is talking about that release. The lockfile mirrors all fourteen ranges verbatim at `pnpm-lock.yaml:7-21`. The advisories
-for the first ten are transcribed from `CHANGELOG.md:1195-1219` (release 3.4.2, "resolves all 23 open Dependabot
-advisories across 10 packages, 11 of them high severity", `CHANGELOG.md:1189-1190`); the other four are `browserslist`, which no CHANGELOG entry covers, and `qs`, `proxy-addr` and `source-map-js`, whose pins the `[3.17.0]` Security bullet lists (`CHANGELOG.md:388-390`; it gives a reason only for `proxy-addr`, critical IP spoofing), so their advisory text below is transcribed from the
+for the first ten are transcribed from `CHANGELOG.md:1232-1256` (release 3.4.2, "resolves all 23 open Dependabot
+advisories across 10 packages, 11 of them high severity", `CHANGELOG.md:1226-1227`); the other four are `browserslist`, which no CHANGELOG entry covers, and `qs`, `proxy-addr` and `source-map-js`, whose pins the `[3.17.0]` Security bullet lists (`CHANGELOG.md:425-427`; it gives a reason only for `proxy-addr`, critical IP spoofing), so their advisory text below is transcribed from the
 YAML comments.
 
 | Override | Range pinned | Advisory / reason as stated in the source |
 |---|---|---|
-| `hono` | **exact** `4.13.13` (was `^4.12.34`) | 4.12.25 → 4.13.2 (medium ×3, low ×1): `memo()` retained SSR output across requests (cross-user data disclosure), ReDoS in CORS middleware, algorithmic-complexity DoS in Language middleware, Proxy Helper header leak (`CHANGELOG.md:1202-1204`) |
-| `@hono/node-server` | `^1.19.15` | → 1.19.17 (medium): `serve-static` path traversal via `%5C` on Windows (`CHANGELOG.md:1212`) |
-| `ip-address` | **exact** `10.7.4` (was `^10.3.1`) | 10.2.0 → 10.5.0 (high): `Address4` decodes leading-zero octets as decimal while resolvers decode them as octal → SSRF / trust-boundary bypass. Reached via `mcp-handler` → `@modelcontextprotocol/sdk` → `express-rate-limit`; server-side only (`CHANGELOG.md:1199-1201`) |
-| `fast-uri` | **exact** `3.1.9` (was `3.1.6`, before that `^3.1.5`) | 3.1.2 → 3.1.5 (high): host confusion via backslash authority introducer (`CHANGELOG.md:1206`). Now an exact pin: pnpm 11's default `minimumReleaseAge` check rejected a lockfile entry resolved to a version published too recently (it caught 3.1.7, published <24 h before a CI run, on the `Install on pnpm 11` job), and a caret range would re-resolve to whatever is newest at install time and fail again (`pnpm-workspace.yaml:22-27`) |
-| `js-yaml` | `^4.3.1` | 4.2.0 → 4.3.1 (high): quadratic CPU consumption in `!!omap` resolution (`CHANGELOG.md:1205`) |
-| `postcss` | `^8.5.23` | (medium/high): attacker-controlled `sourceMappingURL` read arbitrary `.map` files when `from` is unset (`CHANGELOG.md:1213-1214`) |
+| `hono` | **exact** `4.13.13` (was `^4.12.34`) | 4.12.25 → 4.13.2 (medium ×3, low ×1): `memo()` retained SSR output across requests (cross-user data disclosure), ReDoS in CORS middleware, algorithmic-complexity DoS in Language middleware, Proxy Helper header leak (`CHANGELOG.md:1239-1241`) |
+| `@hono/node-server` | `^1.19.15` | → 1.19.17 (medium): `serve-static` path traversal via `%5C` on Windows (`CHANGELOG.md:1249`) |
+| `ip-address` | **exact** `10.7.4` (was `^10.3.1`) | 10.2.0 → 10.5.0 (high): `Address4` decodes leading-zero octets as decimal while resolvers decode them as octal → SSRF / trust-boundary bypass. Reached via `mcp-handler` → `@modelcontextprotocol/sdk` → `express-rate-limit`; server-side only (`CHANGELOG.md:1236-1238`) |
+| `fast-uri` | **exact** `3.1.9` (was `3.1.6`, before that `^3.1.5`) | 3.1.2 → 3.1.5 (high): host confusion via backslash authority introducer (`CHANGELOG.md:1243`). Now an exact pin: pnpm 11's default `minimumReleaseAge` check rejected a lockfile entry resolved to a version published too recently (it caught 3.1.7, published <24 h before a CI run, on the `Install on pnpm 11` job), and a caret range would re-resolve to whatever is newest at install time and fail again (`pnpm-workspace.yaml:22-27`) |
+| `js-yaml` | `^4.3.1` | 4.2.0 → 4.3.1 (high): quadratic CPU consumption in `!!omap` resolution (`CHANGELOG.md:1242`) |
+| `postcss` | `^8.5.23` | (medium/high): attacker-controlled `sourceMappingURL` read arbitrary `.map` files when `from` is unset (`CHANGELOG.md:1250-1251`) |
 | `brace-expansion@1` | `^1.1.21` (floor raised from `^1.1.16`) | (high) — the 1.x line, patched **within its line** |
-| `brace-expansion@>=3` | `^5.0.12` (floor raised from `^5.0.7`) | (high) — the 5.x line. Two version-scoped overrides instead of one blanket override: "A blanket override would have forced `minimatch@3` onto 5.x and broken the eslint chain" (`CHANGELOG.md:1207-1209`) |
-| `sharp` | **exact** `0.35.5` (was `^0.35.0`) | 0.34.5 → 0.35.3 (high): "only velite's build-time instance was affected; Next 16.3.0 already carried the patched 0.35.3" (`CHANGELOG.md:1210-1211`) |
-| `body-parser` | **exact** `2.4.0` (was `^2.3.0`) | 2.2.2 → 2.3.0 (low) (`CHANGELOG.md:1215`) |
+| `brace-expansion@>=3` | `^5.0.12` (floor raised from `^5.0.7`) | (high) — the 5.x line. Two version-scoped overrides instead of one blanket override: "A blanket override would have forced `minimatch@3` onto 5.x and broken the eslint chain" (`CHANGELOG.md:1244-1246`) |
+| `sharp` | **exact** `0.35.5` (was `^0.35.0`) | 0.34.5 → 0.35.3 (high): "only velite's build-time instance was affected; Next 16.3.0 already carried the patched 0.35.3" (`CHANGELOG.md:1247-1248`) |
+| `body-parser` | **exact** `2.4.0` (was `^2.3.0`) | 2.2.2 → 2.3.0 (low) (`CHANGELOG.md:1252`) |
 | `browserslist` | **exact** `4.28.8` | GHSA-covered crash/prototype-write + OOM (Dependabot #54/#55), transitive via `next` → `styled-jsx` and `eslint-config-next` → `@babel/core`. Exact for the same `minimumReleaseAge` reason as `fast-uri`: 4.28.8 (2026-08-08) has aged past the gate (`pnpm-workspace.yaml:34-38`) |
 | `qs` | **exact** `6.16.1` (was `6.16.0`) | GHSA-covered DoS + array-limit bypass (Dependabot #53/#56), transitive via `body-parser` → `express` → `@modelcontextprotocol/sdk`. 6.16.1 (2026-10-14) is the oldest release outside the advisory range (`<=6.16.0`); 6.16.2 and 6.17.x were younger than the 7-day Dependabot cooldown when it was pinned; if pnpm 11's release-age gate rejects it, "that's the CI signal to wait and retry, not a reason to skip the fix" (`pnpm-workspace.yaml:42-47`) |
 | `proxy-addr` | `^2.0.8` | critical IP spoofing (Dependabot #87), transitive via `express` → `@modelcontextprotocol/sdk` (`pnpm-workspace.yaml:39-40`); new in the dependency security batch |
@@ -609,7 +609,7 @@ YAML comments.
 
 Root cause for needing overrides at all: "Six were transitive and lockfile-pinned, so `pnpm update` could not
 move them — `@modelcontextprotocol/sdk` is pinned exactly to `1.26.0`, which is why Dependabot reported
-`security_update_not_possible`" (`CHANGELOG.md:1217-1219`). At that time `package.json:29` pinned
+`security_update_not_possible`" (`CHANGELOG.md:1254-1256`). At that time `package.json:29` pinned
 `"@modelcontextprotocol/sdk": "1.26.0"` with no range operator; it is now `"1.32.0"`, still exact, while `mcp-handler@1.1.0`
 still declares an exact `1.26.0` peer (`13-dependencies-and-versions.md`), a mismatch pnpm tolerates. `pdfjs-dist` was fixable by a direct bump
 (`^6.2.108`, `package.json:48`) rather than an override. The exact pins (now seven: `hono`, `ip-address`, `fast-uri`, `sharp`, `body-parser`, `browserslist`, `qs`) trade
@@ -956,7 +956,7 @@ matches the patch key. What pnpm does then (drop silently, or fail the install) 
   "Sairam Resume" / "Backend & GenAI". Earlier editions of this page documented five role-targeted variants
   (`_BE`, `_FS`, `_FE`, `_GAI`); those files are not in the tree and not in `resumeVariants`. Whether all entries or
   only `resumeVariants[0]` render is gated by `NEXT_PUBLIC_RESUME_VARIANTS` (`src/app/resume/page.tsx:29`,
-  `src/components/home/resume-view.tsx:46`, `src/components/command-palette-content.tsx:365`,
+  `src/components/home/resume-view.tsx:46`, `src/components/command-palette-content.tsx:367`,
   `src/components/game/terminal/commands.ts:297`) — with one entry the flag currently changes nothing. The MCP
   `get_resume_variant` tool exposes the same set (`CLAUDE.md:269`, § MCP Server).
 - **Gotchas / invariants:** Filenames are hardcoded strings in `src/lib/profile.ts` — renaming a PDF produces a

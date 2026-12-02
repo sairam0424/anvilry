@@ -241,12 +241,12 @@ GET /?view=chat  ───────────┤ getServerSnapshot() → DE
 | 6 | `src/components/view-context.tsx:213` | `unlock("view-switch")` — discovery badge #1. |
 | 7 | `src/components/view-context.tsx:236-248,261-263` | `ViewQuerySync` + its dedicated `<Suspense>` boundary inside `ViewProvider`. |
 | 8 | `src/components/view-context.tsx:151-164,58-66` | `ViewRouterBridge` (module-level `routerBridge` so the non-React `setViewInternal` can `router.push`) and the one-shot `setPendingChatQuery` / `consumePendingChatQuery` hand-off the command palette uses to open Chat with a query. |
-| 9 | `src/components/providers.tsx:52-55` | `MotionConfig reducedMotion="user"` → `ViewProvider` → `TooltipProvider` → `ScrollFlagsSync`. |
+| 9 | `src/components/providers.tsx:53-56` | `MotionConfig reducedMotion="user"` → `ViewProvider` → `TooltipProvider` → `ScrollFlagsSync`. |
 | 10 | `src/app/page.tsx:31-48` | Server-renders the Classic `<main>` and hands it to `ViewRouter` as `children` (`:31-42`); after it, outside `<main>`, come the three invisible JSON-LD lists of the sections above (`:43-47`, subsystem 14 in `14b-subsystems.md`). |
 | 11 | `src/components/view-router.tsx:56-69` | The `viewTransitionName: "view-body"` wrapper + the six branches. |
 | 12 | `src/lib/enabled-views.ts:20-40` | `isViewEnabled()`; `classic` and `resume` are unconditionally true. |
 | 13 | `src/components/view-switcher.tsx:75-112` | 4 server-rendered pills; Voice appended only when `mounted && !compact && isViewEnabled("voice")` (`:102-105`). Per-instance `layoutId`, disambiguated by an optional `scope` prop for a third (drawer) render site (`:112`). |
-| 14 | `src/components/site-nav.tsx:68,101-106` | `viewTransitionName: "site-header"` (`:68`); the full and compact switcher instances are both in the DOM simultaneously (CSS classes decide which is visible); the third, `scope="drawer"`, is mounted by `mobile-nav.tsx:113`. |
+| 14 | `src/components/site-nav.tsx:67,100-105` | `viewTransitionName: "site-header"` (`:67`); the full and compact switcher instances are both in the DOM simultaneously (CSS classes decide which is visible); the third, `scope="drawer"`, is mounted by `mobile-nav.tsx:114`. |
 | 15 | `src/app/globals.css:388-430` | The four slide keyframes (`:367-370`), the `[data-view-dir]` selectors (`:373-386`), the `site-header` `animation: none` pin (`:387-392`), and the reduced-motion kill switch (`:396-402`). |
 | 16 | `src/components/view-escape-hatch.tsx` | First focusable element of each non-classic view; imported by `chat-view`, `anvil-view`, `game-view`, `developer-view` — **not** by `view-router.tsx`, and not by `resume-view.tsx` (which only mentions it in a comment, `:14`). |
 
@@ -272,7 +272,7 @@ view-transition animation.
 | Failure | Mechanism |
 |---|---|
 | Nothing animates on switch | `flushSync(emit)` removed from inside the `startViewTransition` callback (`view-context.tsx:141`). `useSyncExternalStore` emits are batched, so the "after" DOM snapshot is still the old view (`:96-100`). |
-| Transition CSS silently dead | Removing `viewTransitionName: "view-body"` (`view-router.tsx:56`) or `"site-header"` (`site-nav.tsx:68`) — the CSS at `globals.css:401-420` keys on those exact names. |
+| Transition CSS silently dead | Removing `viewTransitionName: "view-body"` (`view-router.tsx:56`) or `"site-header"` (`site-nav.tsx:67`) — the CSS at `globals.css:401-420` keys on those exact names. |
 | Sticky nav fades with the body | Deleting the `::view-transition-old/new(site-header) { animation: none }` pin (`globals.css:415-420`). |
 | Hydration mismatch / SSG regression | Making `getServerSnapshot` return anything but `DEFAULT_VIEW`. `src/components/view-context.test.ts:30-35` is the guard. (Its sibling test at `:12` is titled "includes the five views" and never asserts `resume` — stale wording, not a gap in the guard.) |
 | Whole provider tree forced client-rendered | Moving `useSearchParams()` out of the `ViewQuerySync` leaf — it forces client rendering up to the nearest Suspense boundary (`view-context.tsx:229-234`). |
@@ -288,7 +288,7 @@ view-transition animation.
 views off**, distinguished by `raw === undefined || raw === null` (`src/lib/enabled-views.ts:28`).
 `NEXT_PUBLIC_INK_TRANSITION` selects the WebGL2 ink-burn commit path (`view-context.tsx:123-126`).
 `prefers-reduced-motion` (OS-level) forces the snap branch (`:106-118`) and is separately enforced in CSS
-(`globals.css:424-430`). No cookie, no localStorage — a bare `/` is always Classic by design
+(`globals.css:424-430`). The view itself is never saved (no cookie, no localStorage; the theme and the accent palette are separate saved settings), so a bare `/` is always Classic by design
 (`view-context.tsx:166-173`).
 
 ---
@@ -508,7 +508,7 @@ ENTRY (five doors)
         │     ORB_MODE off, or STT unsupported → renders null (:63)
         │     isVoiceViewActive(view) → renders DISABLED, open() is a no-op (:68, :71, :85-91)
         ├─ ⌘K "Start voice conversation" → openTalkMode — offered only when STT is supported, the
-        │     talk surface is "modal", and !isVoiceViewActive(view)  command-palette-content.tsx:437-439
+        │     talk surface is "modal", and !isVoiceViewActive(view)  command-palette-content.tsx:455-457
         ▼
   ONE-MIC MUTEX:  open*() → claimVoiceSurface(id) → force-closes every OTHER registered surface
                   voice-surface-mutex.ts:31,:48-52;  registration at module scope in each store
@@ -606,7 +606,7 @@ cancels TTS (`use-voice-session.ts:238-244`).
 
 | Failure | Mechanism |
 |---|---|
-| Two live mics at once | A surface opening without `claimVoiceSurface`, `WakeWordController` armed outside `ACTIVE_VIEWS` (`wake-word-controller.tsx:22-29`), or an overlay entry point that skips the `isVoiceViewActive` gate — the header orb (`header-orb-trigger.tsx:68,71`) and the ⌘K "Start voice conversation" item (`command-palette-content.tsx:437-439`, pinned by `command-palette-content.dom.test.tsx:135`). The mutex itself is guarded by `voice-surface-mutex.test.ts:15,35,58`. |
+| Two live mics at once | A surface opening without `claimVoiceSurface`, `WakeWordController` armed outside `ACTIVE_VIEWS` (`wake-word-controller.tsx:22-29`), or an overlay entry point that skips the `isVoiceViewActive` gate — the header orb (`header-orb-trigger.tsx:68,71`) and the ⌘K "Start voice conversation" item (`command-palette-content.tsx:455-457`, pinned by `command-palette-content.dom.test.tsx:135`). The mutex itself is guarded by `voice-surface-mutex.test.ts:15,35,58`. |
 | **Total silence** (documented past bug) | Listing `[recognition, tts]` on `useVoiceSession`'s unmount effect — both are fresh objects every render, so `tts.cancel()` fires on every render (`use-voice-session.ts:226-244`). |
 | **Permanent silence** (documented past bug) | Listing `[cancel]` on `useSpeechSynthesis`' visibilitychange/unmount effect — it wipes `spokenCountRef` (`use-speech-synthesis.ts:608-631`). |
 | Whole answer re-spoken on settle | Using `speak()` instead of `speakChunk()` in the settle finalizer (`use-voice-session.ts:184-188`). |
@@ -696,7 +696,7 @@ Registration sites: `route.ts:26, 37, 49, 59, 71, 81, 92, 103, 115, 127` (`list_
 (`src/app/api/mcp/[transport]/route.ts:18`), `CLAUDE.md` (its MCP Server section and Key Files table) says 10 in both places, the hand-written
 `TOOLS` table on `/mcp` lists all ten rows (`src/app/mcp/page.tsx:45-65`), and `src/lib/mcp-tools.ts` exports
 ten `*Data` functions. History: the server grew 7 → 9 at v3.0.0
-(`CHANGELOG.md:1439-1440`) and `/mcp` was brought back in line in v3.5.0 (`CHANGELOG.md:1104-1106`); the tenth
+(`CHANGELOG.md:1476-1477`) and `/mcp` was brought back in line in v3.5.0 (`CHANGELOG.md:1141-1143`); the tenth
 tool has **no CHANGELOG entry** yet, and the typed parameters are in `[3.18.0]`.
 
 ### Participating files, in flow order
@@ -709,7 +709,7 @@ tool has **no CHANGELOG entry** yet, and the typed parameters are in `[3.18.0]`.
 | 4 | `src/lib/profile.ts` | Identity, skills, achievements, `resumeVariants`. |
 | 5 | `src/lib/decisions.ts` | Source of `list_decisions` (`allDecisions`, project `decisions[]` + work `constraints`/`tradeoffs`). |
 | 6 | `src/app/mcp/page.tsx` | Human-readable docs; `ENDPOINT` constant at `:11`; the `TOOLS` table (`:45-65`) is a hand-maintained list of names and one-line descriptions, but it is **enforced** rather than trusted — the comment at `:42-44` points at `src/app/mcp/tools-documented.test.ts`, which set-equality-checks it against the route's `registerTool` calls. The parameters under each row are **not** hand-written: `describeParams` (`:93-112`) converts the tool's `TOOL_INPUT_SHAPES` entry with the SDK's own JSON-Schema converter, so the page says what `tools/list` says. |
-| 7 | `src/lib/llms-txt.ts` | Advertises the server to agents: publishes the working `${BASE}/api/mcp/mcp` (it used to publish the 404'd `/api/mcp/sse`, `CHANGELOG.md:1097-1100`). |
+| 7 | `src/lib/llms-txt.ts` | Advertises the server to agents: publishes the working `${BASE}/api/mcp/mcp` (it used to publish the 404'd `/api/mcp/sse`, `CHANGELOG.md:1134-1137`). |
 | 8 | `src/app/api/cron/health-check/route.ts:62` | Probes `/api/mcp/mcp` as a P2 check. The expected status is per-check (`expectedStatus`, `:107`, gated by `isExpectedStatus` at `:109`) and `mcp_get` expects **405**, not 200 (`src/lib/health-expectations.ts:30-32`). |
 
 ### Entry point
@@ -759,7 +759,7 @@ pinned by `mcp-tools.test.ts:125`); `content[0].text` keeps the raw array.
 | `get_resume_variant` silently breaks | Renaming a `resumeVariants[].label` in `profile.ts` — `ROLE_TO_LABEL` (`mcp-tools.ts:29-35`) hardcodes the exact string `"Sairam Resume"` for the only role, `master`. Adding a role needs three edits (the `RESUME_ROLES` keyword, its exact label, the PDF in `public/resume/`) or it returns `notFound` (`:31-34`). `mcp-tools.test.ts:100` asserts every role resolves to a PDF that exists on disk. |
 | Tool list drifts from content | `mcp-tools.test.ts:58` asserts `list_projects`/`list_work` cover the whole content layer; `:111` covers `list_decisions`. |
 | A tool is registered with an inline schema, or without an entry in `TOOL_INPUT_SHAPES` | `src/app/mcp/tools-documented.test.ts:101-116` fails: it compares the registry's keys with the registered tools and checks that every registration reads `T.TOOL_INPUT_SHAPES.<its own name>`. |
-| Agents pointed at a dead endpoint | Publishing the legacy `/api/mcp/sse` path, which `disableSse: true` 404s. `src/lib/llms-txt.ts` used to do exactly that; it now advertises `${BASE}/api/mcp/mcp` (`CHANGELOG.md:1097-1100`), and `src/lib/llms-txt.test.ts:36` pins the live path and `:40` the absence of `/api/mcp/sse`. |
+| Agents pointed at a dead endpoint | Publishing the legacy `/api/mcp/sse` path, which `disableSse: true` 404s. `src/lib/llms-txt.ts` used to do exactly that; it now advertises `${BASE}/api/mcp/mcp` (`CHANGELOG.md:1134-1137`), and `src/lib/llms-txt.test.ts:36` pins the live path and `:40` the absence of `/api/mcp/sse`. |
 | `/mcp` docs drift | The tool names are hand-maintained in `src/app/mcp/page.tsx:45-65` but **guarded**: `src/app/mcp/tools-documented.test.ts:77,82,91` asserts the documented set equals the route's `registerTool` set, and `vitest run` is chained into `pnpm build`, so adding a tool without documenting it fails the build. The parameters are generated, and `src/app/mcp/page.dom.test.tsx` renders the real page and fails when a property of a schema is missing from a row. |
 | Health check flaps on MCP | The cron probes `GET /api/mcp/mcp`, which the route answers **405** itself (a stateless server), so `mcp_get` must expect 405 (`health-expectations.ts:30-32`); `health-expectations.test.ts:27,41` pins it and `:161,173` pin the installed `mcp-handler` behaviour it depends on. |
 
@@ -868,7 +868,7 @@ A `[trace]` line in Vercel Runtime Logs (the declared source of truth), a member
 | Failure | Mechanism |
 |---|---|
 | Every error double-beacons | Renaming `DEDUPE_FLAG = "__anvilry_error_recently__"` in one of its three homes: `src/app/error.tsx:39`, `src/app/global-error.tsx:34`, `src/instrumentation-client.ts:65-71` (100 ms window). |
-| Rate-limit bypass via spoofed header | Taking the **first** `x-forwarded-for` segment instead of the last. All four copies take the last: `src/lib/rate-limit.ts:78`, `src/lib/telemetry/with-trace.ts:71`, `src/app/api/visit/route.ts:35` and, since the API-policy change, `src/lib/public-api-limit.ts:139` — the third was the odd one out (it took the leftmost segment and carried a comment asserting that was correct), and it was **fixed in v3.5.0** (`CHANGELOG.md:1129-1134`). It was never exploitable in production: the counter is flag-off by default, the handler returns early on absent Redis before `clientIp` (`src/app/api/visit/route.ts:26`) runs, and `x-vercel-forwarded-for` is checked first. Pinned two ways — `src/lib/telemetry/with-trace.test.ts:220-230` for the telemetry copy, and `src/lib/client-ip-consistency.test.ts:141` for every copy, which **discovers** `clientIp` bodies under `src/` rather than assuming a fixed list (`:102,119`) and rejects `.reverse().pop()` / `.slice(0,1).pop()` look-alikes (`:60-70`). |
+| Rate-limit bypass via spoofed header | Taking the **first** `x-forwarded-for` segment instead of the last. All four copies take the last: `src/lib/rate-limit.ts:78`, `src/lib/telemetry/with-trace.ts:71`, `src/app/api/visit/route.ts:35` and, since the API-policy change, `src/lib/public-api-limit.ts:139` — the third was the odd one out (it took the leftmost segment and carried a comment asserting that was correct), and it was **fixed in v3.5.0** (`CHANGELOG.md:1166-1171`). It was never exploitable in production: the counter is flag-off by default, the handler returns early on absent Redis before `clientIp` (`src/app/api/visit/route.ts:26`) runs, and `x-vercel-forwarded-for` is checked first. Pinned two ways — `src/lib/telemetry/with-trace.test.ts:220-230` for the telemetry copy, and `src/lib/client-ip-consistency.test.ts:141` for every copy, which **discovers** `clientIp` bodies under `src/` rather than assuming a fixed list (`:102,119`) and rejects `.reverse().pop()` / `.slice(0,1).pop()` look-alikes (`:60-70`). |
 | Secrets in the trace log | A producer emitting without `redact()` first — `emit` does none (`emit.ts:30-35`). `src/app/api/error/route.test.ts:294-331` pins redact-before-emit. `componentStack` is deliberately **not** redacted (React-internal, `api/error/route.ts:148-166`). |
 | Retention stops trimming | The trim is piggybacked on writes **and** sampled: it runs only when `event.ts % 20 === 0` (`emit.ts:54,85-87`), so a kind that stops receiving events is never trimmed again, and even a busy kind is trimmed on ~5% of writes (each cheap `ZADD` is unconditional; the `ZREMRANGEBYSCORE` is what was cut to spare Upstash's command quota). |
 | Telemetry failure becomes request failure | Removing a `.catch()` from either Redis promise, or awaiting `emit` (it returns `void` by design, `emit.ts:25-35,56`). |

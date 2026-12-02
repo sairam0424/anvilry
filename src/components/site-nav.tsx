@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FileText } from "lucide-react";
 import { Github, Linkedin } from "@/components/icons";
 import { profile } from "@/lib/profile";
 import {
@@ -15,7 +14,7 @@ import { ViewSwitcher } from "@/components/view-switcher";
 import { HeaderOrbTrigger } from "@/components/chat/header-orb-trigger";
 import { MobileNav } from "@/components/mobile-nav";
 import { Tooltip } from "@/components/ui/tooltip";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { AppearanceTrigger } from "@/components/appearance-trigger";
 
 type SiteNavProps = {
   /** Whether any published (non-draft) notes exist. Computed server-side from the
@@ -75,7 +74,7 @@ export function SiteNav({ hasNotes, hasArticles }: SiteNavProps) {
           <span className="text-accent">~/</span>sairam
         </Link>
 
-        <div className="hidden items-center gap-6 lg:flex">
+        <div className="hidden items-center gap-4 lg:flex">
           {navLinks.map((l) => (
             <Link
               key={l.href}
@@ -109,14 +108,14 @@ export function SiteNav({ hasNotes, hasArticles }: SiteNavProps) {
             (build-flagged; renders nothing when disabled or where STT is unsupported). */}
         <HeaderOrbTrigger />
 
-        {/* Desktop: social + résumé icons. Mobile: these move into the drawer.
+        {/* Desktop: social icons + Appearance. Mobile: these move into the drawer.
             Deliberately kept to GitHub + LinkedIn only — the persistent nav is
             wayfinding-first; the full profile set (npm/PyPI/Dev.to/Substack) lives
             in the footer, hero, contact section, résumé view, ⌘K palette, and
             terminal instead, matching the convention real dev portfolios use
             (Kent C. Dodds, Josh Comeau, Cassidy Williams) rather than bundling every
             profile icon into the nav bar itself. */}
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden items-center gap-2 lg:flex">
           <Tooltip content="GitHub">
             <a
               href={profile.links.github}
@@ -139,16 +138,12 @@ export function SiteNav({ hasNotes, hasArticles }: SiteNavProps) {
               <Linkedin size={18} />
             </a>
           </Tooltip>
-          <Tooltip content="Résumé">
-            <Link
-              href="/resume"
-              aria-label="Résumé"
-              className="rounded text-fg-muted transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-            >
-              <FileText size={18} />
-            </Link>
-          </Tooltip>
-          <ThemeToggle />
+          {/* One Appearance button: it opens the dialog whose first group is Dark/Light, so there
+              is no separate sun here, and the Résumé text link in the page links replaces the old
+              Résumé icon. The nav is capped at max-w-5xl, so this row has only a few px to spare:
+              measure it with production's Writing link after adding anything (CLAUDE.md,
+              "Appearance"). */}
+          <AppearanceTrigger variant="header" />
         </div>
 
         {/* Mobile: hamburger opens the drawer with the full nav + social links. */}

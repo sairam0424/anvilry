@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useSyncExternalStore } from "react";
+import { THEME_STORAGE_KEY } from "@/lib/appearance";
 
 /**
  * Persisted light/dark theme preference for the whole site. Implemented as a
@@ -26,7 +27,8 @@ import { useCallback, useSyncExternalStore } from "react";
 
 export type Theme = "dark" | "light";
 
-const STORAGE_KEY = "anvilry:theme";
+// One definition shared with the inline no-flash script (appearance-bootstrap.ts).
+const STORAGE_KEY = THEME_STORAGE_KEY;
 
 const isTheme = (v: unknown): v is Theme => v === "dark" || v === "light";
 

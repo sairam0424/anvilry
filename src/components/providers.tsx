@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { MotionConfig } from "motion/react";
 import type { ReactNode } from "react";
+import { AppearanceMount } from "@/components/appearance-mount";
 import { ViewProvider } from "@/components/view-context";
 import { ScrollFlagsSync } from "@/lib/scroll/scroll-flags";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -56,6 +57,9 @@ export function Providers({
         </TooltipProvider>
         {/* Ink canvas — fixed overlay, hidden until a view switch fires */}
         <InkTransition />
+        {/* Appearance dialog — renders nothing until first opened (command palette, mobile
+            drawer or footer), then loads its own chunk. See appearance-mount.tsx. */}
+        <AppearanceMount />
         {/* Discovery badge — shows "★ N/4 discovered" when exploration milestones are unlocked */}
         {discoveryBadgesEnabled && <DiscoveryBadgeComponent />}
       </ViewProvider>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
+import { useAppearance } from "@/lib/appearance-context";
 import { useTheme } from "@/lib/theme-context";
 
 /**
@@ -50,10 +51,10 @@ function readThemeColors(): ThemeColors {
 
 /**
  * Resolves `--accent` / `--violet` / `--green` / `--amber` / `--graph-edge` into
- * plain hex strings, re-resolving whenever the site theme (dark/light, see
- * `useTheme()` in theme-context.tsx) changes — that's the only time these custom
- * properties' resolved values actually change, since `[data-theme="light"]`
- * re-declares them all in globals.css.
+ * plain hex strings, re-resolving whenever the site theme (dark/light, `useTheme()` in
+ * theme-context.tsx) or the accent palette (`useAppearance()` in appearance-context.tsx)
+ * changes — the only times these custom properties' resolved values change, since
+ * `[data-theme="light"]` and `[data-palette]` re-declare them in globals.css.
  *
  * Builds on top of `useTheme()`'s existing module-level external store rather than
  * inventing a separate subscription mechanism (no MutationObserver, no new store):
@@ -73,10 +74,13 @@ function readThemeColors(): ThemeColors {
  */
 export function useThemeColors(): ThemeColors {
   const { theme } = useTheme();
-  // `theme` isn't read inside the callback — it's a deliberate memo key: the
-  // callback reads `document.documentElement`'s COMPUTED style (an external,
-  // mutable value theme-context.tsx's `apply()` just changed), and `theme` is the
-  // one React-visible signal that tells us that external value is now stale.
+  const { palette } = useAppearance();
+  // `theme` and `palette` aren't read inside the callback — they are deliberate memo keys: the
+  // callback reads `document.documentElement`'s COMPUTED style (an external, mutable value that
+  // theme-context.tsx's and appearance-context.tsx's `apply()` just changed), and these are the
+  // React-visible signals that tell us that external value is now stale. Both stores write their
+  // attribute on <html> before they notify, so even a synchronous subscriber would see the new
+  // colours (React itself re-renders only after the write returns).
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  return useMemo(() => readThemeColors(), [theme]);
+  return useMemo(() => readThemeColors(), [theme, palette]);
 }

@@ -35,7 +35,7 @@ export type ContentKind = "work" | "project";
  */
 export const NODE_CONTENT: Record<string, { kind: ContentKind; slug: string }> = {
   // Flagship production work (Ascendion)
-  pensieve: { kind: "work", slug: "pensieve" },
+  "ai-process-engine": { kind: "work", slug: "ai-process-engine" },
   aava: { kind: "work", slug: "aava-code" }, // node id != slug
   "wireframe-generator": { kind: "work", slug: "wireframe-generator" },
   "prompt-to-react": { kind: "work", slug: "prompt-to-react" },
@@ -64,6 +64,8 @@ export const NODE_CONTENT: Record<string, { kind: ContentKind; slug: string }> =
   anvilry: { kind: "project", slug: "anvilry" },
   "daily-dose": { kind: "project", slug: "daily-dose" },
   "nh-deck": { kind: "project", slug: "nh-deck" },
+  boldiary: { kind: "project", slug: "boldiary" },
+  kaan: { kind: "project", slug: "kaan" },
 };
 
 export type ResolvedContent =
@@ -145,7 +147,7 @@ export type Dossier = {
   name: string;
   /** Headline under the name — work.role or project.tagline. */
   subtitle: string;
-  /** Honest contribution register (work only) e.g. "Co-built · architected the backend". */
+  /** Honest contribution register (work only) e.g. "Co-built · extended the agent loop and backend". */
   register?: string;
   /** One-line description — work.summary or project.excerpt. */
   blurb: string;

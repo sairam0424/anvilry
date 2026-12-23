@@ -582,8 +582,8 @@ const grep: Command = {
 import { profile } from "@/lib/profile";
 
 it("cat shows real dossier with honest register", () => {
-  const text = runCommand("cat pensieve").lines.map((l) => l.text).join("\n");
-  expect(text).toContain("Pensieve");
+  const text = runCommand("cat ai-process-engine").lines.map((l) => l.text).join("\n");
+  expect(text).toContain("AI process engine");
   expect(text).toMatch(/register:.*Co-built/);
 });
 it("cat rejects a fake slug", () => {
@@ -851,7 +851,7 @@ const [termMax, setTermMax] = useState(false);
 
 - [ ] **Step 1: Build green** — `pnpm build` (all tests pass incl. commands.test; `/` SSG; files <500 lines: `find src/components/game/terminal -name '*.ts*' | xargs wc -l`).
 - [ ] **Step 2: Real-browser audit (Playwright, fresh dev server per attempt — server is flaky under load, restart if it drops):**
-  - Play view: terminal is prominent + labelled; `whoami` banner shows real metrics; `cat pensieve` shows the honest register; `tree`/`stack`/`grep ascendion`/`resume` work; `open mindforge` navigates to `/projects/mindforge`; chips run on click; ↑/↓ history + Tab autocomplete work.
+  - Play view: terminal is prominent + labelled; `whoami` banner shows real metrics; `cat ai-process-engine` shows the honest register; `tree`/`stack`/`grep ascendion`/`resume` work; `open mindforge` navigates to `/projects/mindforge`; chips run on click; ↑/↓ history + Tab autocomplete work.
   - Maximize → overlay traps focus, Esc closes, focus returns.
   - Reduced-motion: no typewriter/blink animation, text fully present.
   - Mobile 360px: terminal usable; GraphIndex still the default; no horizontal overflow.

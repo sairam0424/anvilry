@@ -102,23 +102,23 @@ describe("normalizeQuestion", () => {
     expect(normalizeQuestion("  What's YOUR   Tech Stack??  ")).toBe(
       "what's your tech stack",
     );
-    expect(normalizeQuestion("What is Pensieve?")).toBe("what is pensieve");
+    expect(normalizeQuestion("What is Trelix?")).toBe("what is trelix");
   });
 
   it("makes near-identical phrasing collide on the same normalized form", async () => {
     const { normalizeQuestion } = await import("./chat-cache");
-    expect(normalizeQuestion("What is Pensieve?")).toBe(
-      normalizeQuestion("what is pensieve"),
+    expect(normalizeQuestion("What is Trelix?")).toBe(
+      normalizeQuestion("what is trelix"),
     );
-    expect(normalizeQuestion("What is Pensieve?")).toBe(
-      normalizeQuestion("  what is pensieve  "),
+    expect(normalizeQuestion("What is Trelix?")).toBe(
+      normalizeQuestion("  what is trelix  "),
     );
   });
 
   it("strips a mix of trailing punctuation characters, not just one kind", async () => {
     const { normalizeQuestion } = await import("./chat-cache");
-    expect(normalizeQuestion("what is pensieve?!.,;:")).toBe(
-      "what is pensieve",
+    expect(normalizeQuestion("what is trelix?!.,;:")).toBe(
+      "what is trelix",
     );
   });
 
@@ -141,14 +141,14 @@ describe("normalizeQuestion", () => {
 describe("faqCacheKey", () => {
   it("is stable for the same normalized input", async () => {
     const { faqCacheKey } = await import("./chat-cache");
-    expect(faqCacheKey("what is pensieve")).toBe(
-      faqCacheKey("what is pensieve"),
+    expect(faqCacheKey("what is trelix")).toBe(
+      faqCacheKey("what is trelix"),
     );
   });
 
   it("differs for different input and is namespaced under anvilry:chat:cache:", async () => {
     const { faqCacheKey } = await import("./chat-cache");
-    const a = faqCacheKey("what is pensieve");
+    const a = faqCacheKey("what is trelix");
     const b = faqCacheKey("what is aava");
     expect(a).not.toBe(b);
     expect(a.startsWith("anvilry:chat:cache:")).toBe(true);
@@ -177,7 +177,7 @@ describe("isFaqCacheEnabled (kill switch)", () => {
 describe("faqCacheGet", () => {
   it("returns null on a miss", async () => {
     const { faqCacheGet } = await import("./chat-cache");
-    expect(await faqCacheGet("What is Pensieve?")).toBeNull();
+    expect(await faqCacheGet("What is Trelix?")).toBeNull();
   });
 
   it("returns a hit with tier=exact, parsing a JSON-string value", async () => {
@@ -190,7 +190,7 @@ describe("faqCacheGet", () => {
     };
     mockGetByKey(JSON.stringify(entry), null);
     const { faqCacheGet } = await import("./chat-cache");
-    const hit = await faqCacheGet("What is Pensieve?");
+    const hit = await faqCacheGet("What is Trelix?");
     expect(hit).toEqual({ entry, tier: "exact" });
   });
 
@@ -204,7 +204,7 @@ describe("faqCacheGet", () => {
     };
     mockGetByKey(entry, null);
     const { faqCacheGet } = await import("./chat-cache");
-    const hit = await faqCacheGet("What is Pensieve?");
+    const hit = await faqCacheGet("What is Trelix?");
     expect(hit).toEqual({ entry, tier: "exact" });
   });
 
@@ -218,7 +218,7 @@ describe("faqCacheGet", () => {
     };
     mockGetByKey(JSON.stringify(entry), "2000");
     const { faqCacheGet } = await import("./chat-cache");
-    await expect(faqCacheGet("What is Pensieve?")).resolves.toBeNull();
+    await expect(faqCacheGet("What is Trelix?")).resolves.toBeNull();
   });
 
   it("treats a matching corpus build tag as a hit", async () => {
@@ -231,7 +231,7 @@ describe("faqCacheGet", () => {
     };
     mockGetByKey(JSON.stringify(entry), "1000");
     const { faqCacheGet } = await import("./chat-cache");
-    await expect(faqCacheGet("What is Pensieve?")).resolves.toEqual({
+    await expect(faqCacheGet("What is Trelix?")).resolves.toEqual({
       entry,
       tier: "exact",
     });
@@ -247,7 +247,7 @@ describe("faqCacheGet", () => {
     };
     mockGetByKey(JSON.stringify(entry), null);
     const { faqCacheGet } = await import("./chat-cache");
-    await expect(faqCacheGet("What is Pensieve?")).resolves.toEqual({
+    await expect(faqCacheGet("What is Trelix?")).resolves.toEqual({
       entry,
       tier: "exact",
     });
@@ -256,7 +256,7 @@ describe("faqCacheGet", () => {
   it("fails open to null when Redis throws, and emits a distinguishable server.error event", async () => {
     redisMock.mget.mockRejectedValue(new Error("upstash down"));
     const { faqCacheGet } = await import("./chat-cache");
-    await expect(faqCacheGet("What is Pensieve?")).resolves.toBeNull();
+    await expect(faqCacheGet("What is Trelix?")).resolves.toBeNull();
     expect(redisMock.zadd).toHaveBeenCalledWith(
       "anvilry:trace:server.error",
       expect.anything(),
@@ -266,20 +266,20 @@ describe("faqCacheGet", () => {
   it("fails open to null when malformed JSON is stored", async () => {
     mockGetByKey("{not valid json", null);
     const { faqCacheGet } = await import("./chat-cache");
-    await expect(faqCacheGet("What is Pensieve?")).resolves.toBeNull();
+    await expect(faqCacheGet("What is Trelix?")).resolves.toBeNull();
   });
 
   it("fails open to null when Redis is not configured", async () => {
     redisStateRef.current = null;
     const { faqCacheGet } = await import("./chat-cache");
-    await expect(faqCacheGet("What is Pensieve?")).resolves.toBeNull();
+    await expect(faqCacheGet("What is Trelix?")).resolves.toBeNull();
     expect(redisMock.mget).not.toHaveBeenCalled();
   });
 
   it("returns null and touches no Redis calls when the kill switch is off", async () => {
     process.env.FAQ_CACHE_ENABLED = "false";
     const { faqCacheGet } = await import("./chat-cache");
-    await expect(faqCacheGet("What is Pensieve?")).resolves.toBeNull();
+    await expect(faqCacheGet("What is Trelix?")).resolves.toBeNull();
     expect(redisMock.mget).not.toHaveBeenCalled();
   });
 });
@@ -296,14 +296,14 @@ describe("faqCacheSet", () => {
     const { faqCacheSet, faqCacheKey, normalizeQuestion } =
       await import("./chat-cache");
     await faqCacheSet(
-      "What is Pensieve?",
+      "What is Trelix?",
       "It's a...",
       "us.anthropic.claude-sonnet-4-6",
       0.0012,
       CLEAN,
     );
 
-    const key = faqCacheKey(normalizeQuestion("What is Pensieve?"));
+    const key = faqCacheKey(normalizeQuestion("What is Trelix?"));
     expect(redisMock.set).toHaveBeenCalledWith(
       key,
       expect.stringContaining('"answer":"It\'s a..."'),
@@ -333,14 +333,14 @@ describe("faqCacheSet", () => {
     const { faqCacheSet, faqCacheKey, normalizeQuestion } =
       await import("./chat-cache");
     await faqCacheSet(
-      "What is Pensieve?",
+      "What is Trelix?",
       "It's a...",
       "us.anthropic.claude-sonnet-4-6",
       0.0012,
       CLEAN,
     );
 
-    const key = faqCacheKey(normalizeQuestion("What is Pensieve?"));
+    const key = faqCacheKey(normalizeQuestion("What is Trelix?"));
     expect(redisMock.set).toHaveBeenCalledWith(
       key,
       expect.anything(),
@@ -458,7 +458,7 @@ describe("faqCacheSet", () => {
 describe("faqCacheSemanticGet", () => {
   it("returns null when the semantic flag is off, without touching Redis", async () => {
     const { faqCacheSemanticGet } = await import("./chat-cache");
-    await expect(faqCacheSemanticGet("What is Pensieve?")).resolves.toBeNull();
+    await expect(faqCacheSemanticGet("What is Trelix?")).resolves.toBeNull();
     expect(redisMock.zrange).not.toHaveBeenCalled();
   });
 
@@ -466,14 +466,14 @@ describe("faqCacheSemanticGet", () => {
     process.env.FAQ_CACHE_SEMANTIC_MATCH = "true";
     redisStateRef.current = null;
     const { faqCacheSemanticGet } = await import("./chat-cache");
-    await expect(faqCacheSemanticGet("What is Pensieve?")).resolves.toBeNull();
+    await expect(faqCacheSemanticGet("What is Trelix?")).resolves.toBeNull();
   });
 
   it("returns null when the kill switch is off, even with the semantic flag on", async () => {
     process.env.FAQ_CACHE_SEMANTIC_MATCH = "true";
     process.env.FAQ_CACHE_ENABLED = "false";
     const { faqCacheSemanticGet } = await import("./chat-cache");
-    await expect(faqCacheSemanticGet("What is Pensieve?")).resolves.toBeNull();
+    await expect(faqCacheSemanticGet("What is Trelix?")).resolves.toBeNull();
     expect(redisMock.zrange).not.toHaveBeenCalled();
   });
 });
@@ -496,8 +496,8 @@ describe("faqCachePurge", () => {
     redisMock.del.mockResolvedValueOnce(1);
     const { faqCachePurge, faqCacheKey, normalizeQuestion } =
       await import("./chat-cache");
-    const result = await faqCachePurge("What is Pensieve?");
-    const key = faqCacheKey(normalizeQuestion("What is Pensieve?"));
+    const result = await faqCachePurge("What is Trelix?");
+    const key = faqCacheKey(normalizeQuestion("What is Trelix?"));
     expect(redisMock.del).toHaveBeenCalledWith(key);
     expect(redisMock.zrem).toHaveBeenCalledWith(
       "anvilry:chat:cache:index",
@@ -580,7 +580,7 @@ describe("faqCachePurge", () => {
 describe("FAQ cache — the reasoning summary stored beside the answer", () => {
   const CLEAN = "end_turn";
   const REASONING =
-    "The user asks about Pensieve, so I'll lead with its 2K+ daily users.";
+    "The user asks about Trelix, so I'll lead with its many users.";
 
   function storedEntry(call = 0): Record<string, unknown> {
     const [, json] = redisMock.set.mock.calls[call];
@@ -704,7 +704,7 @@ describe("FAQ cache — the reasoning summary stored beside the answer", () => {
     };
     mockGetByKey(JSON.stringify(entry), null);
     const { faqCacheGet } = await import("./chat-cache");
-    await expect(faqCacheGet("What is Pensieve?")).resolves.toEqual({
+    await expect(faqCacheGet("What is Trelix?")).resolves.toEqual({
       entry,
       tier: "exact",
     });
@@ -720,7 +720,7 @@ describe("FAQ cache — the reasoning summary stored beside the answer", () => {
     };
     mockGetByKey(JSON.stringify(legacy), null);
     const { faqCacheGet } = await import("./chat-cache");
-    const hit = await faqCacheGet("What is Pensieve?");
+    const hit = await faqCacheGet("What is Trelix?");
     expect(hit?.tier).toBe("exact");
     expect(hit?.entry.answer).toBe("It's a...");
     expect(hit?.entry).not.toHaveProperty("reasoning");
@@ -743,7 +743,7 @@ describe("FAQ cache — the reasoning summary stored beside the answer", () => {
     redisMock.zrange.mockResolvedValue(["k1"]);
     redisMock.mget.mockResolvedValue([JSON.stringify(stored)]);
     const { faqCacheSemanticGet } = await import("./chat-cache");
-    const hit = await faqCacheSemanticGet("What is Pensieve exactly?");
+    const hit = await faqCacheSemanticGet("What is Trelix exactly?");
     expect(hit?.tier).toBe("semantic");
     expect(hit?.entry.answer).toBe("It's a...");
     expect(hit?.entry).not.toHaveProperty("reasoning");
@@ -776,7 +776,7 @@ describe("FAQ cache — the reasoning summary stored beside the answer", () => {
 describe("FAQ cache — reasoning: the question-length bound, the read side and the round trip", () => {
   const CLEAN = "end_turn";
   const REASONING =
-    "The user asks about Pensieve, so I'll lead with its 2K+ daily users.";
+    "The user asks about Trelix, so I'll lead with its many users.";
 
   function storedEntry(call = 0): Record<string, unknown> {
     const [, json] = redisMock.set.mock.calls[call];
@@ -864,7 +864,7 @@ describe("FAQ cache — reasoning: the question-length bound, the read side and 
       };
       mockGetByKey(JSON.stringify(entry), null);
       const { faqCacheGet } = await import("./chat-cache");
-      const hit = await faqCacheGet("What is Pensieve?");
+      const hit = await faqCacheGet("What is Trelix?");
       expect(hit?.tier).toBe("exact");
       expect(hit?.entry.answer).toBe("It's a...");
       if (expected === undefined) {
@@ -886,7 +886,7 @@ describe("FAQ cache — reasoning: the question-length bound, the read side and 
     async (_label, asRead) => {
       const { faqCacheSet, faqCacheGet } = await import("./chat-cache");
       await faqCacheSet(
-        "What is Pensieve?",
+        "What is Trelix?",
         "It's a...",
         "m",
         0.5,
@@ -895,7 +895,7 @@ describe("FAQ cache — reasoning: the question-length bound, the read side and 
       );
       const [, written] = redisMock.set.mock.calls[0];
       mockGetByKey(asRead(written as string), null);
-      const hit = await faqCacheGet("what is pensieve");
+      const hit = await faqCacheGet("what is trelix");
       expect(hit?.tier).toBe("exact");
       expect(hit?.entry).toMatchObject({
         answer: "It's a...",
@@ -1142,7 +1142,7 @@ describe("FAQ cache — the reasoning policy holds where the questions really co
 });
 
 describe("FAQ cache — the deployment is the corpus tag", () => {
-  const QUESTION = "What is Pensieve?";
+  const QUESTION = "What is Trelix?";
   const ANSWER = "An answer written under one corpus.";
   const entryTaggedWith = (tag: string | number | null) => ({
     answer: ANSWER,
@@ -1208,9 +1208,9 @@ describe("FAQ cache — the deployment is the corpus tag", () => {
     ]);
     const { faqCacheSemanticGet } = await import("./chat-cache");
     vi.stubEnv("VERCEL_DEPLOYMENT_ID", "dpl_B");
-    await expect(faqCacheSemanticGet("What is Pensieve exactly?")).resolves.toBeNull();
+    await expect(faqCacheSemanticGet("What is Trelix exactly?")).resolves.toBeNull();
     vi.stubEnv("VERCEL_DEPLOYMENT_ID", "dpl_A");
-    expect((await faqCacheSemanticGet("What is Pensieve exactly?"))?.tier).toBe("semantic");
+    expect((await faqCacheSemanticGet("What is Trelix exactly?"))?.tier).toBe("semantic");
   });
 
   it("writes the embedding-augmented entry under the deployment id, and only that deployment's semantic lookup serves it", async () => {
@@ -1232,9 +1232,9 @@ describe("FAQ cache — the deployment is the corpus tag", () => {
     });
     redisMock.zrange.mockResolvedValue(["k1"]);
     redisMock.mget.mockResolvedValue([redisMock.set.mock.calls[1][1]]);
-    expect((await faqCacheSemanticGet("What is Pensieve exactly?"))?.tier).toBe("semantic");
+    expect((await faqCacheSemanticGet("What is Trelix exactly?"))?.tier).toBe("semantic");
     vi.stubEnv("VERCEL_DEPLOYMENT_ID", "dpl_B");
-    await expect(faqCacheSemanticGet("What is Pensieve exactly?")).resolves.toBeNull();
+    await expect(faqCacheSemanticGet("What is Trelix exactly?")).resolves.toBeNull();
   });
 
   it("compares the semantic tier against the stamp on a host that gives no id", async () => {
@@ -1250,11 +1250,11 @@ describe("FAQ cache — the deployment is the corpus tag", () => {
     redisMock.mget.mockResolvedValue([
       JSON.stringify({ ...entryTaggedWith("2000"), embedding: [1, 0] }),
     ]);
-    expect((await faqCacheSemanticGet("What is Pensieve exactly?"))?.tier).toBe("semantic");
+    expect((await faqCacheSemanticGet("What is Trelix exactly?"))?.tier).toBe("semantic");
     redisMock.mget.mockResolvedValue([
       JSON.stringify({ ...entryTaggedWith("1000"), embedding: [1, 0] }),
     ]);
-    await expect(faqCacheSemanticGet("What is Pensieve exactly?")).resolves.toBeNull();
+    await expect(faqCacheSemanticGet("What is Trelix exactly?")).resolves.toBeNull();
   });
 
   // What an entry can carry as its tag in Redis: an id, the stamp v3.12.0 wrote (the SDK hands a

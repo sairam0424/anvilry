@@ -304,7 +304,7 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     // Rewrite /:collection/:slug.md → /api/md/:collection/:slug so that AI crawlers
-    // can fetch raw markdown via canonical pretty-URLs (e.g. /work/pensieve.md).
+    // can fetch raw markdown via canonical pretty-URLs (e.g. /work/aava-code.md).
     return [
       // The homepage has no slug: /index.md is its explicit Markdown URL.
       { source: "/index.md", destination: "/api/md/home" },

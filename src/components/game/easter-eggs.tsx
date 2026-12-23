@@ -28,7 +28,7 @@ export function EasterEggs() {
       ? "\n(psst — type `secret` in Developer mode)"
       : "";
     console.log(
-      `%c~/ ${profile.name} %c\nGenAI & Backend Engineer — you found the console. 👋\nIf you're hiring for agent infra or event-driven backends, let's talk:\n${profile.email} · ${profile.links.github} · ${profile.links.npm} · ${profile.links.pypi} · ${profile.links.devto} · ${profile.links.substack}${secretHint}`,
+      `%c~/ ${profile.name} %c\n${profile.role} — you found the console. 👋\nBuilding agent infra or event-driven backends? Say hello:\n${profile.email} · ${profile.links.github} · ${profile.links.npm} · ${profile.links.pypi} · ${profile.links.devto} · ${profile.links.substack}${secretHint}`,
       "color:#38e1ff;font-weight:bold;font-size:14px",
       "color:#9aa3b8;font-size:12px",
     );

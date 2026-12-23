@@ -30,8 +30,8 @@ const GOLDEN_PAIRS = [
     category: "factual",
   },
   {
-    question: "What is Pensieve?",
-    expected: ["Pensieve", "production", "users"],
+    question: "What is Trelix?",
+    expected: ["retrieval", "index"],
     category: "rag",
   },
   {
@@ -51,8 +51,8 @@ const GOLDEN_PAIRS = [
     category: "rag",
   },
   {
-    question: "How many daily users did AAVA Code reach?",
-    expected: ["3K", "3000", "3,000"],
+    question: "What is AAVA Code?",
+    expected: ["VS Code", "coding assistant"],
     category: "rag",
   },
   {

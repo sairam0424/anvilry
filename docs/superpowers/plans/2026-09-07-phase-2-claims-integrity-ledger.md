@@ -50,10 +50,10 @@ import {
 describe("canonicalEncode", () => {
   it("produces a length-prefixed encoding of impactMetrics and achievements, in that fixed order", () => {
     const encoded = canonicalEncode({
-      impactMetrics: [{ value: "2K+" }],
+      impactMetrics: [{ value: "100" }],
       achievements: [{ title: "Test" }],
     });
-    const metricsJson = JSON.stringify([{ value: "2K+" }]);
+    const metricsJson = JSON.stringify([{ value: "100" }]);
     const achievementsJson = JSON.stringify([{ title: "Test" }]);
     expect(encoded).toBe(
       `${metricsJson.length}:${metricsJson}${achievementsJson.length}:${achievementsJson}`,
@@ -132,13 +132,13 @@ describe("currentClaimsMatchLastSeal", () => {
   });
 
   it("returns true when current fields hash to the same value as the last entry", () => {
-    const fields = { impactMetrics: [{ value: "2K+" }], achievements: [] };
+    const fields = { impactMetrics: [{ value: "100" }], achievements: [] };
     const entry = buildEntry(fields, null, "abc1234", "2026-09-07T00:00:00Z");
     expect(currentClaimsMatchLastSeal(fields, entry)).toBe(true);
   });
 
   it("returns false when current fields differ from what was last sealed", () => {
-    const sealed = buildEntry({ impactMetrics: [{ value: "2K+" }], achievements: [] }, null, "abc1234", "2026-09-07T00:00:00Z");
+    const sealed = buildEntry({ impactMetrics: [{ value: "100" }], achievements: [] }, null, "abc1234", "2026-09-07T00:00:00Z");
     const changed = { impactMetrics: [{ value: "5K+" }], achievements: [] };
     expect(currentClaimsMatchLastSeal(changed, sealed)).toBe(false);
   });

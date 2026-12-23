@@ -32,11 +32,11 @@ export function bootBanner404(): Line[] {
  * Kind "out" = readable identity content, announced by the live region.
  */
 export function bootBanner(): Line[] {
-  // Compact metrics, e.g. "2K+ users · 3K+ users · N OSS repos" — fits ~60 chars without
+  // Compact metrics, e.g. "Top 500 finalist · 250–300 students mentored · N OSS repos" — fits ~60 chars without
   // wrapping. Values are derived from impactMetrics, so the counts move with the content.
-  // Full sub-labels (Pensieve, AAVA Code) available via 'ls work' and 'stats' commands.
+  // Full sub-labels are available via the 'ls work' and 'stats' commands.
   const metricsShort = impactMetrics
-    .map((m) => `${m.value} ${m.label.replace("daily users", "users").replace("open-source repos", "OSS repos")}`)
+    .map((m) => `${m.value} ${m.label.replace("open-source repos", "OSS repos")}`)
     .join("  ·  ");
 
   const art: Line[] = [

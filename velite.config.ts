@@ -87,7 +87,7 @@ const work = defineCollection({
       slug: s.slug("work"),
       name: s.string(),
       role: s.string(),
-      register: s.string(), // honest contribution note, e.g. "Co-built · architected the backend"
+      register: s.string(), // honest contribution note, e.g. "Co-built · extended the agent loop and backend"
       summary: s.string(),
       metrics: s.array(s.object({ value: s.string(), label: s.string() })),
       tech: s.array(s.string()),

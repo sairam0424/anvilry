@@ -19,7 +19,7 @@ const QUICKSTART = [
   },
   {
     title: "// one case study as Markdown",
-    command: `curl -sS ${SITE_URL}/work/pensieve.md`,
+    command: `curl -sS ${SITE_URL}/work/aava-code.md`,
   },
   {
     title: "// the structured résumé",

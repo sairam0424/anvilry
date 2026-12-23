@@ -1,6 +1,6 @@
 # Anvilry
 
-> **Sairam Ugge** — GenAI & Backend Engineer. Live at **[anvilry.vercel.app](https://anvilry.vercel.app)**.
+> **Sairam Ugge** — Senior Associate Engineer (GenAI & Backend). Live at **[anvilry.vercel.app](https://anvilry.vercel.app)**.
 
 A recruiter-facing engineering portfolio built as a **beast with four switchable experiences over one canonical content source** — pick the way you want to explore the same verified work:
 
@@ -59,8 +59,8 @@ pnpm clean        # wipe .next/.turbo/.velite/node_modules/.cache (run after mov
 
 All site content is data-driven — no fabrication, mirrors the résumé / LinkedIn / GitHub pack:
 
-- `content/work/*.mdx` — **5 production systems** (Pensieve, AAVA Code, Wireframe Generator, Prompt-to-React, Execution Engine), honest *Co-built / architected* register + real metrics; optional `constraints` / `tradeoffs` feed the Decisions ledger.
-- `content/projects/*.mdx` — **18 projects** (16 open-source repos and 2 private ones; architecture + tech + commit counts only); an optional `decisions` frontmatter array records the trade-offs behind each.
+- `content/work/*.mdx` — **5 production systems** (AAVA Code, AI process engine, Wireframe Generator, Prompt-to-React, Execution Engine), honest *Co-built* register; optional `constraints` / `tradeoffs` feed the Decisions ledger.
+- `content/projects/*.mdx` — **20 projects** (18 open-source repos and 2 private ones; architecture + tech + commit counts only); an optional `decisions` frontmatter array records the trade-offs behind each.
 - `content/articles/*.mdx` — curated cross-posts (Dev.to, Hashnode, Medium, Substack, LinkedIn) plus native pieces; a cross-post card opens its `externalUrl` (or its `linkedNote` page), native pieces render inline. Live by default (`NEXT_PUBLIC_ARTICLES_ENABLED`).
 - `content/notes/*.{md,mdx}` — engineering notes (Inkforge-generated or hand-written). **Ships dark** in a default build (production and the Vercel build serve notes, observed 2026-11-01; `docs/configuration.md` has the details): unless `NEXT_PUBLIC_NOTES_ENABLED=true`, the data layer returns no notes, so `/notes`, the sitemap, RSS, `llms.txt`, the MCP tools, the chat corpus, and the raw-markdown (`.md`) endpoints all omit them together.
 - `src/lib/profile.ts` — identity, headline, impact metrics, skills, achievements, résumé variants.

@@ -114,8 +114,8 @@ describe("answerFromBody", () => {
 
   it("returns the answer of a body whose reasoning block is empty (what production sends for a plain answer)", () => {
     // Checked against production on 2026-10-01: the first bytes are U+001E U+0001 U+001E U+0002.
-    const body = `${THINKING_SENTINEL}${THINKING_END}I'm a GenAI & Backend Engineer at Ascendion.${frame}`;
-    expect(answerFromBody(body)).toBe("I'm a GenAI & Backend Engineer at Ascendion.");
+    const body = `${THINKING_SENTINEL}${THINKING_END}I'm a backend engineer at Ascendion.${frame}`;
+    expect(answerFromBody(body)).toBe("I'm a backend engineer at Ascendion.");
     expect(body.slice(0, body.indexOf(TRACE_DELIMITER))).toBe("");
   });
 

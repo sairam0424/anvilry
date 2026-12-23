@@ -43,7 +43,7 @@ export const personal = {
   /** Conversation starters for a recruiter / fellow engineer. */
   askMeAbout: [
     "Multi-agent orchestration tradeoffs",
-    "Scaling an event-driven backend to 3K daily users",
+    "Building event-driven backends for agents",
     "Redis Streams vs Kafka for streaming",
     "Mentoring & teaching DSA",
   ] as string[],
@@ -66,13 +66,13 @@ export const now = {
   /** ISO date, e.g. "2026-06-14". "" => the `now` command stays dark.
    *  Typed as plain string (not the literal) so the empty-safe `!== ""` gate stays
    *  valid whether or not it's been filled in. */
-  updated: "2026-06-14" as string,
+  updated: "2026-12-23" as string,
   /** 1–4 short lines: what I'm building / learning right now. */
   focus: [
-    "Pensieve & AAVA Code work at Ascendion",
-    "Architecting solutions across work and open source",
+    "AAVA and AAVA Code work at Ascendion",
+    "Upgrading agent harnesses and RAG pipelines",
     "Building open-source AI infrastructure",
-    "Deepening systems & distributed-systems knowledge — open to new roles",
+    "Deepening systems & distributed-systems knowledge",
   ] as string[],
 } as const;
 

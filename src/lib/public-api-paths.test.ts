@@ -24,7 +24,7 @@ describe("isPublicApiPath", () => {
       "/index.md",
       "/about.md",
       "/projects/trelix.md",
-      "/work/pensieve.md",
+      "/work/ai-process-engine.md",
     ]) {
       expect(isPublicApiPath(path), path).toBe(true);
     }
@@ -100,7 +100,7 @@ describe("proxy matcher", () => {
   it("wakes the proxy for every path it must stamp with headers", () => {
     for (const path of [
       `${API_V1_BASE}`,
-      `${API_V1_BASE}/work/pensieve`,
+      `${API_V1_BASE}/work/ai-process-engine`,
       BATCH_PATH,
       "/api/resume.json",
       "/api/github/stats",

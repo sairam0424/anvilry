@@ -81,7 +81,7 @@ Branch `feat/terminal-dev-mode` off latest `develop` (PR → develop per workflo
 
 ## Verification
 1. **Build/lint/test:** `pnpm build` green; coverage test fails the build if any command surfaces non-content / a command is missing from `help`.
-2. **Grounding:** `cat pensieve` shows the honest "Co-built · production-hardened" register + real metrics; `grep kafka` returns only real corpus lines; no command can emit a value absent from the content layer.
+2. **Grounding:** `cat ai-process-engine` shows the honest "Co-built · production-hardened" register + real metrics; `grep kafka` returns only real corpus lines; no command can emit a value absent from the content layer.
 3. **A11y (real Chromium + VoiceOver):** keyboard-only operable; output announced once-per-line (not per-char); autocomplete combobox works; overlay traps focus + restores on close; chips operable.
 4. **Reduced-motion / mobile (360px):** typewriter instant; terminal collapses; GraphIndex remains the default; escape hatch lands on a navigable Classic.
 5. **No regression:** Classic SEO untouched; R3F disposes on exit; `/` still SSG; files <500 lines.

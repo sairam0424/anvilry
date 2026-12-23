@@ -19,7 +19,7 @@ export const maxDuration = 10;
  * endpoint.
  *
  * Example: curl -u admin:$ADMIN_PASSWORD -X POST .../api/admin/faq-cache/purge
- *   -H "Content-Type: application/json" -d '{"question":"What is Pensieve?"}'
+ *   -H "Content-Type: application/json" -d '{"question":"What is Trelix?"}'
  */
 // Rejects a declared body over this before ever calling req.json() — mirrors
 // the same declared-Content-Length-before-parse guard /api/chat/route.ts

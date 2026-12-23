@@ -1421,12 +1421,12 @@
       "preview": "> **Version:** v1.0.0 — knowledge base bootstrapped 2026-06-24. Active domains: content, seo, perfor"
     },
     "ARCHITECTURE.md:9": {
-      "fp": "f947b14ac3ea",
+      "fp": "41eba90f1609",
       "citedBy": [
         "12-docs-knowledge-and-harness.md",
         "README.md"
       ],
-      "preview": "> **Scope:** the domain table, layout map and invariants below describe Anvilry v3.19.0 (`package.js"
+      "preview": "> **Scope:** the domain table, layout map and invariants below describe Anvilry v3.20.0 (`package.js"
     },
     "CHANGELOG.md:100": {
       "fp": "fb2baf330198",
@@ -2005,6 +2005,14 @@
       ],
       "preview": "[1.0.0]: https://github.com/sairam0424/anvilry/releases/tag/v1.0.0"
     },
+    "CHANGELOG.md:22": {
+      "fp": "b9042e4eea6c",
+      "citedBy": [
+        "12-docs-knowledge-and-harness.md",
+        "README.md"
+      ],
+      "preview": "- **Security.** `vite` 8.3.7, `ws` 7.5.14 and 8.23.0, and `cross-spawn` 7.1.2 clear 2 critical and 4"
+    },
     "CHANGELOG.md:24": {
       "fp": "fde5950755e9",
       "citedBy": [
@@ -2062,6 +2070,14 @@
         "12-docs-knowledge-and-harness.md"
       ],
       "preview": "alert script."
+    },
+    "CHANGELOG.md:7": {
+      "fp": "c0fd5821189a",
+      "citedBy": [
+        "12-docs-knowledge-and-harness.md",
+        "README.md"
+      ],
+      "preview": "## [3.20.0] — 2026-12-24"
     },
     "CHANGELOG.md:70": {
       "fp": "12c6f12ae754",
@@ -2138,12 +2154,12 @@
       "preview": "table ever disagrees with it."
     },
     "DEPLOY.md:5": {
-      "fp": "243c1824c6e4",
+      "fp": "faa408d920ca",
       "citedBy": [
         "12-docs-knowledge-and-harness.md",
         "README.md"
       ],
-      "preview": "Claude on **AWS Bedrock**. Describes Anvilry v3.19.0 (`package.json` 3.19.0), i.e. `main` @ `a929932"
+      "preview": "Claude on **AWS Bedrock**. Describes Anvilry v3.20.0 (`package.json` 3.20.0), i.e. `main` @ `a929932"
     },
     "DEPLOY.md:96": {
       "fp": "f5c419e6b5b6",
@@ -2174,12 +2190,12 @@
       "preview": "| `NEXT_PUBLIC_AVATAR_POSITION` | v3.3 | Avatar layout position when `NEXT_PUBLIC_HERO_MODE=avatar`."
     },
     "docs/configuration.md:5": {
-      "fp": "bb46d8a1893c",
+      "fp": "64b0f8be1f98",
       "citedBy": [
         "12-docs-knowledge-and-harness.md",
         "README.md"
       ],
-      "preview": "> **Scope:** describes Anvilry v3.19.0 (`package.json` 3.19.0), i.e. `main` @ `a929932` (`package.js"
+      "preview": "> **Scope:** describes Anvilry v3.20.0 (`package.json` 3.20.0), i.e. `main` @ `a929932` (`package.js"
     },
     "docs/README.md:29": {
       "fp": "3df16b7c843e",
@@ -3581,14 +3597,14 @@
       "preview": "\"@modelcontextprotocol/sdk\": \"1.32.0\","
     },
     "package.json:3": {
-      "fp": "f166e93320a9",
+      "fp": "09e88dbb6889",
       "citedBy": [
         "12-docs-knowledge-and-harness.md",
         "13-dependencies-and-versions.md",
         "15-invariants-and-gotchas.md",
         "README.md"
       ],
-      "preview": "\"version\": \"3.19.0\","
+      "preview": "\"version\": \"3.20.0\","
     },
     "package.json:33": {
       "fp": "aa55e91eacb8",
@@ -24702,13 +24718,13 @@
       "preview": "}"
     },
     "TELEMETRY.md:7": {
-      "fp": "e0bdf2d3a37e",
+      "fp": "713cbf0d51b2",
       "citedBy": [
         "12-docs-knowledge-and-harness.md",
         "14b-subsystems.md",
         "README.md"
       ],
-      "preview": "> **Scope:** describes Anvilry v3.19.0 (`package.json` 3.19.0), i.e. `main` @ `a929932` (v3.6.0) **p"
+      "preview": "> **Scope:** describes Anvilry v3.20.0 (`package.json` 3.20.0), i.e. `main` @ `a929932` (v3.6.0) **p"
     },
     "tsconfig.json:26": {
       "fp": "84bbcb60e727",

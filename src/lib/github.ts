@@ -45,6 +45,8 @@ export const REPO_ALLOWLIST: readonly string[] = [
   "RateCap",
   "daily-dose",
   "nh-deck",
+  "boldiary",
+  "kaan-machine-health",
   "anvilry",
   "kelvran/gateway",
   "mcpsmiths/cost-guard-mcp",

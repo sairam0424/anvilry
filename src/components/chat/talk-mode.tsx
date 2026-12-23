@@ -393,7 +393,7 @@ export function TalkMode({
           )}
           {!youSaid && !answerText && (
             <p className="text-sm text-fg-subtle">
-              Ask about my work, projects, or what I&apos;m looking for.
+              Ask about my work, projects, or what I&apos;m building.
             </p>
           )}
         </div>

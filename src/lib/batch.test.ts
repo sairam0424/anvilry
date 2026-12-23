@@ -379,7 +379,7 @@ describe("parseBatchBody: each operation may appear once", () => {
     const sameOperation: [string, string][] = [
       ["/api/v1/profile", "/api/v1/profile"],
       ["/api/v1/profile", "/api/v1/profile?junk=1"],
-      ["/api/v1/work/pensieve", "/api/v1/work/pensieve?x=1&y=2"],
+      ["/api/v1/work/ai-process-engine", "/api/v1/work/ai-process-engine?x=1&y=2"],
       ["/api/v1/github/stats", "/api/v1/github/stats?x=1"],
       ["/api/v1/search?q=kafka", "/api/v1/search?q=kafka&junk=1"],
       ["/api/v1/search?q=kafka&a=1", "/api/v1/search?z=2&q=kafka"],
@@ -404,7 +404,7 @@ describe("parseBatchBody: each operation may appear once", () => {
 
   it("accepts items that differ in a value the route reads", () => {
     const different: string[][] = [
-      ["/api/v1/work/pensieve", "/api/v1/work/aava-code"],
+      ["/api/v1/work/ai-process-engine", "/api/v1/work/aava-code"],
       ["/api/v1/work", "/api/v1/projects"],
       ["/api/v1/search?q=kafka", "/api/v1/search?q=mcp", "/api/v1/search"],
       ["/api/v1/decisions?tag=mcp", "/api/v1/decisions?tag=security", "/api/v1/decisions"],

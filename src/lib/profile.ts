@@ -7,7 +7,7 @@ import { publicProjects } from "@/lib/content";
 
 export const profile = {
   name: "Sairam Ugge",
-  role: "GenAI & Backend Engineer",
+  role: "Senior Associate Engineer (GenAI & Backend)",
   company: "Ascendion",
   tenure: "Jun 2024 – Present",
   location: "Hyderabad, India",
@@ -17,10 +17,10 @@ export const profile = {
   headline:
     "I build production multi-agent LLM systems and the event-driven backends behind them.",
   subhead:
-    "I co-built Pensieve and architected the AAVA Code backend at Ascendion, and build open-source AI infrastructure in the open.",
+    "At Ascendion I work on AAVA, an agent orchestration platform. Outside work, I build open-source AI infrastructure in the open.",
   // One sentence, shared by llms.txt and the Markdown twin of the homepage.
   availability:
-    "Open to Backend, GenAI & Full-Stack engineering roles. Remote or Hyderabad, India.",
+    "Based in Hyderabad, India. Happy to connect with people building agents and backend systems.",
   email: "uggesairam0000@gmail.com",
   calendlyUrl: "https://calendly.com/sairamugge/30min",
   links: {
@@ -42,7 +42,8 @@ export const profile = {
   githubUser: "sairam0424",
 } as const;
 
-/** Headline metrics for the above-the-fold impact strip (all real, work-context).
+/** Headline metrics for the above-the-fold impact strip (all real and public: no
+ *  employer usage or performance figures).
  *  The repo count is DERIVED from the content layer (publicProjects.length), not hand-typed,
  *  so it can never drift from the actual published projects — structurally pinning the
  *  one banner number the audit flagged as un-sourced. */
@@ -53,16 +54,16 @@ export const impactMetrics: {
   href: string;
 }[] = [
   {
-    value: "2K+",
-    label: "daily users",
-    sub: "Pensieve",
-    href: "/work/pensieve",
+    value: "Top 500",
+    label: "finalist",
+    sub: "Scaler x Wispr Flow",
+    href: "/about",
   },
   {
-    value: "3K+",
-    label: "daily users",
-    sub: "AAVA Code · 5+ clients",
-    href: "/work/aava-code",
+    value: "250–300",
+    label: "students mentored",
+    sub: "DSA",
+    href: "/about",
   },
   {
     value: `${publicProjects.length}`,
@@ -125,9 +126,13 @@ export const skills: { group: string; items: string[] }[] = [
 ];
 
 export const achievements = [
-  { title: "Google Code Jam 2023", detail: "AIR 420 · 3,687 / 85,000+" },
+  {
+    title: "Scaler x Wispr Flow hackathon",
+    detail: "BolDiary · Top 500 finalist · 1 lakh+ registrations",
+  },
+  { title: "iQOO Builders Cup 2026", detail: "Kaan · Top 100 of 1 lakh+ entrants" },
+  { title: "Google Code Jam 2023", detail: "Rank 3,687" },
   { title: "Meta Hacker Cup 2022", detail: "4,048 / 70,000+" },
-  { title: "Flipkart GRiD 2022", detail: "Top tier · 1,325 / 40,000+" },
   { title: "Institute Rank 1", detail: "GeeksforGeeks & InterviewBit" },
   {
     title: "Mentored 250–300 students",
@@ -139,7 +144,7 @@ export const achievements = [
 export const resumeVariants = [
   {
     label: "Sairam Resume",
-    file: "/resume/Sairam_Resume_MX_E.pdf",
+    file: "/resume/Sairam_Resume_1.pdf",
     tag: "Backend & GenAI",
   },
 ];

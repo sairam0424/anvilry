@@ -1,0 +1,73 @@
+---
+slug: boldiary
+name: BolDiary
+tagline: "Spoken Hindi home visits become records an ASHA reviews and confirms; offline once built"
+group: Tooling & Lab
+repo: https://github.com/sairam0424/boldiary/tree/9d9dca4
+commits: 319
+dateCreated: 2026-11-28
+license: Apache-2.0
+tech: [Python, FastAPI, Vosk, Piper, SQLite, WebSockets, Docker, JavaScript, Pydantic, Playwright]
+pinned: false
+featured: true
+order: 9.1
+excerpt: "A solo hackathon web app that turns an ASHA health worker's spoken Hindi visit note into a draft record she reviews and corrects before saving. Vosk transcribes on the same machine, words that match a keyword list are highlighted for review, and the app reads the record back in Hindi. It runs with no internet or keys once its image is built. Top 500 finalist in the Scaler x Wispr Flow hackathon. Not clinically validated, not for patient care."
+decisions:
+  - title: "A small on-device speech model over a cloud speech service"
+    body: "I run Vosk's small Hindi model inside the container, so once the image is built a visit needs no internet and no key. The alternative was a cloud speech service, which may recognise better but needs a network and a key and sends audio off the device. The price is mistakes: on 418 FLEURS read-speech clips the word error rate was 0.187 (95% CI 0.172-0.203), and on my own microphone tries the model misheard blood-pressure words. That is why the draft is read back for her to confirm."
+    tags: [speech, offline, trade-off]
+  - title: "Two recognisers on the same audio"
+    body: "Vosk gives no word confidence for N-best results, so I run two recognisers on the same frames. One supplies the text and confidences. The other only supplies alternative guesses, and on a live microphone turn a danger word found there alone is a yellow check, never red; the built-in sample clips send no alternatives. The cost is a second recogniser and more checking. A word found only by the second one is never red, so what it adds is yellow checks. In hand-entered counts that no script in the repository reproduces, on synthetic sentences each spoken in seven conditions (clean, phone line, noise and babble), renderings with a red-level sign that raised a flag at any level rose from 116/252 (95% CI 40.0-52.2%) to 151/252 (95% CI 53.8-65.8%), and renderings with no red-level sign that raised any flag rose from 105/448 (95% CI 19.8-27.6%) to 114/448 (95% CI 21.6-29.7%). Some of that second group are meant to raise a yellow check, so it is not a false-alarm rate, and the repeated sentences make both intervals too narrow."
+    tags: [speech, n-best, trade-off]
+  - title: "A doubtful match becomes a yellow check, not silence"
+    body: "Negation and tense in Hindi are easy to get wrong. When a sign listed for this kind of visit matches, I try not to drop a doubtful match quietly: past tense, an unsure word, a dialect form or a negator I cannot tie to the sign all become a yellow check. A clearly denied match is left off, and so is some wording that belongs to another visit type, where the lists overlap too much. Showing only confident matches would be quieter but would lose signs without a trace. The cost is more for her to check, and errors remain both ways: on the sealed text set, 8/86 (95% CI 4.8-17.3%) denied signs were raised anyway, and of the 151 red-level signs said, 32 were not raised as red: 7 showed only as a yellow check and 25 raised no flag at all."
+    tags: [hindi, negation, safety]
+  - title: "A sealed test set kept outside the repository"
+    body: "The held-out sentences, written and labelled by AI agents, would stop being unseen as soon as their failures guided fixes. So before making any such fix I froze a further set of 324 cases outside the repository and committed only its hash. Committing every sentence would let anyone re-run it, but I would end up tuning against it. The cost is verification: the repository cannot show how often the sealed set was scored or who wrote and labelled it, and a clone cannot rebuild its figures. Read those numbers as my own report."
+    tags: [evaluation, held-out-data]
+---
+
+**BolDiary** is a voice-first web app for ASHA community health workers in India: she speaks a home visit in Hindi, with English medical words mixed in, checks the draft record, hears it read back and saves it. It was built solo for the Scaler x Wispr Flow "India Runs on Voice" hackathon and was a Top 500 finalist, in a hackathon with 1 lakh+ registrations. It is for demonstration, not for patient care; all its visit data is fictional, and nobody but its author has used it.
+
+- **Live Hindi transcript** — speech streams over a WebSocket to a Vosk model on the same machine, and the words appear as she speaks.
+- **A draft that keeps its source words** — the speech becomes a structured visit record, and every spoken field keeps the words it came from.
+- **Danger-sign words highlighted** — words that match a keyword list the builder wrote show as a red banner, doubtful matches as a yellow check. It never diagnoses, and no banner is not proof of safety.
+- **Read-back and one-field correction** — the record is read back in Hindi; she confirms by voice or button, or corrects one field by voice.
+- **Empty over guessed** — when blood-pressure words give no usable pair, the value stays empty and is marked for her to check (on an antenatal visit, also when no pressure is heard at all). On an antenatal or unclassified visit, a heard 140 systolic or 90 diastolic or more, or a pressure said to be high, also raises a yellow check.
+- **Offline once built** — the first build needs the internet; after that there is no internet and no key.
+- **Audio is not stored** — the app saves a record and transcript after she confirms, and keeps transcript text out of the server logs.
+- **Demo without a microphone** — a sample-voice button plays a synthetic visit through the same speech path, or the visit can be typed.
+
+> As of 2026-12-24: the repository link opens commit 9d9dca4 (319 commits), which is what this page describes. It includes work done after the hackathon submission (commit 7ac50e5); the domain rules and speech code are unchanged since then. Every figure here comes from synthetic speech, read speech or typed text, not from field audio.
+
+## Architecture
+
+One Docker Compose service runs a FastAPI app that holds the API, the speech WebSocket and a browser UI in plain JavaScript modules. Vosk runs on a thread pool so recognition does not block the event loop. Extraction, numbers, dates, blood pressure, danger words and reply handling live in `app/domain`, largely as pure functions, and the keyword list is a data file marked as needing clinician review.
+
+Piper speaks the read-back from a supervised child process, with browser speech and then text as fallbacks. Visits go to one SQLite file in WAL mode. The container runs as a non-root user on a read-only filesystem, Python packages are hash-locked, and an evaluation harness records each rate with an interval, with a gate script that fails when a metric gets clearly worse or goes missing.
+
+## How It Works
+
+1. **Speak** — she talks through the visit in Hindi and watches the transcript.
+2. **Draft** — the words become record fields, each tied to what was said.
+3. **Highlight** — matching words are marked red or yellow for her to review.
+4. **Read back** — the app reads the record aloud; she confirms or corrects a field.
+5. **Save** — the confirmed record is written to SQLite on the same machine.
+
+## What Was Measured
+
+- **Speech recognition** — word error rate 0.187 (95% CI 0.172-0.203) on 418 FLEURS Hindi read-speech clips through the app's speech path. This is not ASHA speech.
+- **Danger words, sealed text set** — 119/151 (95% CI 71.6-84.6%) red-level signs said were raised as red, and 126/151 (95% CI 76.7-88.5%) were flagged at some level, on a set of 324 fictional typed cases.
+- **Denied signs raised anyway** — 8/86 (95% CI 4.8-17.3%) on the same set; lower is better.
+- **Spoken end to end** — 28/36 (95% CI 61.9-88.3%) utterances had every expected red-level sign raised as red, on clean synthetic speech from one voice, in one run. All 36 are the extractor's own test cases, written with the rules, so the 36/36 (95% CI 90.4-100.0%) that the same script gives as plain text is a ceiling, not a score on new wording.
+- **Blood pressure** — 37/39 (95% CI 83.1-98.6%) utterances read exactly on the same clean synthetic speech; with computer-made white noise 20 dB below the speech it was 20/39 (95% CI 36.2-66.1%). These are scripted sentences the rules were written around (39/39 as plain text), so neither is a score on new wording.
+
+## Limits
+
+- Not clinically validated. No clinician has checked the keyword list.
+- The list misses signs: on the sealed text set, 25 of 151 red-level signs said raised no flag at all.
+- The development and held-out sentences were written and labelled by AI agents, and no native speaker reviewed the test sets.
+- Not tested with outside users, a real accent range or real noise. On the author's own first microphone tries the model misheard blood-pressure words and dropped later phrases of a long sentence.
+- There is no sign-in, so anyone who can reach its port can read saved visits.
+- It needs a laptop or mini-PC with Docker; use from a phone has not been tested.
+- The app's own code is Apache-2.0. The Piper engine is GPL-3.0-or-later and runs as a separate process, and the Hindi voice and sample clips are treated as non-commercial (CC BY-NC-SA 4.0).

@@ -15,7 +15,7 @@ vi.mock("@/lib/redis", () => ({ redis: redisMock }));
 import { POST } from "./route";
 
 const ADMIN_SECRET = "good";
-const QUESTION = "What is Pensieve?";
+const QUESTION = "What is Trelix?";
 const OVERSIZE_CONTENT_LENGTH = String(5 * 1024);
 
 function basic(secret: string): string {

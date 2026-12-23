@@ -186,10 +186,10 @@ describe("terminal command registry", () => {
   });
 
   it("cat shows a real dossier with the honest register; rejects a fake slug", () => {
-    const text = runCommand("cat pensieve")
+    const text = runCommand("cat ai-process-engine")
       .lines.map((l) => l.text)
       .join("\n");
-    expect(text).toContain("Pensieve");
+    expect(text).toContain("AI process engine");
     // Cat now uses box format: "◇ register      Co-built..."
     expect(text).toMatch(/register\s+Co-built/);
     expect(runCommand("cat nope").lines.some((l) => l.kind === "err")).toBe(
@@ -411,7 +411,7 @@ describe("terminal command registry", () => {
     // Args are STRIPPED — a searched term / slug / email never reaches analytics.
     expect(commandEventName("grep someone@example.com")).toBe("grep");
     expect(commandEventName("open my-private-slug")).toBe("open");
-    expect(commandEventName("cat   pensieve")).toBe("cat"); // multi-space
+    expect(commandEventName("cat   ai-process-engine")).toBe("cat"); // multi-space
     // Unrecognized first token folds into a single bucket (no free-text leak).
     expect(commandEventName("rm -rf /")).toBe("unknown");
     expect(commandEventName("")).toBe("unknown");

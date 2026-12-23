@@ -108,6 +108,13 @@ describe("mcp tools", () => {
     }
   });
 
+  it("the old résumé address redirects permanently to the current PDF", async () => {
+    const { GET } = await import("@/app/resume/Sairam_Resume_MX_E.pdf/route");
+    const res = GET();
+    expect(res.status).toBe(308);
+    expect(res.headers.get("location")).toBe("/resume/Sairam_Resume_1.pdf");
+  });
+
   it("list_decisions returns real ledger entries and supports an optional tag filter", () => {
     const all = listDecisionsData();
     expect(all.length).toBeGreaterThan(0);

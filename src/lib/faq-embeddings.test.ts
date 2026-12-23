@@ -64,7 +64,7 @@ describe("embedText", () => {
   it("returns the embedding vector on a successful InvokeModel call", async () => {
     sendMock.mockResolvedValueOnce(fixtureResponse([0.1, 0.2, 0.3]));
     const { embedText } = await import("./faq-embeddings");
-    await expect(embedText("what is pensieve")).resolves.toEqual([
+    await expect(embedText("what is trelix")).resolves.toEqual([
       0.1, 0.2, 0.3,
     ]);
   });
@@ -72,14 +72,14 @@ describe("embedText", () => {
   it("returns null (never throws) when the Bedrock call fails", async () => {
     sendMock.mockRejectedValueOnce(new Error("throttled"));
     const { embedText } = await import("./faq-embeddings");
-    await expect(embedText("what is pensieve")).resolves.toBeNull();
+    await expect(embedText("what is trelix")).resolves.toBeNull();
   });
 
   it("returns null when Bedrock credentials are unset", async () => {
     delete process.env.BEDROCK_ACCESS_KEY_ID;
     delete process.env.BEDROCK_SECRET_ACCESS_KEY;
     const { embedText } = await import("./faq-embeddings");
-    await expect(embedText("what is pensieve")).resolves.toBeNull();
+    await expect(embedText("what is trelix")).resolves.toBeNull();
     expect(sendMock).not.toHaveBeenCalled();
   });
 
@@ -88,13 +88,13 @@ describe("embedText", () => {
       body: new TextEncoder().encode(JSON.stringify({})),
     });
     const { embedText } = await import("./faq-embeddings");
-    await expect(embedText("what is pensieve")).resolves.toBeNull();
+    await expect(embedText("what is trelix")).resolves.toBeNull();
   });
 
   it("bounds the InvokeModel call with an abort signal", async () => {
     sendMock.mockResolvedValueOnce(fixtureResponse([0.1, 0.2, 0.3]));
     const { embedText } = await import("./faq-embeddings");
-    await embedText("what is pensieve");
+    await embedText("what is trelix");
     const [, options] = sendMock.mock.calls[0];
     expect(options?.abortSignal).toBeInstanceOf(AbortSignal);
   });
@@ -102,6 +102,6 @@ describe("embedText", () => {
   it("returns null (never throws) when the call is aborted", async () => {
     sendMock.mockRejectedValueOnce(new Error("AbortError"));
     const { embedText } = await import("./faq-embeddings");
-    await expect(embedText("what is pensieve")).resolves.toBeNull();
+    await expect(embedText("what is trelix")).resolves.toBeNull();
   });
 });

@@ -2,30 +2,23 @@
 slug: wireframe-generator
 name: Wireframe Generator
 role: GenAI Wireframe Generator · Ascendion
-register: Co-built · production-ready
-summary: I co-built a GenAI-powered wireframe generator that converts product inputs (PRDs, sketches, prompts) into production-ready UI artifacts, delivered as a full vertical slice within Experience Studio over an SSE real-time architecture.
+register: Co-built · front end
+summary: I built front-end features for a GenAI wireframe generator that turns text and image inputs into editable HTML screens.
 metrics:
-  - { value: "40%", label: "fewer UX iteration cycles (5 rounds → 3)" }
-  - { value: "60%", label: "faster prototyping" }
-  - { value: "500+", label: "users daily" }
-tech: [GenAI, Angular, SSE, "Real-Time Rendering", "Backend Stream Handling"]
+  - { value: "Canvas", label: "pan and zoom" }
+  - { value: "Editor", label: "Monaco with live preview" }
+  - { value: "SSE", label: "streaming with reconnect" }
+tech: ["GenAI", "Angular", "Monaco", "SSE", "Live Preview"]
 order: 3
-constraints: "The entire vertical slice — UI design, Angular frontend, backend stream handling, and real-time rendering — had to ship in roughly one week without compromising stability. Existing Experience Studio clients couldn't be disrupted."
-tradeoffs: "Chose SSE over WebSockets for the real-time rendering pipeline: lower infrastructure overhead, works through existing HTTP proxies, and sufficient for the unidirectional wireframe stream. The tradeoff is no bidirectional channel — acceptable since the generation flow is inherently one-way."
 ---
 
-## Problem
+## Context
 
-Turning product inputs into UI prototypes was slow and iteration-heavy, with UX review cycles dragging through 5 rounds before sign-off. Product teams needed a way to go from PRDs, sketches, and prompts to usable UI artifacts without that overhead.
+A GenAI tool that turns text and image inputs into editable HTML screens.
 
-## Approach
+## What I built
 
-I **co-built** a **GenAI**-powered wireframe generator that converts product inputs (PRDs, sketches, prompts) into production-ready UI artifacts. As part of **Experience Studio**, the "Generate Wireframes V2" slice was delivered end-to-end in roughly one week under an aggressive timeline — covering UI design, **Angular** integration on the frontend, **backend stream handling**, and **real-time rendering** powered by an **SSE** real-time architecture, without compromising scalability or stability.
+- Parts of the Angular front end: a pan-and-zoom design canvas and a Monaco code editor.
+- Live preview, and SSE streaming with reconnect.
 
-## Impact
-
-- Reduced UX iteration cycles by **40%** (from **5 review rounds to 3**).
-- Accelerated prototyping by **60%**.
-- Serves **500+ users daily**.
-
-> **Contribution:** I co-built this generator collaboratively — delivering the full vertical slice (UI design, Angular frontend integration, backend stream handling, and real-time rendering) end-to-end under an aggressive ~1-week timeline.
+> **Contribution:** Co-built with the team. My part was on the front end.

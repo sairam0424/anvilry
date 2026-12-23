@@ -32,7 +32,7 @@ export function Contact() {
     <Section
       id="contact"
       label="// let's talk"
-      title="Open to Backend, GenAI & Full-Stack roles"
+      title="Get in touch"
     >
       <Reveal>
         <div className="card-surface flex flex-col items-start justify-between gap-6 p-8 sm:flex-row sm:items-center">

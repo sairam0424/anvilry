@@ -1428,7 +1428,15 @@
       ],
       "preview": "> **Scope:** the domain table, layout map and invariants below describe Anvilry v3.19.0 (`package.js"
     },
-    "CHANGELOG.md:1028": {
+    "CHANGELOG.md:100": {
+      "fp": "fb2baf330198",
+      "citedBy": [
+        "12-docs-knowledge-and-harness.md",
+        "README.md"
+      ],
+      "preview": "## [3.18.0] — 2026-11-02"
+    },
+    "CHANGELOG.md:1045": {
       "fp": "87a4c32b93f0",
       "citedBy": [
         "12-docs-knowledge-and-harness.md",
@@ -1436,7 +1444,7 @@
       ],
       "preview": "## [3.6.0] — 2026-08-21"
     },
-    "CHANGELOG.md:1032": {
+    "CHANGELOG.md:1049": {
       "fp": "afe76b8d59a6",
       "citedBy": [
         "11-config-build-ci-infra.md",
@@ -1444,49 +1452,49 @@
       ],
       "preview": "### Fixed"
     },
-    "CHANGELOG.md:1049": {
+    "CHANGELOG.md:1066": {
       "fp": "a2656816da7a",
       "citedBy": [
         "13-dependencies-and-versions.md"
       ],
       "preview": "**Same blind spot as v3.5.0's `pnpm`-field migration, one key later**: *CI passes* is not *it instal"
     },
-    "CHANGELOG.md:1072": {
+    "CHANGELOG.md:1089": {
       "fp": "f7f3216c3072",
       "citedBy": [
         "11-config-build-ci-infra.md"
       ],
       "preview": "not a constraint), so one omission would fall through `:59` and render a raw `devto`."
     },
-    "CHANGELOG.md:1075": {
+    "CHANGELOG.md:1092": {
       "fp": "9edfda6966ef",
       "citedBy": [
         "12-docs-knowledge-and-harness.md"
       ],
       "preview": "- **`ci.yml` job `install-pnpm-11`** (`ci.yml:124-171`) — the only job running a pnpm other than the"
     },
-    "CHANGELOG.md:1077": {
+    "CHANGELOG.md:1094": {
       "fp": "d7d08591d295",
       "citedBy": [
         "12-docs-knowledge-and-harness.md"
       ],
       "preview": "itself a build failure, then runs the guard below."
     },
-    "CHANGELOG.md:1084": {
+    "CHANGELOG.md:1101": {
       "fp": "78c2d4537bb4",
       "citedBy": [
         "12-docs-knowledge-and-harness.md"
       ],
       "preview": "stays under 1,285,000 B and (b) **three.js stays off the first-load critical path**, which a"
     },
-    "CHANGELOG.md:1106": {
+    "CHANGELOG.md:1123": {
       "fp": "5095a19adb55",
       "citedBy": [
         "14b-subsystems.md"
       ],
       "preview": "`main` is not branch-protected and the check was already absent from PR #155's rollup, so no gate"
     },
-    "CHANGELOG.md:1118": {
+    "CHANGELOG.md:1135": {
       "fp": "0c595a592a06",
       "citedBy": [
         "12-docs-knowledge-and-harness.md",
@@ -1494,28 +1502,28 @@
       ],
       "preview": "- `web-vitals` `5.3.0 → 6.1.1` — **major**, but the three functions this repo uses (`onLCP`, `onINP`"
     },
-    "CHANGELOG.md:1120": {
+    "CHANGELOG.md:1137": {
       "fp": "f8dc5506feac",
       "citedBy": [
         "12-docs-knowledge-and-harness.md"
       ],
       "preview": "## [3.5.0] — 2026-08-21"
     },
-    "CHANGELOG.md:1134": {
+    "CHANGELOG.md:1151": {
       "fp": "b10847c33a09",
       "citedBy": [
         "14-subsystems.md"
       ],
       "preview": "- **`llms.txt` advertised a dead MCP transport.** It published `${BASE}/api/mcp/sse`, but the"
     },
-    "CHANGELOG.md:1137": {
+    "CHANGELOG.md:1154": {
       "fp": "a876bd2d0d1b",
       "citedBy": [
         "14-subsystems.md"
       ],
       "preview": "pointing them at nothing. **Public artifact change.**"
     },
-    "CHANGELOG.md:1141": {
+    "CHANGELOG.md:1158": {
       "fp": "907db8726a39",
       "citedBy": [
         "12-docs-knowledge-and-harness.md",
@@ -1523,7 +1531,7 @@
       ],
       "preview": "- **`/mcp` documented 7 of 9 registered MCP tools.** `list_all_content` and `get_content_item`"
     },
-    "CHANGELOG.md:1143": {
+    "CHANGELOG.md:1160": {
       "fp": "c967c6044c37",
       "citedBy": [
         "12-docs-knowledge-and-harness.md",
@@ -1531,35 +1539,35 @@
       ],
       "preview": "set-equality against the route's `registerTool` calls, so the build fails if they drift."
     },
-    "CHANGELOG.md:1166": {
+    "CHANGELOG.md:1183": {
       "fp": "b87d6402a897",
       "citedBy": [
         "14-subsystems.md"
       ],
       "preview": "- **`/api/visit` resolved the client IP from the spoofable end of `x-forwarded-for`.** It took the"
     },
-    "CHANGELOG.md:1171": {
+    "CHANGELOG.md:1188": {
       "fp": "6904a0e277ed",
       "citedBy": [
         "14-subsystems.md"
       ],
       "preview": "is a latent fallback inconsistency, not a live bypass."
     },
-    "CHANGELOG.md:1181": {
+    "CHANGELOG.md:1198": {
       "fp": "e87c24791291",
       "citedBy": [
         "11-config-build-ci-infra.md"
       ],
       "preview": "- Corrected in-code comments that misdescribed their own code, including a banner claiming a test"
     },
-    "CHANGELOG.md:1183": {
+    "CHANGELOG.md:1200": {
       "fp": "c414e36c7415",
       "citedBy": [
         "11-config-build-ci-infra.md"
       ],
       "preview": "`@react-three/rapier` described as loaded when it is imported nowhere."
     },
-    "CHANGELOG.md:1199": {
+    "CHANGELOG.md:1216": {
       "fp": "0926a918ce91",
       "citedBy": [
         "11-config-build-ci-infra.md",
@@ -1569,7 +1577,7 @@
       ],
       "preview": "- **Node version pin:** `.nvmrc` (22) and `engines.node` (`>=22 <23`), matching the CI pin. Without"
     },
-    "CHANGELOG.md:1202": {
+    "CHANGELOG.md:1219": {
       "fp": "d5609bbaa648",
       "citedBy": [
         "11-config-build-ci-infra.md",
@@ -1578,7 +1586,7 @@
       ],
       "preview": "collides with vitest's happy-dom global injection."
     },
-    "CHANGELOG.md:1205": {
+    "CHANGELOG.md:1222": {
       "fp": "9b69baeb014e",
       "citedBy": [
         "11-config-build-ci-infra.md",
@@ -1588,14 +1596,14 @@
       ],
       "preview": "- **pnpm settings moved to `pnpm-workspace.yaml`.** pnpm v11 no longer reads the `pnpm` field of"
     },
-    "CHANGELOG.md:1209": {
+    "CHANGELOG.md:1226": {
       "fp": "9199ac98b998",
       "citedBy": [
         "13-dependencies-and-versions.md"
       ],
       "preview": "release, signalled only by a warning line that reads like boilerplate."
     },
-    "CHANGELOG.md:1211": {
+    "CHANGELOG.md:1228": {
       "fp": "f8f7365f53b0",
       "citedBy": [
         "11-config-build-ci-infra.md",
@@ -1603,7 +1611,7 @@
       ],
       "preview": "Both pnpm 10 and 11 read the new location. Verified by regenerating the lockfile with each"
     },
-    "CHANGELOG.md:1215": {
+    "CHANGELOG.md:1232": {
       "fp": "ce9c976af644",
       "citedBy": [
         "11-config-build-ci-infra.md",
@@ -1611,7 +1619,7 @@
       ],
       "preview": "0.35.3 · `body-parser` 2.3.0 · `brace-expansion` 1.1.18 and 5.0.9."
     },
-    "CHANGELOG.md:1218": {
+    "CHANGELOG.md:1235": {
       "fp": "b8c3c33d4077",
       "citedBy": [
         "07-components-3d.md",
@@ -1622,7 +1630,7 @@
       ],
       "preview": "- `@react-three/rapier` and `@react-three/offscreen` — declared dependencies with **zero imports**"
     },
-    "CHANGELOG.md:1219": {
+    "CHANGELOG.md:1236": {
       "fp": "8e6657d9183e",
       "citedBy": [
         "11-config-build-ci-infra.md",
@@ -1630,7 +1638,7 @@
       ],
       "preview": "anywhere in `src/`. Deferred until the overrides migration made lockfile regeneration safe."
     },
-    "CHANGELOG.md:1220": {
+    "CHANGELOG.md:1237": {
       "fp": "3a0b2a614fe4",
       "citedBy": [
         "07-components-3d.md",
@@ -1638,7 +1646,7 @@
       ],
       "preview": "Measured impact: 3 packages removed, 0 added, 1 version change"
     },
-    "CHANGELOG.md:1222": {
+    "CHANGELOG.md:1239": {
       "fp": "d9ea6ad36d1f",
       "citedBy": [
         "07-components-3d.md",
@@ -1649,42 +1657,42 @@
       ],
       "preview": "was the only remaining consumer)."
     },
-    "CHANGELOG.md:1224": {
+    "CHANGELOG.md:1241": {
       "fp": "8b7a5c9e23e9",
       "citedBy": [
         "12-docs-knowledge-and-harness.md"
       ],
       "preview": "## [3.4.2] — 2026-08-15"
     },
-    "CHANGELOG.md:1226": {
+    "CHANGELOG.md:1243": {
       "fp": "559cc1eadd9a",
       "citedBy": [
         "11-config-build-ci-infra.md"
       ],
       "preview": "**Security patch.** Resolves all 23 open Dependabot advisories across 10 packages, 11 of them"
     },
-    "CHANGELOG.md:1227": {
+    "CHANGELOG.md:1244": {
       "fp": "0aa70116c274",
       "citedBy": [
         "11-config-build-ci-infra.md"
       ],
       "preview": "high severity. Also wires E2E into CI and makes the Playwright suite self-managing."
     },
-    "CHANGELOG.md:1229": {
+    "CHANGELOG.md:1246": {
       "fp": "533a2492391b",
       "citedBy": [
         "13-dependencies-and-versions.md"
       ],
       "preview": "Until this release, production served the vulnerable versions — the fixes had been merged to"
     },
-    "CHANGELOG.md:1230": {
+    "CHANGELOG.md:1247": {
       "fp": "2dd0f67dda39",
       "citedBy": [
         "13-dependencies-and-versions.md"
       ],
       "preview": "`develop` (Preview only) but not promoted."
     },
-    "CHANGELOG.md:1232": {
+    "CHANGELOG.md:1249": {
       "fp": "a4ff72c5e89e",
       "citedBy": [
         "11-config-build-ci-infra.md",
@@ -1692,63 +1700,63 @@
       ],
       "preview": "### Security"
     },
-    "CHANGELOG.md:1233": {
+    "CHANGELOG.md:1250": {
       "fp": "e71e1c282194",
       "citedBy": [
         "11-config-build-ci-infra.md"
       ],
       "preview": "- **`pdfjs-dist` 6.0.227 -> 6.2.108** (high) — arbitrary JavaScript execution upon opening a"
     },
-    "CHANGELOG.md:1235": {
+    "CHANGELOG.md:1252": {
       "fp": "1ebceb043643",
       "citedBy": [
         "11-config-build-ci-infra.md"
       ],
       "preview": "user-selected PDFs client-side."
     },
-    "CHANGELOG.md:1236": {
+    "CHANGELOG.md:1253": {
       "fp": "84f8bcd6d3bc",
       "citedBy": [
         "11-config-build-ci-infra.md"
       ],
       "preview": "- **`ip-address` 10.2.0 -> 10.5.0** (high) — `Address4` decodes leading-zero octets as decimal"
     },
-    "CHANGELOG.md:1238": {
+    "CHANGELOG.md:1255": {
       "fp": "9957c7303189",
       "citedBy": [
         "11-config-build-ci-infra.md"
       ],
       "preview": "`mcp-handler` -> `@modelcontextprotocol/sdk` -> `express-rate-limit`; server-side only."
     },
-    "CHANGELOG.md:1239": {
+    "CHANGELOG.md:1256": {
       "fp": "6cef5f81b648",
       "citedBy": [
         "11-config-build-ci-infra.md"
       ],
       "preview": "- **`hono` 4.12.25 -> 4.13.2** (medium x3, low x1) — `memo()` retained SSR output across requests"
     },
-    "CHANGELOG.md:1241": {
+    "CHANGELOG.md:1258": {
       "fp": "9e87e4da5492",
       "citedBy": [
         "11-config-build-ci-infra.md"
       ],
       "preview": "middleware, Proxy Helper header leak."
     },
-    "CHANGELOG.md:1242": {
+    "CHANGELOG.md:1259": {
       "fp": "4863beb796a6",
       "citedBy": [
         "11-config-build-ci-infra.md"
       ],
       "preview": "- **`js-yaml` 4.2.0 -> 4.3.1** (high) — quadratic CPU consumption in `!!omap` resolution."
     },
-    "CHANGELOG.md:1243": {
+    "CHANGELOG.md:1260": {
       "fp": "1b691181626d",
       "citedBy": [
         "11-config-build-ci-infra.md"
       ],
       "preview": "- **`fast-uri` 3.1.2 -> 3.1.5** (high) — host confusion via backslash authority introducer."
     },
-    "CHANGELOG.md:1244": {
+    "CHANGELOG.md:1261": {
       "fp": "2495da8e6183",
       "citedBy": [
         "11-config-build-ci-infra.md",
@@ -1757,7 +1765,7 @@
       ],
       "preview": "- **`brace-expansion` -> 1.1.18 and 5.0.9** (high) — two separate major lines, each patched within"
     },
-    "CHANGELOG.md:1246": {
+    "CHANGELOG.md:1263": {
       "fp": "5e8fcd724c24",
       "citedBy": [
         "11-config-build-ci-infra.md",
@@ -1766,49 +1774,49 @@
       ],
       "preview": "onto 5.x and broken the eslint chain."
     },
-    "CHANGELOG.md:1247": {
+    "CHANGELOG.md:1264": {
       "fp": "d3c528f5bdfa",
       "citedBy": [
         "11-config-build-ci-infra.md"
       ],
       "preview": "- **`sharp` 0.34.5 -> 0.35.3** (high) — only velite's build-time instance was affected; Next 16.3.0"
     },
-    "CHANGELOG.md:1248": {
+    "CHANGELOG.md:1265": {
       "fp": "6ab0f5a0e9c7",
       "citedBy": [
         "11-config-build-ci-infra.md"
       ],
       "preview": "already carried the patched 0.35.3."
     },
-    "CHANGELOG.md:1249": {
+    "CHANGELOG.md:1266": {
       "fp": "4582bda8000e",
       "citedBy": [
         "11-config-build-ci-infra.md"
       ],
       "preview": "- **`@hono/node-server` -> 1.19.17** (medium) — `serve-static` path traversal via `%5C` on Windows."
     },
-    "CHANGELOG.md:1250": {
+    "CHANGELOG.md:1267": {
       "fp": "96a9fda4290b",
       "citedBy": [
         "11-config-build-ci-infra.md"
       ],
       "preview": "- **`postcss` -> 8.5.23+** (medium/high) — attacker-controlled `sourceMappingURL` read arbitrary"
     },
-    "CHANGELOG.md:1251": {
+    "CHANGELOG.md:1268": {
       "fp": "85aef74adb7e",
       "citedBy": [
         "11-config-build-ci-infra.md"
       ],
       "preview": "`.map` files when `from` is unset."
     },
-    "CHANGELOG.md:1252": {
+    "CHANGELOG.md:1269": {
       "fp": "9b6a6fd9c8da",
       "citedBy": [
         "11-config-build-ci-infra.md"
       ],
       "preview": "- **`body-parser` 2.2.2 -> 2.3.0** (low)."
     },
-    "CHANGELOG.md:1254": {
+    "CHANGELOG.md:1271": {
       "fp": "8e7bfd4cc727",
       "citedBy": [
         "11-config-build-ci-infra.md",
@@ -1817,7 +1825,7 @@
       ],
       "preview": "Six were transitive and lockfile-pinned, so `pnpm update` could not move them —"
     },
-    "CHANGELOG.md:1256": {
+    "CHANGELOG.md:1273": {
       "fp": "96a5b77bacc5",
       "citedBy": [
         "11-config-build-ci-infra.md",
@@ -1826,28 +1834,28 @@
       ],
       "preview": "`security_update_not_possible`. Fixed via `pnpm.overrides`."
     },
-    "CHANGELOG.md:1259": {
+    "CHANGELOG.md:1276": {
       "fp": "6fadeed9bf1b",
       "citedBy": [
         "12-docs-knowledge-and-harness.md"
       ],
       "preview": "- **E2E is now a CI gate.** `pnpm e2e` was referenced by no workflow, so the suite had rotted"
     },
-    "CHANGELOG.md:1263": {
+    "CHANGELOG.md:1280": {
       "fp": "12f193f55671",
       "citedBy": [
         "12-docs-knowledge-and-harness.md"
       ],
       "preview": "because the default `GITHUB_TOKEN` cannot read the Dependabot alerts API."
     },
-    "CHANGELOG.md:1264": {
+    "CHANGELOG.md:1281": {
       "fp": "8f99540d284a",
       "citedBy": [
         "12-docs-knowledge-and-harness.md"
       ],
       "preview": "- **Playwright `webServer`** — the suite now starts and health-checks its own server. Previously a"
     },
-    "CHANGELOG.md:1273": {
+    "CHANGELOG.md:1290": {
       "fp": "b3318f770342",
       "citedBy": [
         "11-config-build-ci-infra.md",
@@ -1857,7 +1865,7 @@
       ],
       "preview": "- Dependabot ignores now live on `main`. Dependabot reads `dependabot.yml` from the DEFAULT BRANCH"
     },
-    "CHANGELOG.md:1274": {
+    "CHANGELOG.md:1291": {
       "fp": "382750558133",
       "citedBy": [
         "11-config-build-ci-infra.md",
@@ -1868,98 +1876,91 @@
       ],
       "preview": "only, so the `typescript`/`eslint` semver-major ignores added on `develop` had been inert."
     },
-    "CHANGELOG.md:1284": {
+    "CHANGELOG.md:1301": {
       "fp": "920375370fab",
       "citedBy": [
         "13-dependencies-and-versions.md"
       ],
       "preview": "- `react` / `react-dom` 19.2.7 -> **19.2.8** (patch)"
     },
-    "CHANGELOG.md:1294": {
+    "CHANGELOG.md:1311": {
       "fp": "783808ceb2d5",
       "citedBy": [
         "13-dependencies-and-versions.md"
       ],
       "preview": "- `@types/three` ^0.184.1 -> **^0.185.4**, finally tracking runtime `three@0.185.1`. Caret"
     },
-    "CHANGELOG.md:1296": {
+    "CHANGELOG.md:1313": {
       "fp": "abc4b971d2ca",
       "citedBy": [
         "13-dependencies-and-versions.md"
       ],
       "preview": "follow the runtime bump on its own."
     },
-    "CHANGELOG.md:1297": {
+    "CHANGELOG.md:1314": {
       "fp": "f8379cf83c34",
       "citedBy": [
         "13-dependencies-and-versions.md"
       ],
       "preview": "- Dev tooling: `velite` ^0.3.1 -> ^0.4.0, `@types/node` ^20 -> ^26, `vitest` -> ^4.1.10,"
     },
-    "CHANGELOG.md:1312": {
+    "CHANGELOG.md:1329": {
       "fp": "8e54b98b74ac",
       "citedBy": [
         "13-dependencies-and-versions.md"
       ],
       "preview": "- **`typescript` major (7.x)** — `@typescript-eslint/typescript-estree` 8.61.0 crashes on load"
     },
-    "CHANGELOG.md:1316": {
+    "CHANGELOG.md:1333": {
       "fp": "e7b06f5096ab",
       "citedBy": [
         "13-dependencies-and-versions.md"
       ],
       "preview": "toolchain fails."
     },
-    "CHANGELOG.md:1317": {
+    "CHANGELOG.md:1334": {
       "fp": "e4e610a95c54",
       "citedBy": [
         "13-dependencies-and-versions.md"
       ],
       "preview": "- **`eslint` major (10.x)** — separately blocked upstream (`eslint-plugin-react` calls APIs"
     },
-    "CHANGELOG.md:1320": {
+    "CHANGELOG.md:1337": {
       "fp": "1bc184f28e2a",
       "citedBy": [
         "13-dependencies-and-versions.md"
       ],
       "preview": "patches still flow."
     },
-    "CHANGELOG.md:1346": {
+    "CHANGELOG.md:1363": {
       "fp": "df5cd9b282c9",
       "citedBy": [
         "12-docs-knowledge-and-harness.md"
       ],
       "preview": "- **Migrated all 26 route segment configs** that Cache Components rejects — 13 `runtime`,"
     },
-    "CHANGELOG.md:1348": {
+    "CHANGELOG.md:1365": {
       "fp": "132dd7e8a2d4",
       "citedBy": [
         "12-docs-knowledge-and-harness.md"
       ],
       "preview": "uniformly: `/projects` uses `\"use cache\"` + `cacheLife(\"hours\")` because it awaits a live"
     },
-    "CHANGELOG.md:140": {
-      "fp": "c7ac77e28ef8",
-      "citedBy": [
-        "12-docs-knowledge-and-harness.md"
-      ],
-      "preview": "purpose, so `HTML_ONLY_PAGES` shrinks from 13 pages to 3. Table cells go through `escapeCellPipes` i"
-    },
-    "CHANGELOG.md:1455": {
+    "CHANGELOG.md:1472": {
       "fp": "f2d3f71a827e",
       "citedBy": [
         "15-invariants-and-gotchas.md"
       ],
       "preview": "- **`/llms-full.txt`** — full chatbot corpus (~6KB) as `text/plain` with"
     },
-    "CHANGELOG.md:1476": {
+    "CHANGELOG.md:1493": {
       "fp": "6c9694a6dced",
       "citedBy": [
         "14-subsystems.md"
       ],
       "preview": "- **2 new MCP tools** — `list_all_content` (all work/project/article/note items) and"
     },
-    "CHANGELOG.md:1477": {
+    "CHANGELOG.md:1494": {
       "fp": "2dee0866a4a4",
       "citedBy": [
         "12-docs-knowledge-and-harness.md",
@@ -1967,21 +1968,28 @@
       ],
       "preview": "`get_content_item` (fetch by type + slug). MCP server grows from 7 → 9 tools."
     },
-    "CHANGELOG.md:1598": {
+    "CHANGELOG.md:157": {
+      "fp": "c7ac77e28ef8",
+      "citedBy": [
+        "12-docs-knowledge-and-harness.md"
+      ],
+      "preview": "purpose, so `HTML_ONLY_PAGES` shrinks from 13 pages to 3. Table cells go through `escapeCellPipes` i"
+    },
+    "CHANGELOG.md:1615": {
       "fp": "5bd4b1b4d54d",
       "citedBy": [
         "12-docs-knowledge-and-harness.md"
       ],
       "preview": "- `streamWithFallback` docblock claimed \"Opus 4.6 primary\" while the `BEDROCK_CHAIN` array"
     },
-    "CHANGELOG.md:1600": {
+    "CHANGELOG.md:1617": {
       "fp": "b1d0b68e19dc",
       "citedBy": [
         "12-docs-knowledge-and-harness.md"
       ],
       "preview": "ambiguous about the expected primary model."
     },
-    "CHANGELOG.md:1880": {
+    "CHANGELOG.md:1897": {
       "fp": "5ca93d9cf04d",
       "citedBy": [
         "12-docs-knowledge-and-harness.md",
@@ -1989,7 +1997,7 @@
       ],
       "preview": "[1.6.0]: https://github.com/sairam0424/anvilry/releases/tag/v1.6.0"
     },
-    "CHANGELOG.md:1888": {
+    "CHANGELOG.md:1905": {
       "fp": "07652699e8f2",
       "citedBy": [
         "12-docs-knowledge-and-harness.md",
@@ -1997,73 +2005,7 @@
       ],
       "preview": "[1.0.0]: https://github.com/sairam0424/anvilry/releases/tag/v1.0.0"
     },
-    "CHANGELOG.md:315": {
-      "fp": "277e2d40abc7",
-      "citedBy": [
-        "12-docs-knowledge-and-harness.md",
-        "README.md"
-      ],
-      "preview": "answered, and the published policy says so."
-    },
-    "CHANGELOG.md:317": {
-      "fp": "29421ce75282",
-      "citedBy": [
-        "12-docs-knowledge-and-harness.md"
-      ],
-      "preview": "## [3.17.0] — 2026-10-31"
-    },
-    "CHANGELOG.md:425": {
-      "fp": "9a299ace90c0",
-      "citedBy": [
-        "11-config-build-ci-infra.md"
-      ],
-      "preview": "- **Transitive overrides** in `pnpm-workspace.yaml` (now 14 entries, 7 exact; the others are ranges "
-    },
-    "CHANGELOG.md:427": {
-      "fp": "ed7273fd58e4",
-      "citedBy": [
-        "11-config-build-ci-infra.md"
-      ],
-      "preview": "`hono` 4.13.13, `qs` 6.16.1, `brace-expansion` 1.1.21 and 5.0.12. Every version listed is a release "
-    },
-    "CHANGELOG.md:432": {
-      "fp": "c9038a0ad4c7",
-      "citedBy": [
-        "12-docs-knowledge-and-harness.md"
-      ],
-      "preview": "bug is in `serveStatic`, which nothing uses) and `minimatch` (moderate; dev-only, via eslint)."
-    },
-    "CHANGELOG.md:434": {
-      "fp": "d6fb24fde00e",
-      "citedBy": [
-        "12-docs-knowledge-and-harness.md"
-      ],
-      "preview": "## [3.16.1] — 2026-10-22"
-    },
-    "CHANGELOG.md:487": {
-      "fp": "923d26213ba5",
-      "citedBy": [
-        "12-docs-knowledge-and-harness.md"
-      ],
-      "preview": "alert script."
-    },
-    "CHANGELOG.md:53": {
-      "fp": "12c6f12ae754",
-      "citedBy": [
-        "12-docs-knowledge-and-harness.md",
-        "README.md"
-      ],
-      "preview": "says so. The suite is 186 test files and 2745 tests (2743 pass, 2 skipped)."
-    },
-    "CHANGELOG.md:55": {
-      "fp": "e62ff30867ac",
-      "citedBy": [
-        "12-docs-knowledge-and-harness.md",
-        "README.md"
-      ],
-      "preview": "## [3.18.1] — 2026-11-02"
-    },
-    "CHANGELOG.md:7": {
+    "CHANGELOG.md:24": {
       "fp": "fde5950755e9",
       "citedBy": [
         "12-docs-knowledge-and-harness.md",
@@ -2071,7 +2013,73 @@
       ],
       "preview": "## [3.19.0] — 2026-12-02"
     },
-    "CHANGELOG.md:81": {
+    "CHANGELOG.md:332": {
+      "fp": "277e2d40abc7",
+      "citedBy": [
+        "12-docs-knowledge-and-harness.md",
+        "README.md"
+      ],
+      "preview": "answered, and the published policy says so."
+    },
+    "CHANGELOG.md:334": {
+      "fp": "29421ce75282",
+      "citedBy": [
+        "12-docs-knowledge-and-harness.md"
+      ],
+      "preview": "## [3.17.0] — 2026-10-31"
+    },
+    "CHANGELOG.md:442": {
+      "fp": "9a299ace90c0",
+      "citedBy": [
+        "11-config-build-ci-infra.md"
+      ],
+      "preview": "- **Transitive overrides** in `pnpm-workspace.yaml` (now 14 entries, 7 exact; the others are ranges "
+    },
+    "CHANGELOG.md:444": {
+      "fp": "ed7273fd58e4",
+      "citedBy": [
+        "11-config-build-ci-infra.md"
+      ],
+      "preview": "`hono` 4.13.13, `qs` 6.16.1, `brace-expansion` 1.1.21 and 5.0.12. Every version listed is a release "
+    },
+    "CHANGELOG.md:449": {
+      "fp": "c9038a0ad4c7",
+      "citedBy": [
+        "12-docs-knowledge-and-harness.md"
+      ],
+      "preview": "bug is in `serveStatic`, which nothing uses) and `minimatch` (moderate; dev-only, via eslint)."
+    },
+    "CHANGELOG.md:451": {
+      "fp": "d6fb24fde00e",
+      "citedBy": [
+        "12-docs-knowledge-and-harness.md"
+      ],
+      "preview": "## [3.16.1] — 2026-10-22"
+    },
+    "CHANGELOG.md:504": {
+      "fp": "923d26213ba5",
+      "citedBy": [
+        "12-docs-knowledge-and-harness.md"
+      ],
+      "preview": "alert script."
+    },
+    "CHANGELOG.md:70": {
+      "fp": "12c6f12ae754",
+      "citedBy": [
+        "12-docs-knowledge-and-harness.md",
+        "README.md"
+      ],
+      "preview": "says so. The suite is 186 test files and 2745 tests (2743 pass, 2 skipped)."
+    },
+    "CHANGELOG.md:72": {
+      "fp": "e62ff30867ac",
+      "citedBy": [
+        "12-docs-knowledge-and-harness.md",
+        "README.md"
+      ],
+      "preview": "## [3.18.1] — 2026-11-02"
+    },
+    "CHANGELOG.md:98": {
       "fp": "2ef26c2fca9f",
       "citedBy": [
         "12-docs-knowledge-and-harness.md",
@@ -2079,36 +2087,28 @@
       ],
       "preview": "is now 0.1.1 and its package page no longer carries the pre-release note (0.1.0 stays on the registr"
     },
-    "CHANGELOG.md:83": {
-      "fp": "fb2baf330198",
-      "citedBy": [
-        "12-docs-knowledge-and-harness.md",
-        "README.md"
-      ],
-      "preview": "## [3.18.0] — 2026-11-02"
-    },
-    "CLAUDE.md:269": {
+    "CLAUDE.md:270": {
       "fp": "69784a891e97",
       "citedBy": [
         "11-config-build-ci-infra.md"
       ],
       "preview": "| `get_resume_variant` | The canonical résumé PDF URL (`master`) |"
     },
-    "CLAUDE.md:453": {
+    "CLAUDE.md:454": {
       "fp": "b934a36f8b73",
       "citedBy": [
         "11-config-build-ci-infra.md"
       ],
       "preview": "**Critical gotcha:** Never use `AWS_REGION` — Vercel corrupts it to `s-east-1` in production (missin"
     },
-    "CLAUDE.md:455": {
+    "CLAUDE.md:456": {
       "fp": "8302ab486ea5",
       "citedBy": [
         "02-api-routes.md"
       ],
       "preview": "**Custom domain:** `https://anvilry.vercel.app` is hardcoded across `src/` and the `Makefile` — **57"
     },
-    "CLAUDE.md:482": {
+    "CLAUDE.md:483": {
       "fp": "bf79bd00650f",
       "citedBy": [
         "12-docs-knowledge-and-harness.md",
@@ -2116,12 +2116,12 @@
       ],
       "preview": "- Tests run as part of `pnpm build` — a failing test blocks deployment. Vercel's build runs `vitest "
     },
-    "content/work/aava-code.mdx:31": {
-      "fp": "903a8da3f92d",
+    "content/work/aava-code.mdx:27": {
+      "fp": "4f6aabe11e11",
       "citedBy": [
         "09-content-and-schemas.md"
       ],
-      "preview": "> **Contribution:** I co-built the plugin — majorly contributing to and architecting the backend, an"
+      "preview": "> **Contribution:** Co-built with the AAVA team. The list above is the part I worked on."
     },
     "DEPLOY.md:105": {
       "fp": "f5b266a2b49b",
@@ -3708,11 +3708,11 @@
       "preview": "},"
     },
     "package.json:77": {
-      "fp": "5b3f4137588b",
+      "fp": "6f2286c07ef0",
       "citedBy": [
         "14b-subsystems.md"
       ],
-      "preview": "\"vite\": \"^8.1.6\","
+      "preview": "\"vite\": \"^8.3.7\","
     },
     "package.json:78": {
       "fp": "0e1b079bcaf7",
@@ -3844,14 +3844,14 @@
       ],
       "preview": "workers: process.env.CI ? 1 : undefined,"
     },
-    "pnpm-lock.yaml:10029": {
+    "pnpm-lock.yaml:10084": {
       "fp": "fd23a8971ed7",
       "citedBy": [
         "15-invariants-and-gotchas.md"
       ],
       "preview": "velite@0.4.0(@types/node@26.4.1):"
     },
-    "pnpm-lock.yaml:10032": {
+    "pnpm-lock.yaml:10087": {
       "fp": "1e1e4f450f91",
       "citedBy": [
         "13-dependencies-and-versions.md",
@@ -3859,93 +3859,113 @@
       ],
       "preview": "esbuild: 0.25.12"
     },
-    "pnpm-lock.yaml:10034": {
+    "pnpm-lock.yaml:10089": {
       "fp": "f56ca6e7b79c",
       "citedBy": [
         "13-dependencies-and-versions.md"
       ],
       "preview": "terser: 5.48.0"
     },
-    "pnpm-lock.yaml:10049": {
-      "fp": "78454d3e468a",
+    "pnpm-lock.yaml:10104": {
+      "fp": "0517f47f4610",
       "citedBy": [
         "13-dependencies-and-versions.md"
       ],
-      "preview": "vite@8.3.5(@types/node@26.4.1)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.48.0)(tsx@4.23.13):"
+      "preview": "vite@8.3.7(@types/node@26.4.1)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.48.0)(tsx@4.23.13):"
     },
-    "pnpm-lock.yaml:1012": {
+    "pnpm-lock.yaml:1024": {
       "fp": "7962e8400387",
       "citedBy": [
         "13-dependencies-and-versions.md"
       ],
       "preview": "zod: ^3.25 || ^4.0"
     },
-    "pnpm-lock.yaml:1104": {
+    "pnpm-lock.yaml:1123": {
       "fp": "b77a0a77ef98",
       "citedBy": [
         "13-dependencies-and-versions.md"
       ],
       "preview": "'@next/bundle-analyzer@16.4.5':"
     },
-    "pnpm-lock.yaml:1219": {
+    "pnpm-lock.yaml:1238": {
       "fp": "93f0d8755c75",
       "citedBy": [
         "13-dependencies-and-versions.md"
       ],
       "preview": "'@playwright/test@1.62.1':"
     },
-    "pnpm-lock.yaml:1949": {
+    "pnpm-lock.yaml:1973": {
       "fp": "b3074283514c",
       "citedBy": [
         "13-dependencies-and-versions.md"
       ],
       "preview": "'@testing-library/dom': ^10.0.0"
     },
-    "pnpm-lock.yaml:1951": {
+    "pnpm-lock.yaml:1975": {
       "fp": "603761e0c121",
       "citedBy": [
         "13-dependencies-and-versions.md"
       ],
       "preview": "'@types/react-dom': ^18.0.0 || ^19.0.0"
     },
-    "pnpm-lock.yaml:202": {
+    "pnpm-lock.yaml:205": {
       "fp": "c80e82ff0706",
       "citedBy": [
         "13-dependencies-and-versions.md"
       ],
       "preview": "'@anthropic-ai/bedrock-sdk@0.33.5':"
     },
-    "pnpm-lock.yaml:2027": {
+    "pnpm-lock.yaml:2051": {
       "fp": "53beb8b174d8",
       "citedBy": [
         "13-dependencies-and-versions.md"
       ],
       "preview": "'@types/three@0.186.0':"
     },
-    "pnpm-lock.yaml:205": {
+    "pnpm-lock.yaml:208": {
       "fp": "73549a10f3c0",
       "citedBy": [
         "13-dependencies-and-versions.md"
       ],
       "preview": "'@anthropic-ai/sdk@0.125.0':"
     },
-    "pnpm-lock.yaml:209": {
+    "pnpm-lock.yaml:21": {
+      "fp": "fe2aa13a6a1d",
+      "citedBy": [
+        "13-dependencies-and-versions.md"
+      ],
+      "preview": "qs: 6.16.1"
+    },
+    "pnpm-lock.yaml:212": {
       "fp": "c56883884a6f",
       "citedBy": [
         "13-dependencies-and-versions.md"
       ],
       "preview": "zod: ^3.25.0 || ^4.0.0"
     },
-    "pnpm-lock.yaml:21": {
-      "fp": "fe2aa13a6a1d",
+    "pnpm-lock.yaml:2343": {
+      "fp": "3eda95a58c7f",
+      "citedBy": [
+        "13-dependencies-and-versions.md"
+      ],
+      "preview": "'@react-three/fiber': '*'"
+    },
+    "pnpm-lock.yaml:2348": {
+      "fp": "ad2818f82400",
+      "citedBy": [
+        "13-dependencies-and-versions.md"
+      ],
+      "preview": "three: '*'"
+    },
+    "pnpm-lock.yaml:24": {
+      "fp": "baac39f516af",
       "citedBy": [
         "11-config-build-ci-infra.md",
-        "13-dependencies-and-versions.md",
         "15-invariants-and-gotchas.md"
       ],
-      "preview": "qs: 6.16.1"
+      "preview": "ws@8: 8.23.0"
     },
-    "pnpm-lock.yaml:23": {
+    "pnpm-lock.yaml:26": {
       "fp": "5fa009279253",
       "citedBy": [
         "11-config-build-ci-infra.md",
@@ -3954,21 +3974,21 @@
       ],
       "preview": "patchedDependencies:"
     },
-    "pnpm-lock.yaml:2319": {
-      "fp": "3eda95a58c7f",
+    "pnpm-lock.yaml:2662": {
+      "fp": "009370089f71",
       "citedBy": [
         "13-dependencies-and-versions.md"
       ],
-      "preview": "'@react-three/fiber': '*'"
+      "preview": "cross-spawn@7.1.2:"
     },
-    "pnpm-lock.yaml:2324": {
-      "fp": "ad2818f82400",
+    "pnpm-lock.yaml:2847": {
+      "fp": "154f991230e5",
       "citedBy": [
         "13-dependencies-and-versions.md"
       ],
-      "preview": "three: '*'"
+      "preview": "eslint-config-next@16.4.5:"
     },
-    "pnpm-lock.yaml:26": {
+    "pnpm-lock.yaml:29": {
       "fp": "44cb33694243",
       "citedBy": [
         "11-config-build-ci-infra.md",
@@ -3978,14 +3998,7 @@
       ],
       "preview": "path: patches/@react-three__fiber@9.7.0.patch"
     },
-    "pnpm-lock.yaml:2823": {
-      "fp": "154f991230e5",
-      "citedBy": [
-        "13-dependencies-and-versions.md"
-      ],
-      "preview": "eslint-config-next@16.4.5:"
-    },
-    "pnpm-lock.yaml:3234": {
+    "pnpm-lock.yaml:3258": {
       "fp": "d03bb848a48e",
       "citedBy": [
         "13-dependencies-and-versions.md",
@@ -3993,28 +4006,28 @@
       ],
       "preview": "hono@4.13.13:"
     },
-    "pnpm-lock.yaml:3692": {
+    "pnpm-lock.yaml:3716": {
       "fp": "de98d7518dc9",
       "citedBy": [
         "13-dependencies-and-versions.md"
       ],
       "preview": "'@types/three': '>=0.134.0'"
     },
-    "pnpm-lock.yaml:3712": {
+    "pnpm-lock.yaml:3736": {
       "fp": "e9c00c46d1ac",
       "citedBy": [
         "15-invariants-and-gotchas.md"
       ],
       "preview": "mcp-handler@1.1.0:"
     },
-    "pnpm-lock.yaml:3715": {
+    "pnpm-lock.yaml:3739": {
       "fp": "324ae3468357",
       "citedBy": [
         "14-subsystems.md"
       ],
       "preview": "peerDependencies:"
     },
-    "pnpm-lock.yaml:3716": {
+    "pnpm-lock.yaml:3740": {
       "fp": "14f188f05a4f",
       "citedBy": [
         "13-dependencies-and-versions.md",
@@ -4024,14 +4037,14 @@
       ],
       "preview": "'@modelcontextprotocol/sdk': 1.26.0"
     },
-    "pnpm-lock.yaml:4129": {
+    "pnpm-lock.yaml:4153": {
       "fp": "bd613c668c17",
       "citedBy": [
         "15-invariants-and-gotchas.md"
       ],
       "preview": "postprocessing@6.39.5:"
     },
-    "pnpm-lock.yaml:4132": {
+    "pnpm-lock.yaml:4156": {
       "fp": "139e7c54c156",
       "citedBy": [
         "13-dependencies-and-versions.md",
@@ -4040,43 +4053,43 @@
       ],
       "preview": "three: '>= 0.168.0 < 0.187.0'"
     },
-    "pnpm-lock.yaml:4368": {
+    "pnpm-lock.yaml:4392": {
       "fp": "cff2e7f01de1",
       "citedBy": [
         "13-dependencies-and-versions.md"
       ],
       "preview": "sharp@0.35.5:"
     },
-    "pnpm-lock.yaml:4540": {
+    "pnpm-lock.yaml:4564": {
       "fp": "418dc8122b04",
       "citedBy": [
         "13-dependencies-and-versions.md"
       ],
       "preview": "three@0.186.0:"
     },
-    "pnpm-lock.yaml:4604": {
+    "pnpm-lock.yaml:4628": {
       "fp": "730019d3551c",
       "citedBy": [
         "13-dependencies-and-versions.md"
       ],
       "preview": "tsx@4.23.13:"
     },
-    "pnpm-lock.yaml:4744": {
-      "fp": "a17b065bcbd9",
+    "pnpm-lock.yaml:4768": {
+      "fp": "f62b11bf17f3",
       "citedBy": [
         "13-dependencies-and-versions.md",
         "14b-subsystems.md"
       ],
-      "preview": "vite@8.3.5:"
+      "preview": "vite@8.3.7:"
     },
-    "pnpm-lock.yaml:4751": {
+    "pnpm-lock.yaml:4775": {
       "fp": "3e23f950e16e",
       "citedBy": [
         "13-dependencies-and-versions.md"
       ],
       "preview": "esbuild: ^0.27.0 || ^0.28.0"
     },
-    "pnpm-lock.yaml:4787": {
+    "pnpm-lock.yaml:4811": {
       "fp": "7264698b1dc9",
       "citedBy": [
         "13-dependencies-and-versions.md",
@@ -4084,28 +4097,42 @@
       ],
       "preview": "vitest@5.0.5:"
     },
-    "pnpm-lock.yaml:4828": {
+    "pnpm-lock.yaml:4852": {
       "fp": "9b9f51806237",
       "citedBy": [
         "13-dependencies-and-versions.md"
       ],
       "preview": "web-vitals@6.1.1:"
     },
-    "pnpm-lock.yaml:4967": {
+    "pnpm-lock.yaml:4903": {
+      "fp": "b244a314e32d",
+      "citedBy": [
+        "13-dependencies-and-versions.md"
+      ],
+      "preview": "ws@7.5.14:"
+    },
+    "pnpm-lock.yaml:4915": {
+      "fp": "38bac1ab7bdb",
+      "citedBy": [
+        "13-dependencies-and-versions.md"
+      ],
+      "preview": "ws@8.23.0:"
+    },
+    "pnpm-lock.yaml:4991": {
       "fp": "1fb4af7024d7",
       "citedBy": [
         "13-dependencies-and-versions.md"
       ],
       "preview": "'@anthropic-ai/bedrock-sdk@0.33.5(zod@4.6.7)':"
     },
-    "pnpm-lock.yaml:6237": {
+    "pnpm-lock.yaml:6284": {
       "fp": "2c8a9870984f",
       "citedBy": [
         "13-dependencies-and-versions.md"
       ],
       "preview": "- '@types/three'"
     },
-    "pnpm-lock.yaml:6738": {
+    "pnpm-lock.yaml:6792": {
       "fp": "d228c6bc23a0",
       "citedBy": [
         "13-dependencies-and-versions.md",
@@ -4123,7 +4150,7 @@
       ],
       "preview": "overrides:"
     },
-    "pnpm-lock.yaml:8535": {
+    "pnpm-lock.yaml:8589": {
       "fp": "f58f5c4a18b2",
       "citedBy": [
         "14b-subsystems.md",
@@ -4131,28 +4158,28 @@
       ],
       "preview": "mcp-handler@1.1.0(@modelcontextprotocol/sdk@1.32.0(zod@4.6.7))(next@16.4.5(@babel/core@7.29.7)(@play"
     },
-    "pnpm-lock.yaml:8537": {
+    "pnpm-lock.yaml:8591": {
       "fp": "36284c69e6d8",
       "citedBy": [
         "13-dependencies-and-versions.md"
       ],
       "preview": "'@modelcontextprotocol/sdk': 1.32.0(zod@4.6.7)"
     },
-    "pnpm-lock.yaml:8538": {
+    "pnpm-lock.yaml:8592": {
       "fp": "6b20b444c0d1",
       "citedBy": [
         "13-dependencies-and-versions.md"
       ],
       "preview": "chalk: 5.6.2"
     },
-    "pnpm-lock.yaml:8540": {
+    "pnpm-lock.yaml:8594": {
       "fp": "19b467fab7c3",
       "citedBy": [
         "13-dependencies-and-versions.md"
       ],
       "preview": "redis: 4.7.1"
     },
-    "pnpm-lock.yaml:9055": {
+    "pnpm-lock.yaml:9109": {
       "fp": "96c9ef35fd3e",
       "citedBy": [
         "13-dependencies-and-versions.md"
@@ -4299,15 +4326,23 @@
       "fp": "fe2aa13a6a1d",
       "citedBy": [
         "11-config-build-ci-infra.md",
+        "15-invariants-and-gotchas.md"
+      ],
+      "preview": "qs: 6.16.1"
+    },
+    "pnpm-workspace.yaml:52": {
+      "fp": "baac39f516af",
+      "citedBy": [
+        "11-config-build-ci-infra.md",
         "13-dependencies-and-versions.md",
         "14-subsystems.md",
         "14b-subsystems.md",
         "15-invariants-and-gotchas.md",
         "README.md"
       ],
-      "preview": "qs: 6.16.1"
+      "preview": "ws@8: 8.23.0"
     },
-    "pnpm-workspace.yaml:52": {
+    "pnpm-workspace.yaml:57": {
       "fp": "5fa009279253",
       "citedBy": [
         "11-config-build-ci-infra.md",
@@ -4317,7 +4352,7 @@
       ],
       "preview": "patchedDependencies:"
     },
-    "pnpm-workspace.yaml:57": {
+    "pnpm-workspace.yaml:62": {
       "fp": "d2f3a754dea4",
       "citedBy": [
         "07-components-3d.md",
@@ -4328,7 +4363,7 @@
       ],
       "preview": "'@react-three/fiber@9.7.0': patches/@react-three__fiber@9.7.0.patch"
     },
-    "pnpm-workspace.yaml:60": {
+    "pnpm-workspace.yaml:65": {
       "fp": "725d2b626423",
       "citedBy": [
         "11-config-build-ci-infra.md",
@@ -4336,28 +4371,28 @@
       ],
       "preview": "# THE ALLOWLIST IS SPELLED TWICE. `allowBuilds` is the one that matters; the two lists below are"
     },
-    "pnpm-workspace.yaml:63": {
+    "pnpm-workspace.yaml:68": {
       "fp": "7223c629cd54",
       "citedBy": [
         "13-dependencies-and-versions.md"
       ],
       "preview": "# pnpm 11 REMOVED onlyBuiltDependencies / ignoredBuiltDependencies (pnpm.io/settings/build). It does"
     },
-    "pnpm-workspace.yaml:67": {
+    "pnpm-workspace.yaml:72": {
       "fp": "334359b90efe",
       "citedBy": [
         "13-dependencies-and-versions.md"
       ],
       "preview": "#"
     },
-    "pnpm-workspace.yaml:68": {
+    "pnpm-workspace.yaml:73": {
       "fp": "f08192c1e082",
       "citedBy": [
         "13-dependencies-and-versions.md"
       ],
       "preview": "# Measured on a one-install-script fixture with `allowBuilds` alone and NO legacy keys:"
     },
-    "pnpm-workspace.yaml:72": {
+    "pnpm-workspace.yaml:77": {
       "fp": "2042127e14fa",
       "citedBy": [
         "11-config-build-ci-infra.md",
@@ -4366,7 +4401,7 @@
       ],
       "preview": "# false` placeholder into this tracked file — written BY the failing run, not the cause of it."
     },
-    "pnpm-workspace.yaml:73": {
+    "pnpm-workspace.yaml:78": {
       "fp": "66249ff325d0",
       "citedBy": [
         "11-config-build-ci-infra.md",
@@ -4376,7 +4411,7 @@
       ],
       "preview": "onlyBuiltDependencies: # legacy; honoured only by pnpm <=10.27"
     },
-    "pnpm-workspace.yaml:74": {
+    "pnpm-workspace.yaml:79": {
       "fp": "bf287bb6a0de",
       "citedBy": [
         "11-config-build-ci-infra.md",
@@ -4386,7 +4421,7 @@
       ],
       "preview": "- esbuild"
     },
-    "pnpm-workspace.yaml:77": {
+    "pnpm-workspace.yaml:82": {
       "fp": "60ebc5e7eaad",
       "citedBy": [
         "11-config-build-ci-infra.md",
@@ -4396,7 +4431,7 @@
       ],
       "preview": "ignoredBuiltDependencies: # legacy; honoured only by pnpm <=10.27"
     },
-    "pnpm-workspace.yaml:79": {
+    "pnpm-workspace.yaml:84": {
       "fp": "8c7e603eb043",
       "citedBy": [
         "11-config-build-ci-infra.md",
@@ -4406,7 +4441,7 @@
       ],
       "preview": "- unrs-resolver"
     },
-    "pnpm-workspace.yaml:84": {
+    "pnpm-workspace.yaml:89": {
       "fp": "2b528cdd5c56",
       "citedBy": [
         "11-config-build-ci-infra.md",
@@ -4416,7 +4451,7 @@
       ],
       "preview": "allowBuilds:"
     },
-    "pnpm-workspace.yaml:87": {
+    "pnpm-workspace.yaml:92": {
       "fp": "2a8ea6d24bf6",
       "citedBy": [
         "11-config-build-ci-infra.md",
@@ -5129,14 +5164,14 @@
       ],
       "preview": "export const metadata: Metadata = {"
     },
-    "src/app/about/page.tsx:59": {
+    "src/app/about/page.tsx:58": {
       "fp": "0ab3f913b7a2",
       "citedBy": [
         "01-routes-pages.md"
       ],
       "preview": "{isAboutMascotEnabled() && ("
     },
-    "src/app/about/page.tsx:63": {
+    "src/app/about/page.tsx:62": {
       "fp": "8532178deab6",
       "citedBy": [
         "01-routes-pages.md"
@@ -5802,11 +5837,11 @@
       "preview": "import { withTrace } from \"@/lib/telemetry/with-trace\";"
     },
     "src/app/api/chat/route.ts:91": {
-      "fp": "b6dad2aa8338",
+      "fp": "4c68f06ef43c",
       "citedBy": [
         "09-content-and-schemas.md"
       ],
-      "preview": "- Preserve the honest contribution register exactly: Pensieve and AAVA Code are \"co-built\" (AAVA: I "
+      "preview": "- Preserve the honest contribution register exactly: work at Ascendion is \"co-built\" with a team (sa"
     },
     "src/app/api/cron/content-audit/route.ts:17": {
       "fp": "d2fbfdb0c7bc",
@@ -9358,18 +9393,18 @@
       "preview": "export const metadata: Metadata = {"
     },
     "src/app/stats/page.tsx:19": {
-      "fp": "4573707ab582",
+      "fp": "389ee4b65f5c",
       "citedBy": [
         "15-invariants-and-gotchas.md"
       ],
-      "preview": "{ value: \"2K+\", label: \"Daily users\", sub: \"Pensieve at peak\" },"
+      "preview": "// The two non-repo headline metrics, from the one source in profile.ts."
     },
     "src/app/stats/page.tsx:20": {
-      "fp": "c458a7a6936a",
+      "fp": "12104b346abd",
       "citedBy": [
         "15-invariants-and-gotchas.md"
       ],
-      "preview": "{ value: \"3K+\", label: \"Daily users\", sub: \"AAVA Code at peak\" },"
+      "preview": "...impactMetrics.slice(0, 2).map(({ value, label, sub }) => ({ value, label, sub })),"
     },
     "src/app/work/[slug].md/route.ts:10": {
       "fp": "d10b36aa74a5",
@@ -9458,7 +9493,7 @@
       ],
       "preview": "export const metadata: Metadata = {"
     },
-    "src/app/work/page.tsx:53": {
+    "src/app/work/page.tsx:52": {
       "fp": "61323bc8fc69",
       "citedBy": [
         "09-content-and-schemas.md",
@@ -9466,7 +9501,7 @@
       ],
       "preview": "<span className=\"mono-label\">{w.register}</span>"
     },
-    "src/app/work/page.tsx:84": {
+    "src/app/work/page.tsx:83": {
       "fp": "d532d27d9371",
       "citedBy": [
         "01-routes-pages.md"
@@ -19329,14 +19364,14 @@
       ],
       "preview": "describe(\"game-model anti-fabrication\", () => {"
     },
-    "src/lib/game-model.ts:187": {
+    "src/lib/game-model.ts:189": {
       "fp": "cec7e4036a41",
       "citedBy": [
         "06-components-game-terminal.md"
       ],
       "preview": "repo: repoLink(p) ?? undefined,"
     },
-    "src/lib/game-model.ts:194": {
+    "src/lib/game-model.ts:196": {
       "fp": "be9eef8e0dfc",
       "citedBy": [
         "03-lib-content-data.md"
@@ -19396,11 +19431,11 @@
       "preview": "export const NODE_CONTENT: Record<string, { kind: ContentKind; slug: string }> = {"
     },
     "src/lib/game-model.ts:38": {
-      "fp": "fd4e4754404c",
+      "fp": "4015d44faef4",
       "citedBy": [
         "03-lib-content-data.md"
       ],
-      "preview": "pensieve: { kind: \"work\", slug: \"pensieve\" },"
+      "preview": "\"ai-process-engine\": { kind: \"work\", slug: \"ai-process-engine\" },"
     },
     "src/lib/game-model.ts:39": {
       "fp": "4110549ed870",
@@ -19426,7 +19461,7 @@
       ],
       "preview": "\"nh-deck\": { kind: \"project\", slug: \"nh-deck\" },"
     },
-    "src/lib/game-model.ts:67": {
+    "src/lib/game-model.ts:69": {
       "fp": "df3982fd6101",
       "citedBy": [
         "06-components-game-terminal.md",
@@ -19437,7 +19472,7 @@
       ],
       "preview": "};"
     },
-    "src/lib/game-model.ts:79": {
+    "src/lib/game-model.ts:81": {
       "fp": "b16bb8263d70",
       "citedBy": [
         "09-content-and-schemas.md",
@@ -19445,7 +19480,7 @@
       ],
       "preview": "export function resolveNode(nodeId: string): ResolvedContent | null {"
     },
-    "src/lib/game-model.ts:88": {
+    "src/lib/game-model.ts:90": {
       "fp": "d10b36aa74a5",
       "citedBy": [
         "09-content-and-schemas.md",
@@ -19453,7 +19488,7 @@
       ],
       "preview": "}"
     },
-    "src/lib/game-model.ts:92": {
+    "src/lib/game-model.ts:94": {
       "fp": "0d83c037274d",
       "citedBy": [
         "09-content-and-schemas.md"
@@ -19467,7 +19502,7 @@
       ],
       "preview": "* package is installed; the single server-component import site is the guarantee.)"
     },
-    "src/lib/github.ts:124": {
+    "src/lib/github.ts:126": {
       "fp": "296214da00e6",
       "citedBy": [
         "11-config-build-ci-infra.md",
@@ -19475,7 +19510,7 @@
       ],
       "preview": "const token = process.env.GITHUB_TOKEN;"
     },
-    "src/lib/github.ts:142": {
+    "src/lib/github.ts:144": {
       "fp": "d30f8f8c3e96",
       "citedBy": [
         "02-api-routes.md",
@@ -19484,7 +19519,7 @@
       ],
       "preview": "next: { revalidate: 3600 },"
     },
-    "src/lib/github.ts:171": {
+    "src/lib/github.ts:173": {
       "fp": "dc6ee86a44b9",
       "citedBy": [
         "08-components-site-shell-ui.md"
@@ -19505,7 +19540,7 @@
       ],
       "preview": "export const REPO_ALLOWLIST: readonly string[] = ["
     },
-    "src/lib/github.ts:52": {
+    "src/lib/github.ts:54": {
       "fp": "6e2a9b95d72e",
       "citedBy": [
         "09-content-and-schemas.md",
@@ -19513,19 +19548,19 @@
       ],
       "preview": "] as const;"
     },
-    "src/lib/github.ts:58": {
-      "fp": "4b65a5356436",
-      "citedBy": [
-        "03-lib-content-data.md"
-      ],
-      "preview": "(owner === profile.githubUser && REPO_ALLOWLIST.includes(name))"
-    },
     "src/lib/github.ts:6": {
       "fp": "5c9db1dc14a7",
       "citedBy": [
         "15-invariants-and-gotchas.md"
       ],
       "preview": "* own server-side fetch, cached via ISR (revalidate=3600 on the /projects page)."
+    },
+    "src/lib/github.ts:60": {
+      "fp": "4b65a5356436",
+      "citedBy": [
+        "03-lib-content-data.md"
+      ],
+      "preview": "(owner === profile.githubUser && REPO_ALLOWLIST.includes(name))"
     },
     "src/lib/github.ts:9": {
       "fp": "76ae69e6f79c",
@@ -19541,21 +19576,21 @@
       ],
       "preview": "/**"
     },
-    "src/lib/graph-data.ts:128": {
+    "src/lib/graph-data.ts:131": {
       "fp": "358ba3f22237",
       "citedBy": [
         "README.md"
       ],
       "preview": "];"
     },
-    "src/lib/graph-data.ts:130": {
+    "src/lib/graph-data.ts:133": {
       "fp": "6c0c2a225a75",
       "citedBy": [
         "06-components-game-terminal.md"
       ],
       "preview": "export const kindColor: Record<GraphNode[\"kind\"], string> = {"
     },
-    "src/lib/graph-data.ts:135": {
+    "src/lib/graph-data.ts:138": {
       "fp": "df3982fd6101",
       "citedBy": [
         "06-components-game-terminal.md"
@@ -19618,7 +19653,7 @@
       ],
       "preview": "// Positions kept within frustum: camera z=7, fov=45 → visible half-height ≈ 2.9 / SCALE=1.6 ≈ 1.8 u"
     },
-    "src/lib/graph-data.ts:92": {
+    "src/lib/graph-data.ts:94": {
       "fp": "358ba3f22237",
       "citedBy": [
         "07-components-3d.md",
@@ -19630,7 +19665,7 @@
       ],
       "preview": "];"
     },
-    "src/lib/graph-data.ts:94": {
+    "src/lib/graph-data.ts:96": {
       "fp": "b44a11e556dc",
       "citedBy": [
         "README.md"
@@ -21699,7 +21734,7 @@
       ],
       "preview": "const path = (v.url ?? \"\").replace(\"https://anvilry.vercel.app\", \"\");"
     },
-    "src/lib/mcp-tools.test.ts:125": {
+    "src/lib/mcp-tools.test.ts:132": {
       "fp": "1698b4ee672d",
       "citedBy": [
         "15-invariants-and-gotchas.md"
@@ -22491,7 +22526,7 @@
       ],
       "preview": "export const PRIVACY_FACTS = {"
     },
-    "src/lib/profile.ts:125": {
+    "src/lib/profile.ts:126": {
       "fp": "358ba3f22237",
       "citedBy": [
         "06-components-game-terminal.md",
@@ -22500,7 +22535,7 @@
       ],
       "preview": "];"
     },
-    "src/lib/profile.ts:139": {
+    "src/lib/profile.ts:144": {
       "fp": "3fdfb777f881",
       "citedBy": [
         "01-routes-pages.md",
@@ -22511,14 +22546,14 @@
       ],
       "preview": "export const resumeVariants = ["
     },
-    "src/lib/profile.ts:141": {
+    "src/lib/profile.ts:146": {
       "fp": "9644d16fe935",
       "citedBy": [
         "06-components-game-terminal.md"
       ],
       "preview": "label: \"Sairam Resume\","
     },
-    "src/lib/profile.ts:145": {
+    "src/lib/profile.ts:150": {
       "fp": "358ba3f22237",
       "citedBy": [
         "06-components-game-terminal.md",
@@ -22528,7 +22563,7 @@
       ],
       "preview": "];"
     },
-    "src/lib/profile.ts:49": {
+    "src/lib/profile.ts:50": {
       "fp": "31ecc437687f",
       "citedBy": [
         "06-components-game-terminal.md",
@@ -22543,7 +22578,7 @@
       ],
       "preview": "import { publicProjects } from \"@/lib/content\";"
     },
-    "src/lib/profile.ts:68": {
+    "src/lib/profile.ts:69": {
       "fp": "d0371547c636",
       "citedBy": [
         "03-lib-content-data.md",
@@ -22552,7 +22587,7 @@
       ],
       "preview": "value: `${publicProjects.length}`,"
     },
-    "src/lib/profile.ts:73": {
+    "src/lib/profile.ts:74": {
       "fp": "358ba3f22237",
       "citedBy": [
         "06-components-game-terminal.md",
@@ -22560,7 +22595,7 @@
       ],
       "preview": "];"
     },
-    "src/lib/profile.ts:75": {
+    "src/lib/profile.ts:76": {
       "fp": "769e77ab0d11",
       "citedBy": [
         "06-components-game-terminal.md",
@@ -24987,12 +25022,12 @@
       "preview": "]);"
     },
     "velite.config.ts:90": {
-      "fp": "6d59a98f0c74",
+      "fp": "1aa60f7f9289",
       "citedBy": [
         "14-subsystems.md",
         "15-invariants-and-gotchas.md"
       ],
-      "preview": "register: s.string(), // honest contribution note, e.g. \"Co-built · architected the backend\""
+      "preview": "register: s.string(), // honest contribution note, e.g. \"Co-built · extended the agent loop and back"
     },
     "velite.config.ts:92": {
       "fp": "882d61103319",

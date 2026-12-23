@@ -168,7 +168,7 @@ is ~$0.024/min. Both stay negligible at recruiter traffic and are off by default
 ## 5. Deploy & verify
 1. Deploy (or push to the production branch).
 2. Smoke-check:
-   - Home, `/projects`, `/about`, `/resume`, a case study (`/work/pensieve`), a project
+   - Home, `/projects`, `/about`, `/resume`, a case study (`/work/aava-code`), a project
      detail (`/projects/mindforge`) all render.
    - **Chatbot:** open "Ask my portfolio", ask *"What did you build at Ascendion?"* → it should
      stream a grounded answer. (Verified locally end-to-end: Sonnet 4.6 answers in ~4s. The

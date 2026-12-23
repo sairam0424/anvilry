@@ -126,7 +126,7 @@ describe("runBatch", () => {
       ["/api/v1", "/api/v1", {}],
       ["/api/v1/profile", "/api/v1/profile", {}],
       ["/api/v1/work", "/api/v1/work", {}],
-      ["/api/v1/work/pensieve", "/api/v1/work/{slug}", { slug: "pensieve" }],
+      ["/api/v1/work/ai-process-engine", "/api/v1/work/{slug}", { slug: "ai-process-engine" }],
       ["/api/v1/projects", "/api/v1/projects", {}],
       [
         "/api/v1/projects/trelix",
@@ -183,7 +183,7 @@ describe("runBatch", () => {
     const results = await runBatch([
       item("a", "/api/v1/profile"),
       item("b", "/api/v1/nope"),
-      item("c", "/api/v1/work/pensieve/extra"),
+      item("c", "/api/v1/work/ai-process-engine/extra"),
       item("d", "/api/v1/work"),
     ]);
     expect(results.map((r) => r.status)).toEqual([200, 404, 404, 200]);

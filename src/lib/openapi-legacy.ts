@@ -213,7 +213,7 @@ export function legacyPaths(): OpenApiDocument["paths"] {
         operationId: "getWorkMarkdown",
         collection: "work",
         noun: "production case study",
-        example: "pensieve",
+        example: "aava-code",
       }),
     },
     "/articles/{slug}.md": {

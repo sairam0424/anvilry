@@ -45,6 +45,11 @@ overrides:
   # usual one-week soak when this was pinned. If pnpm 11's release-age gate
   # rejects it, that's the CI signal to wait and retry, not a reason to skip the fix.
   qs: 6.16.1
+  # Audit gate 2026-12-24: critical and high advisories in cross-spawn (GHSA-w3gc-668g-rf8f and two
+  # others, via eslint) and ws (GHSA-37g9-w4hg-h9qr, via happy-dom and the bundle analyzer).
+  cross-spawn@7: 7.1.2
+  ws@7: 7.5.14
+  ws@8: 8.23.0
 
 # Local patches applied via `pnpm patch` — see `patches/`. Kept separate from `overrides`
 # (version pins) since a patch edits a specific resolved version's own files, not which

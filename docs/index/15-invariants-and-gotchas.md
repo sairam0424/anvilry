@@ -120,7 +120,7 @@ test, `scripts/seal-claims.ts`, `src/app/api/admin/faq-cache/purge/route.ts`, `.
 revision** and recorded inline: `npx tsc --noEmit` (exits 0 — see [UNVERIFIED](#unverified)),
 `grep -rn 'anvilry\.vercel\.app' src Makefile | grep -v '\.test\.'` (the base-URL table), an `npx tsx` read of
 `buildCorpus()` (9,133 chars with notes dark, 11,437 with `NEXT_PUBLIC_NOTES_ENABLED=true` at `8e9e73e`; 17,332 and 19,636 at the v3.16.0 cut, with twenty projects in the corpus; 16,476 and 18,780 once the two low-priority project cards were removed, with 18 projects), and
-`node scripts/check-index-citations.mjs`. `node scripts/bundle-budget.mjs` could not run for that revision (no `.next/` tree). The tree of that day had one (built at 00:34 on 2 Nov), and `node scripts/bundle-budget.mjs` on it reported 966,798 B on `/` with 21,202 B of headroom (20 routes); the v3.19.0 tree measures 972,313 B with 15,687 B of headroom, the v3.20.0 tree 975,252 B with 12,748 B.
+`node scripts/check-index-citations.mjs`. `node scripts/bundle-budget.mjs` could not run for that revision (no `.next/` tree). The tree of that day had one (built at 00:34 on 2 Nov), and `node scripts/bundle-budget.mjs` on it reported 966,798 B on `/` with 21,202 B of headroom (20 routes); the v3.19.0 tree measures 972,313 B with 15,687 B of headroom, the v3.20.0 tree 975,317 B with 12,683 B.
 
 The cites in the tables below are the file list. The SOURCE files that actually **own** an invariant, by
 group:

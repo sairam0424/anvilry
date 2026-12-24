@@ -149,7 +149,7 @@ export function ChatView() {
             </header>
             {/* This header is independently overflow-y-auto (a tall greeting + metric
                 grid on a short viewport), but nothing hinted that the cut-off third line
-                of a metric card ("Pensieve" etc.) was reachable by scrolling — pure-CSS
+                of a metric card ("AAVA Code" etc.) was reachable by scrolling — pure-CSS
                 bottom fade, no JS. */}
             <div
               aria-hidden="true"
@@ -247,7 +247,7 @@ export function ChatView() {
           <input
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Ask about my work, projects, or what I'm looking for…"
+            placeholder="Ask about my work, projects, or what I'm building…"
             aria-label="Ask a question about Sairam"
             className="min-w-0 flex-1 rounded-xl border border-interactive bg-bg-base px-4 py-3 text-sm outline-none placeholder:text-fg-muted focus:border-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 focus-visible:ring-offset-bg-base"
           />

@@ -4,7 +4,7 @@ import { Section } from "@/components/ui/section";
 import { ProseH2, ProseList, ProseP } from "@/components/ui/prose";
 import { profile } from "@/lib/profile";
 
-const description = `How to reach ${profile.name}: email, a 30-minute intro call, LinkedIn and GitHub. Open to backend, GenAI and full-stack engineering roles.`;
+const description = `How to reach ${profile.name}: email, a 30-minute intro call, LinkedIn and GitHub. Happy to hear from people building agents and backend systems.`;
 
 export const metadata: Metadata = {
   title: "Contact",

@@ -75,7 +75,7 @@ export function box(title: string, content: Line[]): Line[] {
  * Column-aligned table. Each row is [icon, col1, col2?].
  * Columns auto-pad to the longest value in each column.
  *
- *   ● pensieve              AI Process-Orchestration Engine
+ *   ● ai-process-engine     AI process engine
  *   ● aava-code             AI Coding Plugin for VS Code
  */
 export function table(rows: [string, string, string?][], indent = "  "): Line[] {

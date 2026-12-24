@@ -2,73 +2,22 @@
   {
     "seq": 1,
     "prevHash": null,
-    "hash": "sha256:5d04e74b3327f8029e10860dd518f8e85b670bdfbd781ac900411e836dadd37a",
-    "parentCommitSha": "0f5a4b1b7e36aefade712523be4e7dc3c56b70ec",
-    "sealedAt": "2026-09-07T14:13:31.713Z",
+    "hash": "sha256:33dfe57c266d72775e529e9301802e2042e913179b92c9f6252f580deb3be237",
+    "parentCommitSha": "6f48985eea48235315acd33f9a896c91063c0fba",
+    "sealedAt": "2026-12-23T18:43:25.746Z",
     "fields": {
       "impactMetrics": [
         {
-          "value": "2K+",
-          "label": "daily users",
-          "sub": "Pensieve",
-          "href": "/work/pensieve"
+          "value": "Top 500",
+          "label": "finalist",
+          "sub": "Scaler x Wispr Flow",
+          "href": "/about"
         },
         {
-          "value": "3K+",
-          "label": "daily users",
-          "sub": "AAVA Code · 5+ clients",
-          "href": "/work/aava-code"
-        },
-        {
-          "value": "11",
-          "label": "open-source repos",
-          "sub": "AI infrastructure",
-          "href": "/projects"
-        }
-      ],
-      "achievements": [
-        {
-          "title": "Google Code Jam 2023",
-          "detail": "AIR 420 · 3,687 / 85,000+"
-        },
-        {
-          "title": "Meta Hacker Cup 2022",
-          "detail": "4,048 / 70,000+"
-        },
-        {
-          "title": "Flipkart GRiD 2022",
-          "detail": "Top tier · 1,325 / 40,000+"
-        },
-        {
-          "title": "Institute Rank 1",
-          "detail": "GeeksforGeeks & InterviewBit"
-        },
-        {
-          "title": "Mentored 250–300 students",
-          "detail": "Data Structures & Algorithms"
-        }
-      ]
-    }
-  },
-  {
-    "seq": 2,
-    "prevHash": "sha256:5d04e74b3327f8029e10860dd518f8e85b670bdfbd781ac900411e836dadd37a",
-    "hash": "sha256:f55119d68b7453e42bbb03699340098d2732d9c78b61e81954742789cec01f9b",
-    "parentCommitSha": "85a346a719a8afc1df87f4bda520c1b42ca4ce83",
-    "sealedAt": "2026-10-21T17:48:24.890Z",
-    "fields": {
-      "impactMetrics": [
-        {
-          "value": "2K+",
-          "label": "daily users",
-          "sub": "Pensieve",
-          "href": "/work/pensieve"
-        },
-        {
-          "value": "3K+",
-          "label": "daily users",
-          "sub": "AAVA Code · 5+ clients",
-          "href": "/work/aava-code"
+          "value": "250–300",
+          "label": "students mentored",
+          "sub": "DSA",
+          "href": "/about"
         },
         {
           "value": "18",
@@ -79,67 +28,20 @@
       ],
       "achievements": [
         {
+          "title": "Scaler x Wispr Flow hackathon",
+          "detail": "BolDiary · Top 500 finalist · 1 lakh+ registrations"
+        },
+        {
+          "title": "iQOO Builders Cup 2026",
+          "detail": "Kaan · Top 100 of 1 lakh+ entrants"
+        },
+        {
           "title": "Google Code Jam 2023",
-          "detail": "AIR 420 · 3,687 / 85,000+"
+          "detail": "Rank 3,687"
         },
         {
           "title": "Meta Hacker Cup 2022",
           "detail": "4,048 / 70,000+"
-        },
-        {
-          "title": "Flipkart GRiD 2022",
-          "detail": "Top tier · 1,325 / 40,000+"
-        },
-        {
-          "title": "Institute Rank 1",
-          "detail": "GeeksforGeeks & InterviewBit"
-        },
-        {
-          "title": "Mentored 250–300 students",
-          "detail": "Data Structures & Algorithms"
-        }
-      ]
-    }
-  },
-  {
-    "seq": 3,
-    "prevHash": "sha256:f55119d68b7453e42bbb03699340098d2732d9c78b61e81954742789cec01f9b",
-    "hash": "sha256:b4b8e8200d9fc4c7a366f7ff48ed5a453191323e6116ed18e9ddc8f1fff8b64a",
-    "parentCommitSha": "1ed8d82352510c4c5be9cc8d9902b63bc9828d75",
-    "sealedAt": "2026-10-22T07:59:49.974Z",
-    "fields": {
-      "impactMetrics": [
-        {
-          "value": "2K+",
-          "label": "daily users",
-          "sub": "Pensieve",
-          "href": "/work/pensieve"
-        },
-        {
-          "value": "3K+",
-          "label": "daily users",
-          "sub": "AAVA Code · 5+ clients",
-          "href": "/work/aava-code"
-        },
-        {
-          "value": "16",
-          "label": "open-source repos",
-          "sub": "AI infrastructure",
-          "href": "/projects"
-        }
-      ],
-      "achievements": [
-        {
-          "title": "Google Code Jam 2023",
-          "detail": "AIR 420 · 3,687 / 85,000+"
-        },
-        {
-          "title": "Meta Hacker Cup 2022",
-          "detail": "4,048 / 70,000+"
-        },
-        {
-          "title": "Flipkart GRiD 2022",
-          "detail": "Top tier · 1,325 / 40,000+"
         },
         {
           "title": "Institute Rank 1",

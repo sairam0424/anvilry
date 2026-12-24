@@ -124,7 +124,7 @@ export function buildWorkMarkdown(): string {
   });
   const header = `# Systems I helped build
 
-> Production systems built by ${profile.name} at ${profile.company}: multi-agent LLM orchestration, AI coding tools and GenAI platforms with real metrics. Every metric is real and defensible; the register is honest, and "co-built" means exactly that.
+> Work by ${profile.name} at ${profile.company}: multi-agent LLM orchestration, an AI coding assistant and GenAI app generators. The register is honest, and "co-built" means exactly that.
 `;
   const reasoning = `See the reasoning behind these systems in ${pageAndTwinLinks("Decisions", "/decisions")}.\n`;
   return joinParts([header, ...items, reasoning, twinFooter("/work")]);
@@ -145,12 +145,12 @@ export function buildDecisionsMarkdown(): string {
           "",
         ].join("\n"),
       );
-  const header = `# Decisions
-
-> ${allDecisions.length} decisions: real architecture and engineering tradeoffs from ${profile.name}'s production work and open-source projects. Each one gives the choice made, the alternative considered and the cost actually paid, and links back to the project or case study it came from.
-`;
   const project = entries("project");
   const work = entries("work");
+  const header = `# Decisions
+
+> ${allDecisions.length} decisions: real architecture and engineering tradeoffs from ${profile.name}'s ${work.length > 0 ? "work and " : ""}open-source projects. Each one gives the choice made, the alternative considered and the cost actually paid, and links back to the project or case study it came from.
+`;
   return joinParts([
     header,
     project.length > 0

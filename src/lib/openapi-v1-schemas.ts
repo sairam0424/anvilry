@@ -74,7 +74,7 @@ const WORK_SUMMARY_PROPERTIES: Record<string, Json> = {
   register: text(
     "The honest contribution register, for example co-built or architected.",
   ),
-  metrics: list(schemaRef("Metric"), "Headline numbers of the case study."),
+  metrics: list(schemaRef("Metric"), "Headline facts of the case study."),
   tech: textList("Technologies used."),
   url: URL_OF("the case study"),
 };
@@ -154,8 +154,8 @@ export const V1_SCHEMAS: Record<string, Json> = {
       ),
     },
   ),
-  Metric: object("A headline number of a case study.", {
-    value: text("The number as written, for example 3K+."),
+  Metric: object("A headline fact of a case study.", {
+    value: text("The value as written, for example RAG."),
     label: text("What the number counts."),
   }),
   Profile: object(

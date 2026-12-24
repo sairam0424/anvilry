@@ -17,7 +17,7 @@ export type GraphEdge = [string, string];
 
 export const graphNodes: GraphNode[] = [
   // Flagship work (center mass) — Ascendion systems
-  { id: "pensieve", label: "Pensieve", kind: "work", pos: [0, 0.4, 0] },
+  { id: "ai-process-engine", label: "Process Engine", kind: "work", pos: [0, 0.4, 0] },
   { id: "aava", label: "AAVA Code", kind: "work", pos: [1.3, -0.2, 0.4] },
   {
     id: "wireframe-generator",
@@ -89,6 +89,8 @@ export const graphNodes: GraphNode[] = [
   { id: "anvilry", label: "Anvilry", kind: "tool", pos: [1.25, 1.65, -0.7] },
   { id: "daily-dose", label: "Daily Dose", kind: "tool", pos: [-0.65, -1.75, -0.3] },
   { id: "nh-deck", label: "nh-deck", kind: "tool", pos: [1.0, -1.75, 0.1] },
+  { id: "boldiary", label: "BolDiary", kind: "tool", pos: [-2.3, 0.4, 0.2] },
+  { id: "kaan", label: "Kaan", kind: "tool", pos: [-2.25, -1.45, 0.3] },
 ];
 
 export const graphEdges: GraphEdge[] = [
@@ -99,15 +101,15 @@ export const graphEdges: GraphEdge[] = [
   // engines
   ["graph-forge", "ag-bash"],
   // work systems pull from the agent/engine cluster
-  ["pensieve", "mindforge"],
-  ["pensieve", "graph-forge"],
+  ["ai-process-engine", "mindforge"],
+  ["ai-process-engine", "graph-forge"],
   ["aava", "agent-forge"],
   ["aava", "ag-bash"],
-  // Experience Studio GenAI pipeline lineage (wireframe -> prompt-to-react),
+  // GenAI front-end lineage (wireframe -> prompt-to-react),
   // and the prompt-driven execution engine ties into the agent-orchestration cluster
   ["wireframe-generator", "prompt-to-react"],
   ["prompt-to-react", "aava"],
-  ["execution-engine", "pensieve"],
+  ["execution-engine", "ai-process-engine"],
   ["execution-engine", "mindforge"],
   // CommandVault indexes the commands, skills and agents the agent frameworks produce
   ["commandvault", "mindforge"],
@@ -125,6 +127,7 @@ export const graphEdges: GraphEdge[] = [
   ["prompt-lift", "mindforge"], // both extend Claude Code
   ["daily-dose", "nh-deck"], // two small solo tools from the same workspace (formerly Not-Humans-Lab siblings)
   ["anvilry", "inkforge"], // Inkforge mirrors generated articles into Anvilry's content
+  ["boldiary", "kaan"], // two solo hackathon builds that work without the internet
 ];
 
 export const kindColor: Record<GraphNode["kind"], string> = {

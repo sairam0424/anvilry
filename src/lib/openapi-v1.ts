@@ -42,7 +42,7 @@ export const V1_TAGS: { name: string; description: string }[] = [
   {
     name: "Work",
     description:
-      "Production case studies, each with its contribution register and real metrics.",
+      "Case studies, each with its contribution register and headline facts.",
   },
   {
     name: "Projects",
@@ -276,7 +276,7 @@ export function buildV1Paths(): Record<
       tag: "Work",
       noun: "production case study",
       plural: "production case studies",
-      example: "pensieve",
+      example: "aava-code",
       schemas: { list: "WorkList", item: "WorkItem" },
       ids: { list: "listWork", item: "getWorkItem" },
       listExtra: `Each carries the owner's role, an honest contribution register and headline metrics. ${mcpNote("list_work")}`,

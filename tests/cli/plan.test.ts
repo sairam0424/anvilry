@@ -28,11 +28,11 @@ describe("parseCommandLine", () => {
     const parsed = parseCommandLine([
       "--raw",
       "work",
-      "pensieve",
+      "ai-process-engine",
       "--timeout=500",
     ]);
     expect(parsed.commandName).toBe("work");
-    expect(parsed.args).toEqual(["pensieve"]);
+    expect(parsed.args).toEqual(["ai-process-engine"]);
     expect(parsed.flags).toEqual({ raw: true, timeout: "500" });
   });
 
@@ -70,8 +70,8 @@ describe("parseCommandLine", () => {
 describe("expandPath", () => {
   it("drops a variable that has no value and keeps one that has", () => {
     expect(expandPath("/api/v1/work{/slug}", {})).toBe("/api/v1/work");
-    expect(expandPath("/api/v1/work{/slug}", { slug: "pensieve" })).toBe(
-      "/api/v1/work/pensieve",
+    expect(expandPath("/api/v1/work{/slug}", { slug: "ai-process-engine" })).toBe(
+      "/api/v1/work/ai-process-engine",
     );
     expect(expandPath("/api/v1/search{?q}", { q: "kafka" })).toBe(
       "/api/v1/search?q=kafka",
@@ -213,7 +213,7 @@ describe("planInvocation: what is requested", () => {
     expect(urlOf(["status"])).toBe(`${BASE}/api/v1`);
     expect(urlOf(["profile"])).toBe(`${BASE}/api/v1/profile`);
     expect(urlOf(["work"])).toBe(`${BASE}/api/v1/work`);
-    expect(urlOf(["work", "pensieve"])).toBe(`${BASE}/api/v1/work/pensieve`);
+    expect(urlOf(["work", "ai-process-engine"])).toBe(`${BASE}/api/v1/work/ai-process-engine`);
     expect(urlOf(["projects", "trelix"])).toBe(
       `${BASE}/api/v1/projects/trelix`,
     );

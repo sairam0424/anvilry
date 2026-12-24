@@ -28,6 +28,20 @@ awk '/^## 20/{p=/^## 2026-06/} p' LOG.md
 
 ---
 
+## 2026-12-24 · v3.20.0: public pages rewritten around contributions, plus BolDiary and Kaan · #release #docs
+What: v3.20.0, a minor on v3.19.0, ships the public profile rewrite, the two hackathon project pages, the one-page résumé download and three dependency updates for security advisories (#394). `package.json` becomes 3.20.0 and the CHANGELOG `[Unreleased]` section becomes `[3.20.0] — 2026-12-24`; the release commits change only the version string and the docs.
+Refs: [CHANGELOG](CHANGELOG.md) `[3.20.0]` (new), [CLAUDE.md](CLAUDE.md), [docs/index](docs/index/README.md) (updated); PR #394.
+
+---
+
+## 2026-12-24 · BolDiary and Kaan added as projects · #content
+What: two hackathon builds get full pages (decisions, measured figures, limits), graph nodes and names beside their placings; 20 projects. BolDiary is the ninth featured card.
+Refs: [CHANGELOG](CHANGELOG.md) (updated), `content/projects/{boldiary,kaan}.mdx` (new), branch fix/public-profile-claims.
+
+## 2026-12-23 · Public profile rewrite and one-page résumé · #content #fix
+What: /work, profile, chat prompt and schema rewritten around contributions; claim ledger restarted; new résumé PDF with a redirect from the old address.
+Refs: [CHANGELOG](CHANGELOG.md) (updated), branch fix/public-profile-claims.
+
 ## 2026-12-02 · v3.19.0: the Appearance dialog, the MCP unknown-tool error and Next.js 16.4.5 · #release #docs
 What: v3.19.0, a minor on v3.18.1, is four merged changes that had been waiting on `develop`: the Appearance dialog and the one-button desktop header (#387), an unknown MCP tool answering a JSON-RPC `-32602` error (#377), Next.js 16.4.5 with React 19.3.1 (#376) and a test-comment precision fix (#375). `package.json` becomes 3.19.0 and the CHANGELOG `[Unreleased]` section becomes `[3.19.0] — 2026-12-02`; the release commits change only the version string and the docs.
 Refs: [CHANGELOG](CHANGELOG.md) `[3.19.0]` (new), [CLAUDE.md](CLAUDE.md), [ARCHITECTURE.md](ARCHITECTURE.md), [DEPLOY.md](DEPLOY.md), [README.md](README.md), [docs/index](docs/index/README.md) (updated); PRs #375, #376, #377, #387.

@@ -4,6 +4,23 @@ All notable changes to Anvilry are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.20.0] — 2026-12-24
+
+- **Public profile rewrite.** The title is now Senior Associate Engineer (GenAI & Backend). The five case studies
+  under `/work` are rewritten around what was contributed, and one of them is renamed to "AI process engine" at
+  `/work/ai-process-engine` (the old address is gone, on purpose). The profile, pages, chat prompts and structured
+  data carry no availability wording;
+  the `NEXT_PUBLIC_OPEN_TO_WORK` banner code is unchanged and stays under that flag. Achievements and headline
+  metrics list the hackathon placings and mentoring. On `/stats` the repository
+  count covers public repositories only (the commit total still sums every project). `/decisions` hides its
+  category filter while there are no work entries.
+- **Two hackathon projects.** `/projects/boldiary` (BolDiary, offline Hindi voice records, featured on the home page) and `/projects/kaan`
+  (Kaan, an offline Android check of a machine's vibration and sound) join Tooling & Lab, each with four
+  decisions, its measured figures and its limits. 20 projects, 18 of them public.
+- **Résumé.** The download is now the one-page PDF, `/resume/Sairam_Resume_1.pdf`; the old address redirects to it.
+- **Claim ledger restarted.** `data/integrity-chain.json` was reset to a new first entry that matches the current metrics.
+- **Security.** `vite` 8.3.7, `ws` 7.5.14 and 8.23.0, and `cross-spawn` 7.1.2 clear 2 critical and 4 high audit advisories.
+
 ## [3.19.0] — 2026-12-02
 
 - **Appearance: pick an accent colour, and light or dark, from one dialog.** A new Appearance dialog (opened from

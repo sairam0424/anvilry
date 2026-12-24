@@ -27,7 +27,7 @@ const missing = (slug: string) => ({
 describe("isValidSlug", () => {
   it("accepts the characters a slug is made of", () => {
     for (const slug of [
-      "pensieve",
+      "ai-process-engine",
       "ag-bash",
       "how_dns_works",
       "A1",
@@ -102,9 +102,9 @@ describe("jsonResponse and listResponse", () => {
 
 describe("respondWithItem", () => {
   it("returns the item as JSON", async () => {
-    const res = await respondWithItem("work", params("pensieve"), found);
+    const res = await respondWithItem("work", params("ai-process-engine"), found);
     expect(res.status).toBe(200);
-    expect(await res.json()).toEqual({ slug: "pensieve", name: "Example" });
+    expect(await res.json()).toEqual({ slug: "ai-process-engine", name: "Example" });
   });
 
   it("answers 400 invalid_request for a malformed slug without echoing it", async () => {

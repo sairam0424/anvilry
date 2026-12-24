@@ -21,7 +21,7 @@ import { ViewEscapeHatch } from "@/components/view-escape-hatch";
 // STT is unsupported, TalkMode renders its own "type instead" fallback and the chips are
 // hidden (they'd have no session to drive).
 const PROMPTS: readonly string[] = [
-  "What are you looking for in your next role?",
+  "What are you working on now?",
   "Walk me through your strongest project",
   "Tell me about your GenAI and agent work",
   "What did you build at Ascendion?",
@@ -53,7 +53,7 @@ export function AnvilView({ onClose }: { onClose: () => void }) {
         <TalkMode onClose={onClose} prompts={PROMPTS} />
 
         <p className="max-w-md text-center text-[11px] text-fg-subtle">
-          Open to new roles in GenAI &amp; backend engineering ·{" "}
+          Say hello ·{" "}
           <a href={`mailto:${profile.email}`} className="text-fg-muted hover:text-accent">
             {profile.email}
           </a>

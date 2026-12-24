@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { profile, skills, impactMetrics } from "@/lib/profile";
+import { profile, skills } from "@/lib/profile";
 import { personal, now, hasNow, hasPersonalContent } from "@/lib/personal";
 import { publicProjects } from "@/lib/content";
 import { Section } from "@/components/ui/section";
@@ -26,8 +26,6 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
-  // Derive the headline numbers from the single source so the prose can't drift.
-  const [pensieve, aava] = impactMetrics;
   return (
     <main className="flex-1">
       <Section label="// whoami" title={`I'm ${profile.name}.`} titleAs="h1">
@@ -38,22 +36,23 @@ export default function AboutPage() {
           <div className="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between sm:gap-12">
             <div className="max-w-2xl space-y-4 text-fg-muted">
             <p>
-              I&apos;m a <span className="text-fg">GenAI &amp; Backend engineer</span> at {profile.company} (since
-              Jun 2024), building production multi-agent LLM systems and the event-driven backends that keep them
-              fast, governed, and reliable at scale.
+              I joined {profile.company} in June 2024. Today I&apos;m a{" "}
+              <span className="text-fg">Senior Associate Engineer (GenAI &amp; Backend)</span> there, building
+              multi-agent LLM systems and the event-driven backends behind them.
             </p>
             <p>
-              I co-built and production-hardened <span className="text-fg">Pensieve</span>, a multi-agent
-              orchestration engine serving {pensieve.value} users daily, and architected the backend for{" "}
-              <span className="text-fg">AAVA Code</span>, an AI coding plugin for VS Code adopted by {aava.value}{" "}
-              users daily across 5+ client environments. On the backend I&apos;ve owned systems end-to-end — building
-              decoupled, event-driven services with a Redis Streams + SSE pub/sub architecture.
+              On AAVA, {profile.company}&apos;s agent orchestration platform, I extended the multi-agent loop and
+              Python/FastAPI backend of <span className="text-fg">AAVA Code</span>, its AI coding assistant for VS
+              Code, built a skill system and agent memory, and designed an evals engine. I have also built a broker-pluggable
+              event layer (Redis Streams, Kafka/MSK, RabbitMQ) on FastAPI and asyncio, streaming over Server-Sent
+              Events.
             </p>
             <p>
               Beyond work, I build open-source AI infrastructure in the open — agent frameworks, code-intelligence
-              engines, LLM gateways and MCP guardrails, and AI-native tooling ({publicProjects.length}&nbsp;public repos). I also compete: Google Code Jam
-              2023
-              (AIR 420), Meta Hacker Cup 2022, and Institute Rank 1 on GeeksforGeeks &amp; InterviewBit.
+              engines, LLM gateways and MCP guardrails, and AI-native tooling ({publicProjects.length}&nbsp;public
+              repos). I also compete: Top 500 finalist in the Scaler x Wispr Flow hackathon with BolDiary, Top 100
+              in the iQOO Builders Cup 2026 with Kaan, Google Code Jam 2023 (rank 3,687), Meta Hacker Cup 2022, and Institute Rank 1 on
+              GeeksforGeeks &amp; InterviewBit.
             </p>
             </div>
             {isAboutMascotEnabled() && (
@@ -65,7 +64,7 @@ export default function AboutPage() {
         </Reveal>
       </Section>
 
-      {/* Currently — the strongest hire signal ("open to new roles") on the indexed
+      {/* Currently — what I'm working on now, on the indexed
           recruiter path. Owner-curated content from personal.ts; empty-safe (renders
           nothing until populated). Absolute date, never a drifting "N days ago". */}
       {hasNow && (

@@ -212,7 +212,7 @@ describe("ChatMessages — the reasoning of a replayed FAQ-cache hit", () => {
       '<img src=x onerror="window.__pwned=1">',
       "<script>window.__pwned=2</script>",
       '<a href="javascript:window.__pwned=3">click</a>',
-      "[[cmd:view:voice]] [[cmd:highlight:pensieve]] [[card:project:pensieve]]",
+      "[[cmd:view:voice]] [[cmd:highlight:trelix]] [[card:project:trelix]]",
       "# heading **bold** [link](https://evil.example) ![img](https://evil.example/x.png)",
     ].join("\n");
     function ViewProbe() {

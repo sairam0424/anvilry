@@ -1,5 +1,5 @@
-import { allProjects, allNotes, allArticles } from "@/lib/content";
-import { profile } from "@/lib/profile";
+import { allProjects, publicProjects, allNotes, allArticles } from "@/lib/content";
+import { profile, impactMetrics } from "@/lib/profile";
 import { Section } from "@/components/ui/section";
 import { Reveal } from "@/components/ui/reveal";
 
@@ -7,7 +7,7 @@ const totalCommits = allProjects.reduce((sum, p) => sum + (p.commits ?? 0), 0);
 
 const stats = [
   {
-    value: allProjects.length.toString(),
+    value: publicProjects.length.toString(),
     label: "Open-source repos",
     sub: "published projects",
   },
@@ -16,8 +16,8 @@ const stats = [
     label: "Total commits",
     sub: "across all repos",
   },
-  { value: "2K+", label: "Daily users", sub: "Pensieve at peak" },
-  { value: "3K+", label: "Daily users", sub: "AAVA Code at peak" },
+  // The two non-repo headline metrics, from the one source in profile.ts.
+  ...impactMetrics.slice(0, 2).map(({ value, label, sub }) => ({ value, label, sub })),
   {
     value: (allArticles.length + allNotes.length).toString(),
     label: "Articles & notes",

@@ -17,6 +17,10 @@ const CATEGORY_OPTIONS: {
   { value: "project", label: "Open Source" },
 ];
 
+// Work entries exist only when a case study declares constraints or tradeoffs. With a single
+// kind of entry there is nothing to filter between, so the category control is not rendered.
+const HAS_WORK_DECISIONS = allDecisions.some((e) => e.sourceKind === "work");
+
 export default function DecisionsPage() {
   const [activeCategory, setActiveCategory] = useState<
     "all" | LedgerEntry["sourceKind"]
@@ -54,57 +58,59 @@ export default function DecisionsPage() {
         titleAs="h1"
       >
         <p className="max-w-2xl text-fg-muted">
-          Real architecture and engineering tradeoffs from across my production
-          work and open-source projects — the choice made, the alternative
-          considered, and the cost actually paid. Every entry links back to the
-          project or case study it came from.
+          Real architecture and engineering tradeoffs from across my{" "}
+          {HAS_WORK_DECISIONS ? "work and " : ""}open-source projects — the
+          choice made, the alternative considered, and the cost actually paid.
+          Every entry links back to where it came from.
         </p>
 
-        <Reveal className="mt-8">
-          <div
-            role="radiogroup"
-            aria-label="Filter decisions by category"
-            className="inline-flex items-center rounded-lg border border-border-strong bg-bg-surface/80 p-0.5 backdrop-blur gap-0.5"
-          >
-            {CATEGORY_OPTIONS.map((opt) => {
-              const active = activeCategory === opt.value;
-              return (
-                <button
-                  key={opt.value}
-                  type="button"
-                  role="radio"
-                  aria-checked={active}
-                  onClick={() => {
-                    setActiveCategory(opt.value);
-                    setActiveTag("all");
-                  }}
-                  className={[
-                    "relative inline-flex shrink-0 items-center whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium transition-colors",
-                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 focus-visible:ring-offset-bg-base",
-                    active ? "text-bg-base" : "text-fg-muted hover:text-fg",
-                  ].join(" ")}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="decisions-category-segment"
-                      aria-hidden="true"
-                      className="absolute inset-0 z-0 rounded-md bg-accent"
-                      transition={{
-                        type: "spring",
-                        stiffness: 420,
-                        damping: 34,
-                      }}
-                    />
-                  )}
-                  <span className="relative z-10">{opt.label}</span>
-                </button>
-              );
-            })}
-          </div>
-        </Reveal>
+        {HAS_WORK_DECISIONS && (
+          <Reveal className="mt-8">
+            <div
+              role="radiogroup"
+              aria-label="Filter decisions by category"
+              className="inline-flex items-center rounded-lg border border-border-strong bg-bg-surface/80 p-0.5 backdrop-blur gap-0.5"
+            >
+              {CATEGORY_OPTIONS.map((opt) => {
+                const active = activeCategory === opt.value;
+                return (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    onClick={() => {
+                      setActiveCategory(opt.value);
+                      setActiveTag("all");
+                    }}
+                    className={[
+                      "relative inline-flex shrink-0 items-center whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium transition-colors",
+                      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 focus-visible:ring-offset-bg-base",
+                      active ? "text-bg-base" : "text-fg-muted hover:text-fg",
+                    ].join(" ")}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="decisions-category-segment"
+                        aria-hidden="true"
+                        className="absolute inset-0 z-0 rounded-md bg-accent"
+                        transition={{
+                          type: "spring",
+                          stiffness: 420,
+                          damping: 34,
+                        }}
+                      />
+                    )}
+                    <span className="relative z-10">{opt.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </Reveal>
+        )}
 
         {tagOptions.length > 2 && (
-          <Reveal className="mt-3">
+          <Reveal className={HAS_WORK_DECISIONS ? "mt-3" : "mt-8"}>
             <div className="relative">
               <div
                 className="w-full overflow-x-auto overscroll-x-contain scrollbar-hide"

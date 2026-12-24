@@ -174,7 +174,7 @@ type ThinkingEffort = (typeof THINKING_EFFORTS)[number];
  *
  *  What the levels do on Sonnet 5.5 (production prompt, 90 calls over 15 recruiter-style
  *  questions, 2026-10-01): "low" reasoned on 1 of 15 calls, "medium" on 3 of 15, "high" on 16 of
- *  25 (it skipped "hi", "What is your current role?" and "What is Pensieve?" every time),
+ *  25 (it skipped "hi", "What is your current role?" and "What is <a work system>?" every time),
  *  "xhigh" on 30 of 30 (first answer text after 4.1 s on average, 7.6 s at most) and "max" on
  *  5 of 5 (10 s on average, 20.5 s at most). So "medium", the default, reasons mostly on the
  *  hard questions (2 of its 3 reasoned calls); "xhigh" shows reasoning on every question.

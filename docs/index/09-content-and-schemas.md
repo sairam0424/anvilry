@@ -3,16 +3,16 @@ kind: doc
 title: Content Corpus & Velite Schemas
 domain: [content]
 status: current
-version: v3.19.0
+version: v3.20.0
 ---
 
 # Content Corpus & Velite Schemas
 
-> Part of the Anvilry v3.19.0 codebase index. Master entry point: [docs/index/README.md](./README.md)
+> Part of the Anvilry v3.20.0 codebase index. Master entry point: [docs/index/README.md](./README.md)
 >
-> Describes Anvilry v3.19.0 (`package.json` 3.19.0), i.e. `main` at a929932 plus five post-a929932 fixes. The one that matters here: notes are hidden at the data layer when `NOTES_ENABLED` is off (`allNotes` is empty and note-only articles are dropped from `allArticles`; see Cross-references §5). Off is the default of a default build and of GitHub CI; the Vercel build environment has it on (observed, not in the repository; see 10 UNVERIFIED), and every "dark" in this file means the default build. The others (per-class rate-limit buckets, shared admin auth, voice-gated command palette, `MIN_ROUTES` and dead-component removal) do not touch this file's scope. The post-a929932 behavioural changes now number thirty (all released: (26) and (27) in v3.17.0, the twenty-eighth, the API-policy change, in v3.18.0, (29) and (30) in v3.19.0), with the v3.18.1 patch (the zod 4 security fix and the Search Console ownership tag) between v3.18.0 and v3.19.0 and without a number; the three added in v3.16.0 are all in this scope, (20), (21) and (22): nine new `content/projects/*.mdx` files (20 projects in four groups, the new fourth group shown first on `/projects`), the Project `visibility` field (`agent-forge` and `graph-forge` are private), and the body split (compiled MDX moved out of the four metadata collections into four body-only sibling collections). (23), added in v3.16.1, is in this scope too: the prune of three low-priority open-source items (#333) removes the `grpc-microservices` and `not-humans-lab` project cards (their pages now return 404; 18 projects remain, 16 of them public, still in four groups) and Shop.this (three entries leave the GitHub feed allowlist, 22 to 19). v3.17.0 adds two more. (26), the agent-readiness change (branch `feat/agent-readiness`), adds no content file and changes no schema; it reaches this page only through the raw-Markdown handlers, which now share `markdownForContent` (see "Raw markdown endpoints and `llms.txt`"), and through the sitemap and `llms.txt` line numbers cited below. (27), the dependency security release, changes no schema either; it touches this scope in one sentence of the body of `content/projects/anvilry.mdx` (Next.js 16.3.5 became 16.4.3) and in the build chain quoted under `velite.config.ts` in Detail, whose last step is now `scripts/build-search-index.mjs`. (28), the API-policy change (v3.18.0), adds no content file and changes no schema either: it reads the four collections in three new places, the `/api/v1` routes (through `src/lib/content-api.ts` and the MCP data functions), the Markdown twins of ten pages (`src/lib/page-markdown-lists.ts`, which lists every project under its group and every case study, decision and article group from the same exports the HTML pages read) and the `llms.txt` "Pages" list; each of them keeps notes out while they are dark. The v3.18.1 patch (the zod 4 security fix and the Search Console ownership tag) changes no file in this scope. v3.19.0 touches it in one sentence of the body of `content/projects/anvilry.mdx`, which now names Next.js 16.4.5 and React 19.3.1 (#376).
+> Describes Anvilry v3.20.0 (`package.json` 3.20.0), i.e. `main` at a929932 plus five post-a929932 fixes. The one that matters here: notes are hidden at the data layer when `NOTES_ENABLED` is off (`allNotes` is empty and note-only articles are dropped from `allArticles`; see Cross-references §5). Off is the default of a default build and of GitHub CI; the Vercel build environment has it on (observed, not in the repository; see 10 UNVERIFIED), and every "dark" in this file means the default build. The others (per-class rate-limit buckets, shared admin auth, voice-gated command palette, `MIN_ROUTES` and dead-component removal) do not touch this file's scope. The post-a929932 behavioural changes now number thirty (all released: (26) and (27) in v3.17.0, the twenty-eighth, the API-policy change, in v3.18.0, (29) and (30) in v3.19.0), with the v3.18.1 patch (the zod 4 security fix and the Search Console ownership tag) between v3.18.0 and v3.19.0 and without a number; the three added in v3.16.0 are all in this scope, (20), (21) and (22): nine new `content/projects/*.mdx` files (20 projects in four groups, the new fourth group shown first on `/projects`), the Project `visibility` field (`agent-forge` and `graph-forge` are private), and the body split (compiled MDX moved out of the four metadata collections into four body-only sibling collections). (23), added in v3.16.1, is in this scope too: the prune of three low-priority open-source items (#333) removes the `grpc-microservices` and `not-humans-lab` project cards (their pages now return 404; 18 projects remain, 16 of them public, still in four groups) and Shop.this (three entries leave the GitHub feed allowlist, 22 to 19). v3.17.0 adds two more. (26), the agent-readiness change (branch `feat/agent-readiness`), adds no content file and changes no schema; it reaches this page only through the raw-Markdown handlers, which now share `markdownForContent` (see "Raw markdown endpoints and `llms.txt`"), and through the sitemap and `llms.txt` line numbers cited below. (27), the dependency security release, changes no schema either; it touches this scope in one sentence of the body of `content/projects/anvilry.mdx` (Next.js 16.3.5 became 16.4.3) and in the build chain quoted under `velite.config.ts` in Detail, whose last step is now `scripts/build-search-index.mjs`. (28), the API-policy change (v3.18.0), adds no content file and changes no schema either: it reads the four collections in three new places, the `/api/v1` routes (through `src/lib/content-api.ts` and the MCP data functions), the Markdown twins of ten pages (`src/lib/page-markdown-lists.ts`, which lists every project under its group and every case study, decision and article group from the same exports the HTML pages read) and the `llms.txt` "Pages" list; each of them keeps notes out while they are dark. The v3.18.1 patch (the zod 4 security fix and the Search Console ownership tag) changes no file in this scope. v3.19.0 touches it in one sentence of the body of `content/projects/anvilry.mdx`, which now names Next.js 16.4.5 and React 19.3.1 (#376).
 
-**Scope:** `velite.config.ts`, `content/work/*.mdx` (5), `content/projects/*.mdx` (18), `content/notes/*.{md,mdx}` (7) + `content/notes/.gitkeep`, `content/articles/*.mdx` (15)
+**Scope:** `velite.config.ts`, `content/work/*.mdx` (5), `content/projects/*.mdx` (20), `content/notes/*.{md,mdx}` (7) + `content/notes/.gitkeep`, `content/articles/*.mdx` (15)
 **Files indexed:** 47 (46 content/config files + `.gitkeep`)
 
 ## At a glance
@@ -20,7 +20,7 @@ version: v3.19.0
 | File | Role | Key exports |
 |---|---|---|
 | `velite.config.ts` | Defines the 4 Velite collections (Project, Work, Note, Article) with Zod schemas + `url` transforms and a shared `decision` object, plus 4 body-only siblings (ProjectBody, WorkBody, NoteBody, ArticleBody) built by `bodyOnly()` that hold the compiled MDX; sets output dir `.velite`, asset dir `public/static`, `clean: false`, `mdx.gfm: true` | `default` (Velite config via `defineConfig`); module-local `themeGroup`, `PATTERNS`, `bodyOnly`, `decision`, `projects`, `work`, `notes`, `articles` |
-| `content/work/pensieve.mdx` | Work case study — AI process-orchestration engine at Ascendion; `order: 1` (first in `allWork`) | frontmatter data (no code exports) |
+| `content/work/ai-process-engine.mdx` | Work case study — AI process-orchestration engine at Ascendion; `order: 2` | frontmatter data (no code exports) |
 | `content/work/aava-code.mdx` | Work case study — multi-agent VS Code coding plugin; `order: 2`; the node-id mismatch target `aava` → `aava-code` | frontmatter data |
 | `content/work/wireframe-generator.mdx` | Work case study — GenAI wireframe generator over SSE; `order: 3` | frontmatter data |
 | `content/work/prompt-to-react.mdx` | Work case study — wireframe → React component/routing codegen; `order: 4` | frontmatter data |
@@ -43,6 +43,8 @@ version: v3.19.0
 | `content/projects/anvilry.mdx` | Project — this portfolio: four switchable views and a read-only MCP server over one MDX source; `Tooling & Lab`, `order: 10`, 865 commits, `pinRank: 3`, `featured: false`; no `license` (MIT covers the code only, `content/` is all rights reserved) | frontmatter data |
 | `content/projects/daily-dose.mdx` | Project — nightly AI-curated tech digest (four keyless sources, one batched Bedrock call, per-run cost ledger); `Tooling & Lab`, `order: 17`, 179 commits, `featured: false` | frontmatter data |
 | `content/projects/nh-deck.mdx` | Project — local-first CLI that turns one Markdown file into a slide deck; `Tooling & Lab`, `order: 18`, 58 commits, `featured: false` | frontmatter data |
+| `content/projects/boldiary.mdx` | Project — offline Hindi voice records for ASHA home visits (solo hackathon build); `Tooling & Lab`, `order: 9.1`, 319 commits, `featured: true` | frontmatter data |
+| `content/projects/kaan.mdx` | Project — offline Android app comparing a machine's vibration and sound with its own normal (solo hackathon build); `Tooling & Lab`, `order: 9.2`, 108 commits, `featured: false` | frontmatter data |
 | `content/notes/.gitkeep` | Single-line comment placeholder ("Empty by design — the /notes section ships dark until real posts exist"); keeps the dir tracked | n/a (108-byte comment file) |
 | `content/notes/feature-flags-at-scale-distributed-control-system.md` | Inkforge-generated note (3401 words) on feature flags as a distributed control plane | frontmatter + MDX body |
 | `content/notes/how-dns-works.mdx` | Inkforge-generated note (3784 words) on DNS resolution/caching/failure modes; `.mdx` despite `generatedBy: inkforge`; **no** `category` field | frontmatter + MDX body |
@@ -94,18 +96,18 @@ Velite primitive semantics (verified in `node_modules/velite/dist/index.js`):
 | `slug` | `s.slug("project")` | required | unique in `slug:project` | `:51` |
 | `name` | `s.string()` | required | — | `:52` |
 | `tagline` | `s.string()` | required | — | `:53` |
-| `group` | `s.enum([...])` | required | one of four values, in display order: `"Platform, Guardrails & Observability"` (5 projects, shown first on `/projects`), `"Agent Frameworks & Infrastructure"` (4), `"Code Intelligence & Engines"` (3), `"Tooling & Lab"` (6) | `:54`, enum at `:4-9` |
+| `group` | `s.enum([...])` | required | one of four values, in display order: `"Platform, Guardrails & Observability"` (5 projects, shown first on `/projects`), `"Agent Frameworks & Infrastructure"` (4), `"Code Intelligence & Engines"` (3), `"Tooling & Lab"` (8) | `:54`, enum at `:4-9` |
 | `repo` | `s.string().url()` | required | must be a valid URL, also for a private repository (the field stays; `repoLink()` hides it) | `:55` |
 | `visibility` | `s.enum(["public", "private"])` | optional | `.default("public")`; `"private"` marks a repository a visitor cannot open (GitHub 404s) and is set on `agent-forge` and `graph-forge` only; every surface drops the repo link for it (see below the table) | `:59`, comment `:56-58` |
 | `commits` | `s.number()` | **optional** | — | `:60` |
 | `dateCreated` | `s.isodate()` | **optional** | real GitHub repo creation date; omitted (not fabricated) for private repos (404 unauthenticated) — unset on `graph-forge` and `agent-forge` | `:64` |
 | `license` | `s.string()` | **optional** | SPDX ID; omitted where the repo has no license file — unset on `graph-forge`, `agent-forge` and `anvilry` (its MIT license covers the code only, `content/` is all rights reserved) | `:65` |
 | `relatedArticles` | `s.array(s.string())` | **optional** | Article slugs documenting the project; **no referential check** (set on `tombstone`, `trelix`, `inkforge` only) | `:69` |
-| `decisions` | `s.array(decision)` | optional | `.default([])`; `decision` = `{ title, body, tags (default []) }` (`:39-43`), migrated verbatim from the former "## Key Decisions" MDX section; the nine original projects still in the collection carry 3 each (27) and the nine added in v3.16.0 carry 4 each (36): 63 in total | `:70` |
+| `decisions` | `s.array(decision)` | optional | `.default([])`; `decision` = `{ title, body, tags (default []) }` (`:39-43`), migrated verbatim from the former "## Key Decisions" MDX section; the nine original projects still in the collection carry 3 each (27), the nine added in v3.16.0 carry 4 each (36), and `boldiary` and `kaan` carry 4 each (8): 71 in total | `:70` |
 | `tech` | `s.array(s.string())` | required | — | `:71` |
 | `pinned` | `s.boolean()` | optional | `.default(false)`; `true` on exactly six projects, the real GitHub pins | `:72` |
 | `pinRank` | `s.number()` | **optional** | set only where `pinned` is true; unique, 1 to 6: 1 `trelix`, 2 `tombstone`, 3 `anvilry`, 4 `mindforge`, 5 `ag-bash`, 6 `commandvault` (`src/lib/content.test.ts:90`) | `:73` |
-| `featured` | `s.boolean()` | optional | `.default(false)`; `true` on eight projects: `kelvran`, `toolwarrant`, `cost-guard-mcp`, `prompt-lift`, `ratecap`, `trelix`, `tombstone`, `mindforge`; never on a private project (`src/lib/content.test.ts:65`) | `:74` |
+| `featured` | `s.boolean()` | optional | `.default(false)`; `true` on nine projects: `kelvran`, `toolwarrant`, `cost-guard-mcp`, `prompt-lift`, `ratecap`, `trelix`, `tombstone`, `mindforge`, `boldiary`; never on a private project (`src/lib/content.test.ts:65`) | `:74` |
 | `order` | `s.number()` | optional | `.default(100)`; every project sets its own, unique 1 to 18 (`src/lib/content.test.ts:78`) | `:75` |
 | `body` | — (moved) | — | not a Project field: compiled MDX is in the `ProjectBody` collection, see "Body collections" below | — |
 | `excerpt` | `s.string()` | required | — | `:76` |
@@ -117,7 +119,7 @@ The `themeGroup` enum (`velite.config.ts:4-9`) is duplicated as a literal tuple 
 (`src/lib/content.test.ts:19` pins the four groups, the platform group first).
 `visibility: private` keeps the entry (its dossier page is the product) but `repoLink()` (`src/lib/content.ts:31-33`) returns `null` for it,
 so the project cards, `/projects/[slug]`, the chat card, the 3D dossier, the corpus, the MCP project tools, the resume JSON and the
-JSON-LD drop the repo link (the project card, `/projects/[slug]` and the chat card say "Private repository"); `publicProjects` (`src/lib/content.ts:28`, 16 of the 18) drives the hero
+JSON-LD drop the repo link (the project card, `/projects/[slug]` and the chat card say "Private repository"); `publicProjects` (`src/lib/content.ts:28`, 18 of the 20) drives the hero
 repo metric, About and the terminal count. `src/lib/content.test.ts:69` pins that a private project sets neither `dateCreated` nor `license`.
 `dateCreated`/`license` feed `SoftwareSourceCodeJsonLd`; `relatedArticles` is resolved by
 `src/app/projects/[slug]/page.tsx:88-90` via `getArticle` (unknown slugs are silently dropped) and
@@ -130,7 +132,7 @@ rendered by `src/components/related-writing.tsx`.
 | `slug` | `s.slug("work")` | required | unique in `slug:work` | `:87` |
 | `name` | `s.string()` | required | — | `:88` |
 | `role` | `s.string()` | required | — | `:89` |
-| `register` | `s.string()` | **required** | honest contribution note, e.g. `"Co-built · architected the backend"` | `:90` |
+| `register` | `s.string()` | **required** | honest contribution note, e.g. `"Co-built · extended the agent loop and backend"` | `:90` |
 | `summary` | `s.string()` | required | — | `:91` |
 | `metrics` | `s.array(s.object({ value: s.string(), label: s.string() }))` | required | `value` is a **string**, not a number | `:92` |
 | `tech` | `s.array(s.string())` | required | — | `:93` |
@@ -212,20 +214,20 @@ contribution-attribution source.
 
 | slug | name / title | role | `register` (verbatim) | order | metrics (value ▸ label) | tech |
 |---|---|---|---|---|---|---|
-| `pensieve` | Pensieve | AI Process-Orchestration Engine · Ascendion | `Co-built · production-hardened` | 1 | `2K+` ▸ daily users across domains; `HITL` ▸ approval gates; `Multi-cloud` ▸ governed LLM routing | Python, LLM Orchestration, Multi-Agent, SSE, Redis Streams, Cloud Routing |
-| `aava-code` | AAVA Code | AI Coding Plugin for VS Code · Ascendion | `Co-built · architected the backend` | 2 | `3K+` ▸ daily users; `5+` ▸ client environments; `150+` ▸ skills · 40+ tools · ~60 commands | Python, crewAI, Multi-Agent, VS Code, Backend Architecture |
-| `wireframe-generator` | Wireframe Generator | GenAI Wireframe Generator · Ascendion | `Co-built · production-ready` | 3 | `40%` ▸ fewer UX iteration cycles (5 rounds → 3); `60%` ▸ faster prototyping; `500+` ▸ users daily | GenAI, Angular, SSE, Real-Time Rendering, Backend Stream Handling |
-| `prompt-to-react` | Prompt-to-React | Prompt-to-React Code Generation · Ascendion | `Co-built · production-ready` | 4 | `50%` ▸ less frontend dev time (2 days → 1 per feature); `55%` ▸ less manual coding effort; `2K+` ▸ developers; `50+` ▸ teams | React, Code Generation, Modular Components, Routing Logic, Wireframe Input |
-| `execution-engine` | Execution Engine | Prompt-Driven Execution Engine · Ascendion | `Co-built` | 5 | `1.5h → 15m` ▸ workflow planning time; `65% → 85%` ▸ first-pass acceptance; `1.5K+` ▸ users | LLM Agent Orchestration, RAG, ReAct, Prompt-Driven |
+| `aava-code` | AAVA Code | AI Coding Assistant for VS Code · Ascendion | `Co-built · extended the agent loop and backend` | 1 | `Agent loop` ▸ multi-agent, Python/FastAPI; `Memory` ▸ user-approved updates; `Evals` ▸ engine and A/B harness | Python, FastAPI, Multi-Agent, VS Code, Agent Memory, Evals |
+| `ai-process-engine` | AI process engine | Multi-Agent LLM Workflows · Ascendion | `Co-built` | 2 | `Routing` ▸ across LLMs; `Kafka` ▸ streaming and retries; `Cost` ▸ tracking and tests | Python, LLM Orchestration, Multi-Agent, Kafka |
+| `wireframe-generator` | Wireframe Generator | GenAI Wireframe Generator · Ascendion | `Co-built · front end and backend` | 3 | `Canvas` ▸ pan and zoom; `Editor` ▸ Monaco with live preview; `SSE` ▸ streaming with reconnect | GenAI, Angular, Monaco, SSE, Live Preview |
+| `prompt-to-react` | Prompt-to-React | Prompt-to-React Code Generation · Ascendion | `Co-built · front end and backend` | 4 | `React` ▸ code from prompts; `UI + backend` ▸ my contribution | React, Code Generation |
+| `execution-engine` | Execution Engine | Prompt-Driven Execution Engine · Ascendion | `Co-built` | 5 | `RAG` ▸ context grounding; `ReAct` ▸ reasoning loop | LLM Agent Orchestration, RAG, ReAct |
 
-All 5 Work files set `constraints` **and** `tradeoffs` (10 ledger entries). **None** sets `diagram` or
+No Work file sets `constraints` or `tradeoffs` (no work entries in the ledger). **None** sets `diagram` or
 `diagramAlt`, so `case-study-depth.test.ts`'s diagram assertions (`:12-36`) are currently vacuous.
-Every Work body follows the same H2 shape — `## Problem`, `## Approach`, `## Impact` — closed by a
+Every Work body opens with `## Context`, lists the contribution where one is described, and closes with a
 `> **Contribution:** …` blockquote that restates the register in prose
-(e.g. `content/work/aava-code.mdx:31`). The `make new-work` scaffold does **not** follow this shape
+(e.g. `content/work/aava-code.mdx:27`). No Work item sets `constraints`/`tradeoffs`. The `make new-work` scaffold uses its own shape
 (it emits `## What I Built`, no `constraints`/`tradeoffs`).
 
-### Project — 18 files, `content/projects/*.mdx`
+### Project — 20 files, `content/projects/*.mdx`
 
 | slug | name | group | repo | commits | pinned / pinRank | featured | order | dateCreated · license | tagline |
 |---|---|---|---|---|---|---|---|---|---|
@@ -247,16 +249,18 @@ Every Work body follows the same H2 shape — `## Problem`, `## Approach`, `## I
 | `anvilry` | Anvilry | Tooling & Lab | `github.com/sairam0424/anvilry` | 865 | true / 3 | false | 10 | 2026-06-12 · — | Portfolio with four switchable views and a read-only MCP server over one MDX source |
 | `daily-dose` | Daily Dose | Tooling & Lab | `github.com/sairam0424/daily-dose` | 179 | false / — | false | 17 | 2026-09-02 · Apache-2.0 | AI-curated daily tech digest: four sources, one batched Bedrock call, per-run cost ledger |
 | `nh-deck` | nh-deck | Tooling & Lab | `github.com/sairam0424/nh-deck` | 58 | false / — | false | 18 | 2026-09-02 · Apache-2.0 | Local-first CLI that turns one Markdown file into a presentable slide deck |
+| `boldiary` | BolDiary | Tooling & Lab | `github.com/sairam0424/boldiary/tree/9d9dca4` | 319 | false / — | **true** | 9.1 | 2026-11-28 · Apache-2.0 | Spoken Hindi home visits become records an ASHA reviews and confirms; offline once built |
+| `kaan` | Kaan | Tooling & Lab | `github.com/sairam0424/kaan-machine-health` | 108 | false / — | false | 9.2 | 2026-12-15 · Apache-2.0 | Offline Android app that compares a machine's vibration and sound with its own normal |
 
-The first nine rows are the original projects that remain, in their old file order, and the last nine were added in v3.16.0, so the `order`
-column does not ascend down the table. **`order`:** every project sets its own value, unique 1 to 18 (the v3.15.0 card set had
-ties at 5, 6 and 7, which `src/lib/content.test.ts:78` now rules out). **`featured`:** eight projects, which are exactly the
-orders 1 to 8: `kelvran`, `toolwarrant`, `cost-guard-mcp`, `prompt-lift`, `ratecap`, `trelix`, `tombstone`, `mindforge`.
+The first nine rows are the original projects that remain, in their old file order, and the next nine were added in v3.16.0 and the last two (`boldiary`, `kaan`) on 2026-12-24, so the `order`
+column does not ascend down the table. **`order`:** every project sets its own value, unique, 1 to 18 plus 9.1 (`boldiary`) and 9.2 (`kaan`) (the v3.15.0 card set had
+ties at 5, 6 and 7, which `src/lib/content.test.ts:78` now rules out). **`featured`:** nine projects, which are orders 1 to 8
+(`kelvran`, `toolwarrant`, `cost-guard-mcp`, `prompt-lift`, `ratecap`, `trelix`, `tombstone`, `mindforge`) and `boldiary` (9.1).
 **`pinned` / `pinRank`:** six projects, unique ranks 1 to 6 that mirror the real GitHub pins (1 `trelix`, 2 `tombstone`,
-3 `anvilry`, 4 `mindforge`, 5 `ag-bash`, 6 `commandvault`); the other 12 are `pinned: false` with no `pinRank`, so the
+3 `anvilry`, 4 `mindforge`, 5 `ag-bash`, 6 `commandvault`); the other 14 are `pinned: false` with no `pinRank`, so the
 "rank 1..6" comment above `pinnedProjects` in `src/lib/content.ts:35` now holds. `allProjects` and `pinnedProjects` sort with plain
 numeric comparators (`src/lib/content.ts:19-22` and `:36-38`), which are deterministic now that nothing ties.
-**Private:** `graph-forge` and `agent-forge` carry `visibility: private` (marked in the repo column); the other 16 are public.
+**Private:** `graph-forge` and `agent-forge` carry `visibility: private` (marked in the repo column); the other 18 are public.
 
 Every project sets `commits`; the
 corpus builder still guards the optional field with `p.commits ? \` · ${p.commits} commits\` : ""` (`src/lib/corpus.ts:26-28`).
@@ -344,10 +348,10 @@ after their notes), and `readingTime` differs for `inkforge` (note 14, article 1
 
 ### 1. Game-model node IDs → content slugs
 
-`src/lib/game-model.ts:36-67` (`NODE_CONTENT`) maps **23** hero-graph node IDs to
-`{ kind, slug }` pairs, covering all 5 Work slugs and all 18 Project slugs — a total bijection
+`src/lib/game-model.ts:36-69` (`NODE_CONTENT`) maps **25** hero-graph node IDs to
+`{ kind, slug }` pairs, covering all 5 Work slugs and all 20 Project slugs — a total bijection
 with `content/work` + `content/projects`. The node list itself is `graphNodes` in
-`src/lib/graph-data.ts:18-92` (23 entries). `resolveNode()` (`src/lib/game-model.ts:79-88`) looks
+`src/lib/graph-data.ts:18-94` (25 entries). `resolveNode()` (`src/lib/game-model.ts:81-90`) looks
 the slug up via `getWork`/`getProject`, returning `null` when absent, and `hrefFor()`
 (`:91-93`) returns the Velite-derived `item.url`.
 
@@ -358,16 +362,16 @@ also recorded in the `CLAUDE.md` "Testing Notes" section):
 |---|---|---|---|
 | `aava` | `aava-code` | work | `src/lib/game-model.ts:39` |
 
-Every other node id equals its slug exactly (22 of the 23 `NODE_CONTENT` entries are identity mappings). The docblock at
+Every other node id equals its slug exactly (24 of the 25 `NODE_CONTENT` entries are identity mappings). The docblock at
 `src/lib/game-model.ts:28-29` states the single remaining mismatch ("`aava`→`aava-code` (work), the only one left") without a
-count, unlike the 23 entries that `graphNodes`
-(`src/lib/graph-data.ts:18-92`) and `NODE_CONTENT` (`src/lib/game-model.ts:36-67`) each hold. The
+count, unlike the 25 entries that `graphNodes`
+(`src/lib/graph-data.ts:18-94`) and `NODE_CONTENT` (`src/lib/game-model.ts:36-69`) each hold. The
 bijection is guarded at build time by `src/lib/game-model.test.ts` (build-chained through
 `vitest run` in the `build` script; `ARCHITECTURE.md` "Bijection guard"): forward coverage (`:22`,
 `:27`), slug exists in Velite (`:34`), reverse coverage — every content item has a node (`:42`),
 count equality (`:55`), canonical hrefs (`:60`), quest-group no-loss/no-dup (`:66`), plus an
 anti-fabrication block (`:72`) asserting dossier facts trace to real `work.metrics` values. v3.16.0 adds
-`src/lib/graph-data.test.ts` for the layout of the 23 nodes: unique ids, every node inside the visible box, a minimum on-screen
+`src/lib/graph-data.test.ts` for the layout of the 25 nodes: unique ids, every node inside the visible box, a minimum on-screen
 separation so labels do not overprint, and edge sanity (edges join existing nodes, no duplicates, no unconnected node).
 
 `aava-code` is also hard-referenced outside the graph: `src/lib/agent-trace.ts:61` and `:75`
@@ -411,13 +415,13 @@ after the low-priority cards were removed, with an `npx tsx` read of `buildCorpu
   `w.metrics` as `value label`, and `url: BASE + w.url`. All 5 Work items.
 - `projects[]` (`:58-66`): `name`, `description: p.tagline`, `keywords: p.tech`,
   `url: repoLink(p) ?? BASE + p.url` (a private repository points at its portfolio page, not at a 404),
-  `entity: BASE + p.url`. All 18 Project items.
+  `entity: BASE + p.url`. All 20 Project items.
 - `education` is deliberately omitted (`src/lib/resume-json.ts:69` — "no data; we don't
   fabricate it"). Notes and Articles are not in the résumé JSON.
 
 The printed `/resume` page (`src/app/resume/page.tsx`) does **not** import `@/lib/content`
 directly (verified by grep) — it is tab/PDF-driven; `register` reaches recruiters through
-`resume-json.ts` and through the `/work` pages (`src/app/work/page.tsx:53`,
+`resume-json.ts` and through the `/work` pages (`src/app/work/page.tsx:52`,
 `src/app/work/[slug]/page.tsx:70`, and the OG image at
 `src/app/work/[slug]/opengraph-image.tsx:26`).
 
@@ -425,23 +429,23 @@ directly (verified by grep) — it is tab/PDF-driven; `register` reaches recruit
 
 - **Featured work** — `src/components/home/featured-work.tsx:3` imports `allWork` and maps it
   in full at `:12`. There is no `featured` flag on the Work schema, so **all 5 Work case studies
-  render**, in `order` (pensieve, aava-code, wireframe-generator, prompt-to-react,
+  render**, in `order` (aava-code, ai-process-engine, wireframe-generator, prompt-to-react,
   execution-engine).
 - **Featured projects** — `src/components/home/featured-projects.tsx:3` imports `allProjects` (the CTA count) and
   `featuredProjects`, defined as `allProjects.filter((p) => p.featured)`
-  (`src/lib/content.ts:24`). That resolves to **8** projects: `kelvran`, `toolwarrant`,
-  `cost-guard-mcp`, `prompt-lift`, `ratecap`, `trelix`, `tombstone`, `mindforge` (order-sorted,
-  orders 1 to 8). The 10 non-featured projects are `tracehub-mcp`, `anvilry`, `agent-forge`,
+  (`src/lib/content.ts:24`). That resolves to **9** projects: `kelvran`, `toolwarrant`,
+  `cost-guard-mcp`, `prompt-lift`, `ratecap`, `trelix`, `tombstone`, `mindforge`, `boldiary` (order-sorted,
+  orders 1 to 8 and 9.1). The 11 non-featured projects are `tracehub-mcp`, `anvilry`, `agent-forge`,
   `graph-forge`, `inkforge`, `contextos`, `ag-bash`, `commandvault`,
-  `daily-dose` and `nh-deck`. The "View all N projects" link derives from the
-  collection (`allProjects.length`, 18) instead of a literal.
+  `daily-dose`, `nh-deck` and `kaan`. The "View all N projects" link derives from the
+  collection (`allProjects.length`, 20) instead of a literal.
 - `pinnedProjects` (`src/lib/content.ts:36-38`) is the separate GitHub-pin-mirroring list:
   6 projects have `pinned: true` with a `pinRank` (1 `trelix`, 2 `tombstone`, 3 `anvilry`,
-  4 `mindforge`, 5 `ag-bash`, 6 `commandvault`); the other 12 are excluded.
-  `src/lib/github.ts:32-52` (`REPO_ALLOWLIST`, 19 entries) is a third, independent list
+  4 `mindforge`, 5 `ag-bash`, 6 `commandvault`); the other 14 are excluded.
+  `src/lib/github.ts:32-54` (`REPO_ALLOWLIST`, 21 entries) is a third, independent list
   keyed on **GitHub repo names** (not slugs; a repo outside the profile owner is written
   `owner/name`: `kelvran/gateway`, `mcpsmiths/cost-guard-mcp`, `mcpsmiths/tracehub-mcp`) — it
-  covers all 18 content projects and adds `Thunderboard-Labs`, which has no
+  covers all 20 content projects and adds `Thunderboard-Labs`, which has no
   content file.
 
 ### 5. Notes gating and Article `linkedNote` → Note slug
@@ -510,7 +514,7 @@ the native-inline render path is never reached.
 `allDecisions: LedgerEntry[]` (`:65`) with zero duplication: every project's `decisions[]`
 (`:23-34`, id `project:<slug>:<i>`, `href` = the project URL) plus each Work item's populated
 `constraints` and `tradeoffs` (`:36-63`, id `work:<slug>:constraints|tradeoffs`, titled
-"Constraints"/"Tradeoffs", empty `tags`). Today that is 63 project entries + 10 work entries = 73
+"Constraints"/"Tradeoffs", empty `tags`). Today that is 71 project entries and no work entries (no work item sets either field), 71 in total
 (`DECISION_COUNTS`, `:72-76`); `decisionsByTag(tag)` is at `:67`. Consumers: the `/decisions` page
 (`src/app/decisions/page.tsx:7`), the MCP `list_decisions` tool (`src/lib/mcp-tools.ts:354-377`,
 registered at `src/app/api/mcp/[transport]/route.ts:127`, documented at `src/app/mcp/page.tsx:62`).
@@ -552,7 +556,7 @@ content (`:44`), valid Classic deep-links (`:75`), unique ids (`:83`), matching 
   - `mdx: { gfm: true }` (`:191`) — GitHub-flavoured markdown for all four collections,
     including the `.md` Inkforge notes.
   - Each collection's `.transform()` is the only place `url` is created; nothing else in the repo
-    constructs `/work/<slug>` or `/projects/<slug>` by hand (`src/lib/game-model.ts:92` returns
+    constructs `/work/<slug>` or `/projects/<slug>` by hand (`src/lib/game-model.ts:94` returns
     `resolved.item.url` and comments as much), apart from the canonical-URL literals in the two
     `generateMetadata` functions (`src/app/projects/[slug]/page.tsx:39`, `src/app/work/[slug]/page.tsx:26`).
 - **Gotchas / invariants:**
@@ -577,8 +581,8 @@ content (`:44`), valid Classic deep-links (`:75`), unique ids (`:83`), matching 
     (default `SOURCE=native`, `URL=`) scaffolds (`externalUrl: ""`, `draft: true`) until that line is
     removed or filled.
   - `s.number()` on `commits`/`wordCount`/`readingTime` means these are numbers in YAML, not
-    strings; `metrics[].value` is the reverse — an `s.string()` (`:92`) so `"1.5h → 15m"` and
-    `"65% → 85%"` are legal. The `make new-note` scaffold writes `wordCount: 0` / `readingTime: 0`
+    strings; `metrics[].value` is the reverse — an `s.string()` (`:92`) so `"Top 500"` and
+    `"SSE"` are legal. The `make new-note` scaffold writes `wordCount: 0` / `readingTime: 0`
     placeholders, and `new-project` omits `commits`, `dateCreated`, `license`, `relatedArticles`,
     `decisions` and `pinRank`.
 
@@ -654,7 +658,7 @@ content (`:44`), valid Classic deep-links (`:75`), unique ids (`:83`), matching 
 - `velite.config.ts`
 - `content/work/aava-code.mdx`
 - `content/work/execution-engine.mdx`
-- `content/work/pensieve.mdx`
+- `content/work/ai-process-engine.mdx`
 - `content/work/prompt-to-react.mdx`
 - `content/work/wireframe-generator.mdx`
 - `content/projects/ag-bash.mdx`

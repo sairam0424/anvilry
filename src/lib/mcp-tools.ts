@@ -60,7 +60,7 @@ const projectSlugSchema = {
   slug: z.string().describe("project slug, e.g. mindforge"),
 };
 const workSlugSchema = {
-  slug: z.string().describe("work slug, e.g. pensieve"),
+  slug: z.string().describe("work slug, e.g. aava-code"),
 };
 const searchSchema = {
   query: z
@@ -380,7 +380,7 @@ const contentTypeSchema = {
   type: z
     .enum(CONTENT_TYPES)
     .describe("Kind of content item to fetch: work, project, article or note."),
-  slug: z.string().describe("content slug, e.g. 'pensieve' or 'mindforge'"),
+  slug: z.string().describe("content slug, e.g. 'aava-code' or 'mindforge'"),
 };
 
 /** Wrap a tool result as MCP content + structuredContent; mark not-found as an error.

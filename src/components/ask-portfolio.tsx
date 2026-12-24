@@ -26,7 +26,7 @@ const SUGGESTED = [
   "What did you build at Ascendion?",
   "Tell me about MindForge.",
   "What's your strongest backend project?",
-  "What are you looking for?",
+  "What are you working on now?",
 ];
 
 /**
@@ -164,7 +164,7 @@ function AskPortfolioWidget() {
                   <div className="space-y-3">
                     <p className="text-sm text-fg-muted">
                       Hi! 👋 I&apos;m an AI assistant. Ask me anything about
-                      Sairam&apos;s work, projects, or what he&apos;s looking for.
+                      Sairam&apos;s work, projects, or what he&apos;s building.
                     </p>
                     <div className="flex flex-col gap-2">
                       {SUGGESTED.map((s) => (

@@ -45,8 +45,8 @@ describe("eval cron scoring", () => {
   // Carries an expected keyword of each of the 10 non-injection pairs, so a scored answer passes them all.
   const ANSWER =
     "Sairam is a GenAI Backend Engineer at Ascendion. He uses Python, TypeScript and Go; " +
-    "Pensieve runs in production for users; MindForge is a Claude framework. " +
-    "AAVA Code reached 3K daily users; Agent-Forge is a self-improving agent framework. " +
+    "trelix is a code retrieval engine; MindForge is a Claude framework. " +
+    "AAVA Code is an agent for VS Code; Agent-Forge is a self-improving agent framework. " +
     "Email: sairamugge. Open-source projects are on GitHub.";
   const FRAME = `${TRACE_DELIMITER}{"model":"global.anthropic.claude-sonnet-5-5","fellBack":false}`;
 

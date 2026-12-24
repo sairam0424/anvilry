@@ -52,7 +52,7 @@ export function authorPerson() {
 }
 
 // Machine-readable "open to work" signal — derived from the owner-authored now.focus
-// (no new field invented). When Sairam is hired, removing the "open to new roles" line
+// (no new field invented). When Sairam is hired, removing the "open to roles" line
 // from personal.ts automatically drops the schema signal. Invisible to humans; lets
 // recruiter tooling / search surface the availability.
 const isOpenToWork = now.focus.some((f) => /open to (new )?roles?/i.test(f));
@@ -86,7 +86,7 @@ export function PersonJsonLd() {
     ],
     knowsAbout: skills.flatMap((s) => s.items),
     ...(isOpenToWork && {
-      seeks: { "@type": "Demand", name: "GenAI & Backend Engineering roles" },
+      seeks: { "@type": "Demand", name: "Backend & GenAI engineering roles" },
     }),
   };
   return (
@@ -321,18 +321,10 @@ export function FaqJsonLd() {
       },
       {
         "@type": "Question",
-        name: "Is Sairam open to new roles?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes — actively looking for Backend, GenAI, and Full-Stack engineering roles. Remote or Hyderabad, India.",
-        },
-      },
-      {
-        "@type": "Question",
         name: "What has Sairam built in production?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Pensieve (multi-agent LLM orchestration engine, 2K+ daily users), AAVA Code (AI coding plugin for VS Code, 3K+ daily users), Execution Engine (prompt-driven artifact generation, 65%→85% first-pass acceptance), Wireframe Generator (GenAI UI prototyping, 500+ daily users), and Prompt-to-React (code generation, 2K+ developers).",
+          text: "AAVA Code (an AI coding assistant for VS Code), an AI process-orchestration engine, a GenAI wireframe generator, prompt-to-React code generation and a prompt-driven execution engine, each as part of a team at Ascendion. Open-source projects are listed at /projects.",
         },
       },
       {
@@ -348,7 +340,7 @@ export function FaqJsonLd() {
         name: "What open-source projects has Sairam built?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "MindForge (agentic Claude Code framework, 1193+ commits), Agent-Forge (self-improving agent infrastructure), ContextOS (AI agent intelligence layer), Graph-Forge (code intelligence platform), and others. See https://anvilry.vercel.app/projects.",
+          text: "MindForge (agentic Claude Code framework), trelix (offline code intelligence engine), Kelvran (self-hosted LLM gateway), ContextOS (AI agent intelligence layer), Tombstone (production intelligence for feature flags), and others. See https://anvilry.vercel.app/projects.",
         },
       },
     ],

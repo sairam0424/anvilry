@@ -3,13 +3,13 @@ kind: doc
 title: Cross-cutting subsystem maps (part 1 of 2)
 domain: [content]
 status: current
-version: v3.19.0
+version: v3.20.0
 ---
 
 # Cross-cutting subsystem maps — part 1 of 2
 
-> Part of the Anvilry v3.19.0 codebase index. Master entry point: [docs/index/README.md](./README.md)
-> **Baseline:** describes Anvilry v3.19.0 (`package.json` 3.19.0), i.e. `main` at a929932 plus thirty post-a929932 changes in all (all released: (26) and (27) in v3.17.0, the twenty-eighth in v3.18.0, the v3.18.1 patch on top of them (the zod 4 security fix and the Search Console ownership tag), and (29) and (30) in v3.19.0), those that touch these subsystems described by behaviour, starting with five fixes — notes are
+> Part of the Anvilry v3.20.0 codebase index. Master entry point: [docs/index/README.md](./README.md)
+> **Baseline:** describes Anvilry v3.20.0 (`package.json` 3.20.0), i.e. `main` at a929932 plus thirty post-a929932 changes in all (all released: (26) and (27) in v3.17.0, the twenty-eighth in v3.18.0, the v3.18.1 patch on top of them (the zod 4 security fix and the Search Console ownership tag), and (29) and (30) in v3.19.0), those that touch these subsystems described by behaviour, starting with five fixes — notes are
 > hidden at the data layer when `NOTES_ENABLED` is off (the default of a default build and of GitHub CI; the Vercel build environment has it on (observed, not in the repository; see 10 UNVERIFIED)); rate limiting has per-class buckets (`chat` / `voice` /
 > `beacon`) with an eval-cron bypass, built on `src/lib/cron-auth.ts`; admin auth goes through the shared
 > `isAdminAuthorized` (`src/proxy.ts`, `requireAdmin`, the telemetry page); overlay voice entry points are gated
@@ -103,13 +103,13 @@ carries the list). The `/decisions` page reads only `decisions.ts`.
 
 | # | File | Exact role in the flow |
 |---|---|---|
-| 1 | `content/**/*.{md,mdx}` | Authored frontmatter + MDX body. 5 work, 18 projects (16 public, 2 private), 7 notes, 15 articles. |
+| 1 | `content/**/*.{md,mdx}` | Authored frontmatter + MDX body. 5 work, 20 projects (18 public, 2 private), 7 notes, 15 articles. |
 | 2 | `velite.config.ts:45-79,82-103,109-133,141-166` | The four Zod collections (project · work · note · article); registered at `:181-190`. Each ends in a `.transform()` that is the **only** place `url` is created (`:78,102,132,165`). Projects also carry `decisions: s.array(decision).default([])` (`:70`, shape at `:39-43`). |
 | 3 | `velite.config.ts:168-192` | Output layout: `root: "content"`, data → `.velite`, assets → `public/static` (base `/static/`), `clean: false` (`:179`), `mdx: { gfm: true }` (`:191`). |
 | 4 | `.velite/*.json` + `index.d.ts` | Generated, gitignored. Every Article file is frontmatter-only (empty body); every Note body is compiled MDX. Since v3.16.0 it holds eight JSON files: the four metadata collections (`projects`, `work`, `notes`, `articles`) plus `projectBodies`, `workBodies`, `noteBodies` and `articleBodies` (`{ slug, body }` records), read only by `src/lib/content-bodies.ts`. |
 | 5 | `src/lib/content.ts:19,21-22,26-33,36-38,40-45,54-55,60-69,72-77,83-93` | Copies before sorting (`[...raw]`), `byOrder` ascending. `publishedNotes` (`:60-62`, drafts dropped, newest-first by **ISO string compare**) is read only by the `/notes` route files; every other consumer reads `allNotes` (`:66`), which is `[]` unless `NOTES_ENABLED` — so hiding notes happens **at the data layer**, not per surface. `allArticles` (`:90-93`) drops drafts and, while notes are dark, any article whose only destination is a note (`isNoteOnlyArticle`, `:83-84`). Drafts are excluded here so nothing downstream re-checks `draft`. |
-| 6 | `src/lib/game-model.ts:36-67` | `NODE_CONTENT`: 23 graph-node ids → `{kind, slug}`. `resolveNode()` (`:79-88`) returns `null` on a miss; `questNodes` `flatMap`s nulls away (`:113-126`). |
-| 7 | `src/lib/graph-data.ts:18-92` | Hand-authored 23 nodes + 24 edges (`graphEdges` `:94-128`) + `kindColor` (`:130-135`). No `Math.random` — build output is stable (`:1-6`); the docblock defers the node count to `graphNodes` instead of hardcoding it (`:3`). |
+| 6 | `src/lib/game-model.ts:36-69` | `NODE_CONTENT`: 25 graph-node ids → `{kind, slug}`. `resolveNode()` (`:81-90`) returns `null` on a miss; `questNodes` `flatMap`s nulls away (`:115-128`). |
+| 7 | `src/lib/graph-data.ts:18-94` | Hand-authored 25 nodes + 25 edges (`graphEdges` `:96-131`) + `kindColor` (`:133-138`). No `Math.random` — build output is stable (`:1-6`); the docblock defers the node count to `graphNodes` instead of hardcoding it (`:3`). |
 | 8 | `src/lib/corpus.ts:13-96` | The whole chatbot grounding document as one markdown string: work, projects, skills, achievements, optional personal + testimonials sections, and the `## Writing` notes section (`:75-77`) — which is omitted when `allNotes` is empty (notes dark). Never reads articles. |
 | 9 | `src/lib/llms-txt.ts:24-164` | `/llms.txt`. Dedupes articles through `groupArticles` (`:43`), truncates summaries (100/80 chars, `:52,63`), emits a `## Markdown Versions` block (`:145-163`) whose notes list is `(none yet)` while notes are dark and which ends with a "Pages" list of the `.md` URL of each page twin that exists (`:161-162`). Since the agent-readiness change it also emits a `## When to use this site` section (what the site answers and what it does not) and a `## How to read this site` section (the `Accept: text/markdown` and `.md` forms, `/index.md`, the résumé JSON, the MCP endpoint, `/openapi.json`, `/developers`, `/llms-full.txt`), takes its availability sentence from `profile.availability`, and links `/developers`, `/openapi.json`, `/contact` and `/privacy`. Since the API-policy change it also emits a `## Developer resources` block (`:97-109`; every line starts "Anvilry …": the documentation, the OpenAPI specification, the `/api/v1` base URL, the batch endpoint, the API catalog, the MCP server, authentication, versioning, rate limits, errors, SDK and CLI, the numbers read from `api-policy.ts`). |
 | 10 | `src/lib/resume-json.ts:12-72` | jsonresume.org v1.0.0 payload; prefixes `register` into each work summary (`:54`) and stamps `meta.canonical` (`resume-json.ts:70`). |
@@ -159,7 +159,7 @@ article and note pages; the ten MCP tool responses; the gamified view's `questNo
 | Failure | Mechanism |
 |---|---|
 | Module resolution error in vitest and next build | `.velite/` absent (fresh clone, after `pnpm clean`, or CI without `pnpm content`) — `src/lib/content.ts:14`. |
-| **Deploy blocked** — added a content file without a graph node, or vice versa | `src/lib/game-model.test.ts:22-40` (forward), `:42-53` (reverse), `:55-58` (`work + projects === nodes`). Current counts: 23 nodes = 5 work + 18 projects. |
+| **Deploy blocked** — added a content file without a graph node, or vice versa | `src/lib/game-model.test.ts:22-40` (forward), `:42-53` (reverse), `:55-58` (`work + projects === nodes`). Current counts: 25 nodes = 5 work + 20 projects. |
 | **Deploy blocked** — invented a dossier fact | `game-model.test.ts:73-100` requires every fact to be a verbatim real metric or a derived count. |
 | **Deploy blocked** — a decision entry with no source, or a source field with no entry | `src/lib/decisions.test.ts:16,31` (every populated `decisions[]` / `constraints` / `tradeoffs` has an entry), `:44` (every entry's title and body trace to real content), `:88` (counts line up). `src/lib/case-study-depth.test.ts:38,55` rejects placeholder prose in those fields. |
 | Velite drops *every* existing record at once, and the deploy then breaks at `vitest run` | A newly-**required** field on Work/Project. Velite runs non-strict (no `--strict` in any script): it logs `error Required <field>` per file, emits an empty collection and still exits 0, so the failure surfaces in `vitest run` (e.g. `game-model.test.ts`), not at the Velite step. This is why the hiring-depth fields at `velite.config.ts:97-100` are `.optional()` and `decisions` (`:70`) is `.default([])`. |
@@ -687,7 +687,7 @@ returned before.
 | `list_decisions` | `decisionsTagSchema` `:354-361` (optional `tag`, an exact, case-sensitive match) | `listDecisionsData()` `:365-377` — maps `allDecisions` from `src/lib/decisions.ts` to `{sourceKind, sourceName, title, body, tags, url}` | n/a — an unknown tag returns `[]` |
 
 Each filter parameter states its own matching rule in its description (exact or substring, and the case rule), and
-`mcp-tools.test.ts:426-474` classifies every parameter of every tool as a filter or not, so a new one cannot skip stating it.
+`mcp-tools.test.ts:433-481` classifies every parameter of every tool as a filter or not, so a new one cannot skip stating it.
 An empty `group` or `tech` is rejected by the schema (`minLength` 1); a `group` of only spaces gets the not-found result with the valid
 groups, a `tech` of only spaces applies no filter, and an empty `tag` returns every decision (`route.test.ts:341-391`).
 
@@ -696,7 +696,7 @@ Registration sites: `route.ts:26, 37, 49, 59, 71, 81, 92, 103, 115, 127` (`list_
 (`src/app/api/mcp/[transport]/route.ts:18`), `CLAUDE.md` (its MCP Server section and Key Files table) says 10 in both places, the hand-written
 `TOOLS` table on `/mcp` lists all ten rows (`src/app/mcp/page.tsx:45-65`), and `src/lib/mcp-tools.ts` exports
 ten `*Data` functions. History: the server grew 7 → 9 at v3.0.0
-(`CHANGELOG.md:1476-1477`) and `/mcp` was brought back in line in v3.5.0 (`CHANGELOG.md:1141-1143`); the tenth
+(`CHANGELOG.md:1493-1494`) and `/mcp` was brought back in line in v3.5.0 (`CHANGELOG.md:1158-1160`); the tenth
 tool has **no CHANGELOG entry** yet, and the typed parameters are in `[3.18.0]`.
 
 ### Participating files, in flow order
@@ -709,7 +709,7 @@ tool has **no CHANGELOG entry** yet, and the typed parameters are in `[3.18.0]`.
 | 4 | `src/lib/profile.ts` | Identity, skills, achievements, `resumeVariants`. |
 | 5 | `src/lib/decisions.ts` | Source of `list_decisions` (`allDecisions`, project `decisions[]` + work `constraints`/`tradeoffs`). |
 | 6 | `src/app/mcp/page.tsx` | Human-readable docs; `ENDPOINT` constant at `:11`; the `TOOLS` table (`:45-65`) is a hand-maintained list of names and one-line descriptions, but it is **enforced** rather than trusted — the comment at `:42-44` points at `src/app/mcp/tools-documented.test.ts`, which set-equality-checks it against the route's `registerTool` calls. The parameters under each row are **not** hand-written: `describeParams` (`:93-112`) converts the tool's `TOOL_INPUT_SHAPES` entry with the SDK's own JSON-Schema converter, so the page says what `tools/list` says. |
-| 7 | `src/lib/llms-txt.ts` | Advertises the server to agents: publishes the working `${BASE}/api/mcp/mcp` (it used to publish the 404'd `/api/mcp/sse`, `CHANGELOG.md:1134-1137`). |
+| 7 | `src/lib/llms-txt.ts` | Advertises the server to agents: publishes the working `${BASE}/api/mcp/mcp` (it used to publish the 404'd `/api/mcp/sse`, `CHANGELOG.md:1151-1154`). |
 | 8 | `src/app/api/cron/health-check/route.ts:62` | Probes `/api/mcp/mcp` as a P2 check. The expected status is per-check (`expectedStatus`, `:107`, gated by `isExpectedStatus` at `:109`) and `mcp_get` expects **405**, not 200 (`src/lib/health-expectations.ts:30-32`). |
 
 ### Entry point
@@ -743,7 +743,7 @@ agent receives the list of valid options instead of a fabricated answer. Renamin
 not-found into a silent success. The same function guards a second contract: MCP requires
 `structuredContent` to be an object, and the SDK's runtime validation rejected the bare arrays the
 `list_*` / `search_*` tools return on every real call until they were wrapped as `{ items }` (`:395-397`,
-pinned by `mcp-tools.test.ts:125`); `content[0].text` keeps the raw array.
+pinned by `mcp-tools.test.ts:132`); `content[0].text` keeps the raw array.
 
 ### Failure modes
 
@@ -754,12 +754,12 @@ pinned by `mcp-tools.test.ts:125`); `content[0].text` keeps the raw array.
 | A JSON body that is not a message is labelled "parse error" | The library answers it 400 with `-32700` and a null id; the route recognises that (`isRejectedMessage`, `:221-225`) and an empty array's bare 202 (`isAcceptedEmptyBatch`, `:228-229`) and answers `-32600` with the request's id echoed when it has one (`:293-295`). `route-protocol.test.ts` pins both, and that the library's 404, 406 and 415 come first (`:285-311`). |
 | `tools/call` without a name gets `-32603` and the validator's raw issue list | `PARAMS_SCHEMAS` (`:195-199`) runs the library's own request schemas after it has answered; a miss becomes `-32602` with one sentence capped at 200 characters, and, in a single request, a `tools/call` whose name is not a key of `TOOL_INPUT_SHAPES` becomes `-32602` `Unknown tool: <name>` (`unknownToolProblem`, asked by `invalidParams`) (`paramsProblem` `:232-250`, `invalidParams` `:260-269`, applied at `:296-300`). The method lookup uses `Object.hasOwn`, so `__proto__` and `toString` are not treated as methods (`route-protocol.test.ts:221-230`). |
 | Every not-found reported as success | Renaming the `notFound` key in `mcp-tools.ts` (`:394`). |
-| Every array-returning tool errors | Passing a bare array as `structuredContent` instead of `{ items }` (`mcp-tools.ts:395-397`; `mcp-tools.test.ts:125`). |
+| Every array-returning tool errors | Passing a bare array as `structuredContent` instead of `{ items }` (`mcp-tools.ts:395-397`; `mcp-tools.test.ts:132`). |
 | `cacheComponents` build failure | Re-adding `export const runtime` (`route.ts:12-14`). |
 | `get_resume_variant` silently breaks | Renaming a `resumeVariants[].label` in `profile.ts` — `ROLE_TO_LABEL` (`mcp-tools.ts:29-35`) hardcodes the exact string `"Sairam Resume"` for the only role, `master`. Adding a role needs three edits (the `RESUME_ROLES` keyword, its exact label, the PDF in `public/resume/`) or it returns `notFound` (`:31-34`). `mcp-tools.test.ts:100` asserts every role resolves to a PDF that exists on disk. |
 | Tool list drifts from content | `mcp-tools.test.ts:58` asserts `list_projects`/`list_work` cover the whole content layer; `:111` covers `list_decisions`. |
 | A tool is registered with an inline schema, or without an entry in `TOOL_INPUT_SHAPES` | `src/app/mcp/tools-documented.test.ts:101-116` fails: it compares the registry's keys with the registered tools and checks that every registration reads `T.TOOL_INPUT_SHAPES.<its own name>`. |
-| Agents pointed at a dead endpoint | Publishing the legacy `/api/mcp/sse` path, which `disableSse: true` 404s. `src/lib/llms-txt.ts` used to do exactly that; it now advertises `${BASE}/api/mcp/mcp` (`CHANGELOG.md:1134-1137`), and `src/lib/llms-txt.test.ts:36` pins the live path and `:40` the absence of `/api/mcp/sse`. |
+| Agents pointed at a dead endpoint | Publishing the legacy `/api/mcp/sse` path, which `disableSse: true` 404s. `src/lib/llms-txt.ts` used to do exactly that; it now advertises `${BASE}/api/mcp/mcp` (`CHANGELOG.md:1151-1154`), and `src/lib/llms-txt.test.ts:36` pins the live path and `:40` the absence of `/api/mcp/sse`. |
 | `/mcp` docs drift | The tool names are hand-maintained in `src/app/mcp/page.tsx:45-65` but **guarded**: `src/app/mcp/tools-documented.test.ts:77,82,91` asserts the documented set equals the route's `registerTool` set, and `vitest run` is chained into `pnpm build`, so adding a tool without documenting it fails the build. The parameters are generated, and `src/app/mcp/page.dom.test.tsx` renders the real page and fails when a property of a schema is missing from a row. |
 | Health check flaps on MCP | The cron probes `GET /api/mcp/mcp`, which the route answers **405** itself (a stateless server), so `mcp_get` must expect 405 (`health-expectations.ts:30-32`); `health-expectations.test.ts:27,41` pins it and `:161,173` pin the installed `mcp-handler` behaviour it depends on. |
 
@@ -769,10 +769,10 @@ pinned by `mcp-tools.test.ts:125`); `content[0].text` keeps the raw array.
 `withTrace` — MCP traffic emits no `http.request` span and never appears on `/admin/telemetry`. Two indirect
 couplings: `NOTES_ENABLED` decides, through `allNotes`, whether `list_all_content` / `get_content_item` expose
 any note (`notes-dark.test.ts:55`); and the `@modelcontextprotocol/sdk` exact pin `1.32.0` (`package.json:29`), which no longer equals
-`mcp-handler@1.1.0`'s literal peer requirement `1.26.0` (`pnpm-lock.yaml:3715-3716`): a tolerated peer mismatch. Until the
+`mcp-handler@1.1.0`'s literal peer requirement `1.26.0` (`pnpm-lock.yaml:3739-3740`): a tolerated peer mismatch. Until the
 security batch the pin equalled the peer, and that was the direct cause of the `security_update_not_possible` Dependabot
-state that forced the `overrides` block — fourteen pins now (twelve before that batch added `proxy-addr` and
-`source-map-js`), which as of v3.5.0 live in `pnpm-workspace.yaml:18-47` (the last pin, `qs`, is `:47`), **not** in
+state that forced the `overrides` block — seventeen pins now (twelve before that batch added `proxy-addr` and
+`source-map-js`), which as of v3.5.0 live in `pnpm-workspace.yaml:18-52` (the last pin, `ws@8`, is `:52`), **not** in
 package.json's `pnpm` field (pnpm 11 stopped reading it).
 
 ---
@@ -868,7 +868,7 @@ A `[trace]` line in Vercel Runtime Logs (the declared source of truth), a member
 | Failure | Mechanism |
 |---|---|
 | Every error double-beacons | Renaming `DEDUPE_FLAG = "__anvilry_error_recently__"` in one of its three homes: `src/app/error.tsx:39`, `src/app/global-error.tsx:34`, `src/instrumentation-client.ts:65-71` (100 ms window). |
-| Rate-limit bypass via spoofed header | Taking the **first** `x-forwarded-for` segment instead of the last. All four copies take the last: `src/lib/rate-limit.ts:78`, `src/lib/telemetry/with-trace.ts:71`, `src/app/api/visit/route.ts:35` and, since the API-policy change, `src/lib/public-api-limit.ts:139` — the third was the odd one out (it took the leftmost segment and carried a comment asserting that was correct), and it was **fixed in v3.5.0** (`CHANGELOG.md:1166-1171`). It was never exploitable in production: the counter is flag-off by default, the handler returns early on absent Redis before `clientIp` (`src/app/api/visit/route.ts:26`) runs, and `x-vercel-forwarded-for` is checked first. Pinned two ways — `src/lib/telemetry/with-trace.test.ts:220-230` for the telemetry copy, and `src/lib/client-ip-consistency.test.ts:141` for every copy, which **discovers** `clientIp` bodies under `src/` rather than assuming a fixed list (`:102,119`) and rejects `.reverse().pop()` / `.slice(0,1).pop()` look-alikes (`:60-70`). |
+| Rate-limit bypass via spoofed header | Taking the **first** `x-forwarded-for` segment instead of the last. All four copies take the last: `src/lib/rate-limit.ts:78`, `src/lib/telemetry/with-trace.ts:71`, `src/app/api/visit/route.ts:35` and, since the API-policy change, `src/lib/public-api-limit.ts:139` — the third was the odd one out (it took the leftmost segment and carried a comment asserting that was correct), and it was **fixed in v3.5.0** (`CHANGELOG.md:1183-1188`). It was never exploitable in production: the counter is flag-off by default, the handler returns early on absent Redis before `clientIp` (`src/app/api/visit/route.ts:26`) runs, and `x-vercel-forwarded-for` is checked first. Pinned two ways — `src/lib/telemetry/with-trace.test.ts:220-230` for the telemetry copy, and `src/lib/client-ip-consistency.test.ts:141` for every copy, which **discovers** `clientIp` bodies under `src/` rather than assuming a fixed list (`:102,119`) and rejects `.reverse().pop()` / `.slice(0,1).pop()` look-alikes (`:60-70`). |
 | Secrets in the trace log | A producer emitting without `redact()` first — `emit` does none (`emit.ts:30-35`). `src/app/api/error/route.test.ts:294-331` pins redact-before-emit. `componentStack` is deliberately **not** redacted (React-internal, `api/error/route.ts:148-166`). |
 | Retention stops trimming | The trim is piggybacked on writes **and** sampled: it runs only when `event.ts % 20 === 0` (`emit.ts:54,85-87`), so a kind that stops receiving events is never trimmed again, and even a busy kind is trimmed on ~5% of writes (each cheap `ZADD` is unconditional; the `ZREMRANGEBYSCORE` is what was cut to spare Upstash's command quota). |
 | Telemetry failure becomes request failure | Removing a `.catch()` from either Redis promise, or awaiting `emit` (it returns `void` by design, `emit.ts:25-35,56`). |

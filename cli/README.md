@@ -36,7 +36,7 @@ Output is pretty-printed JSON on stdout. Errors go to stderr and never mix with 
 | Command | What it does | Example |
 | --- | --- | --- |
 | `anvilry profile` | The owner's profile, links, skills and achievements. | `anvilry profile` |
-| `anvilry work [slug]` | List the production case studies, or show one. | `anvilry work pensieve` |
+| `anvilry work [slug]` | List the production case studies, or show one. | `anvilry work aava-code` |
 | `anvilry projects [slug]` | List the projects, or show one. | `anvilry projects trelix` |
 | `anvilry articles [slug]` | List the published articles, or show one. | `anvilry articles` |
 | `anvilry notes [slug]` | List the published engineering notes, or show one. Empty while the site keeps notes switched off. | `anvilry notes` |
@@ -104,7 +104,7 @@ On code 2 stderr holds the machine-readable error code, the message and the hint
 
 ```text
 anvilry: not_found (HTTP 404): No project with this slug exists in the projects collection.
-hint: Valid slugs: kelvran, toolwarrant, cost-guard-mcp, prompt-lift, ratecap, trelix, tombstone, mindforge, tracehub-mcp, anvilry, agent-forge, graph-forge, inkforge, contextos, ag-bash, commandvault, daily-dose, nh-deck.
+hint: Valid slugs: kelvran, toolwarrant, cost-guard-mcp, prompt-lift, ratecap, trelix, tombstone, mindforge, tracehub-mcp, boldiary, kaan, anvilry, agent-forge, graph-forge, inkforge, contextos, ag-bash, commandvault, daily-dose, nh-deck.
 ```
 
 ## Rate limits

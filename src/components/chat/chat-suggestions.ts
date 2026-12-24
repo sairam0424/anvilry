@@ -1,15 +1,15 @@
 /**
  * Recruiter chip-rail prompts — the one-tap fast paths a hiring manager actually
- * wants (strongest backend project / GenAI work / impact / what he's looking for).
+ * wants (strongest backend project / GenAI work / contributions / what he's building).
  * These map to questions the corpus can answer from verified content, so the
  * answers stay grounded. Persistent (always offered) so the strongest-work and
- * impact answers are literally one tap from the empty state.
+ * contribution answers are literally one tap from the empty state.
  */
 export const RECRUITER_CHIPS: string[] = [
   "What's your strongest backend project?",
   "Tell me about your GenAI / multi-agent work.",
-  "What's your impact — real metrics?",
-  "What are you looking for in a role?",
+  "What have you contributed at Ascendion?",
+  "What are you working on now?",
 ];
 
 /** Secondary starters surfaced only in the empty state, below the recruiter chips. */

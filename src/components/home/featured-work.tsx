@@ -4,7 +4,7 @@ import { allWork } from "@/lib/content";
 import { Section } from "@/components/ui/section";
 import { Reveal } from "@/components/ui/reveal";
 
-/** Flagship production work — Pensieve + AAVA Code, honest register + real metrics. */
+/** Flagship production work at Ascendion, with the honest contribution register. */
 export function FeaturedWork() {
   return (
     <Section id="work" label="// production work @ Ascendion" title="Flagship systems I helped build">

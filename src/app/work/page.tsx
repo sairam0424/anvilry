@@ -12,7 +12,7 @@ import { Reveal } from "@/components/ui/reveal";
 // regenerated page would be byte-identical until the next deploy. It is fully static.
 // (Contrast src/app/projects/page.tsx, which awaits a live GitHub fetch and does need cacheLife.)
 
-const description = `Production systems built by ${profile.name} at ${profile.company} — multi-agent LLM orchestration, AI coding tools, and GenAI platforms with real metrics.`;
+const description = `Work by ${profile.name} at ${profile.company}: multi-agent LLM orchestration, an AI coding assistant and GenAI app generators.`;
 
 export const metadata: Metadata = {
   title: "Work",
@@ -36,8 +36,7 @@ export default function WorkPage() {
       >
         <Reveal>
           <p className="max-w-2xl text-fg-muted">
-            Production systems shipping to thousands of users daily. Every
-            metric is real and defensible; the register is honest —
+            Work I&apos;ve contributed to at Ascendion. The register is honest —
             &quot;co-built&quot; means exactly that.
           </p>
         </Reveal>

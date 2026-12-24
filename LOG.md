@@ -28,6 +28,12 @@ awk '/^## 20/{p=/^## 2026-06/} p' LOG.md
 
 ---
 
+## 2026-12-24 · v3.20.0: public pages rewritten around contributions, plus BolDiary and Kaan · #release #docs
+What: v3.20.0, a minor on v3.19.0, ships the public profile rewrite, the two hackathon project pages, the one-page résumé download and three dependency updates for security advisories (#394). `package.json` becomes 3.20.0 and the CHANGELOG `[Unreleased]` section becomes `[3.20.0] — 2026-12-24`; the release commits change only the version string and the docs.
+Refs: [CHANGELOG](CHANGELOG.md) `[3.20.0]` (new), [CLAUDE.md](CLAUDE.md), [docs/index](docs/index/README.md) (updated); PR #394.
+
+---
+
 ## 2026-12-24 · BolDiary and Kaan added as projects · #content
 What: two hackathon builds get full pages (decisions, measured figures, limits), graph nodes and names beside their placings; 20 projects. BolDiary is the ninth featured card.
 Refs: [CHANGELOG](CHANGELOG.md) (updated), `content/projects/{boldiary,kaan}.mdx` (new), branch fix/public-profile-claims.

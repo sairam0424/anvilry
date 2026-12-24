@@ -12,7 +12,7 @@ import { Reveal } from "@/components/ui/reveal";
 // regenerated page would be byte-identical until the next deploy. It is fully static.
 // (Contrast src/app/projects/page.tsx, which awaits a live GitHub fetch and does need cacheLife.)
 
-const description = `Work by ${profile.name} at ${profile.company}: multi-agent LLM orchestration, an AI coding assistant and GenAI front ends.`;
+const description = `Work by ${profile.name} at ${profile.company}: multi-agent LLM orchestration, an AI coding assistant and GenAI app generators.`;
 
 export const metadata: Metadata = {
   title: "Work",

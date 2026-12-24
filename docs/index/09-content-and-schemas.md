@@ -216,8 +216,8 @@ contribution-attribution source.
 |---|---|---|---|---|---|---|
 | `aava-code` | AAVA Code | AI Coding Assistant for VS Code · Ascendion | `Co-built · extended the agent loop and backend` | 1 | `Agent loop` ▸ multi-agent, Python/FastAPI; `Memory` ▸ user-approved updates; `Evals` ▸ engine and A/B harness | Python, FastAPI, Multi-Agent, VS Code, Agent Memory, Evals |
 | `ai-process-engine` | AI process engine | Multi-Agent LLM Workflows · Ascendion | `Co-built` | 2 | `Routing` ▸ across LLMs; `Kafka` ▸ streaming and retries; `Cost` ▸ tracking and tests | Python, LLM Orchestration, Multi-Agent, Kafka |
-| `wireframe-generator` | Wireframe Generator | GenAI Wireframe Generator · Ascendion | `Co-built · front end` | 3 | `Canvas` ▸ pan and zoom; `Editor` ▸ Monaco with live preview; `SSE` ▸ streaming with reconnect | GenAI, Angular, Monaco, SSE, Live Preview |
-| `prompt-to-react` | Prompt-to-React | Prompt-to-React Code Generation · Ascendion | `Co-built · front end` | 4 | `React` ▸ code from prompts; `Front end` ▸ my contribution | React, Code Generation |
+| `wireframe-generator` | Wireframe Generator | GenAI Wireframe Generator · Ascendion | `Co-built · front end and backend` | 3 | `Canvas` ▸ pan and zoom; `Editor` ▸ Monaco with live preview; `SSE` ▸ streaming with reconnect | GenAI, Angular, Monaco, SSE, Live Preview |
+| `prompt-to-react` | Prompt-to-React | Prompt-to-React Code Generation · Ascendion | `Co-built · front end and backend` | 4 | `React` ▸ code from prompts; `UI + backend` ▸ my contribution | React, Code Generation |
 | `execution-engine` | Execution Engine | Prompt-Driven Execution Engine · Ascendion | `Co-built` | 5 | `RAG` ▸ context grounding; `ReAct` ▸ reasoning loop | LLM Agent Orchestration, RAG, ReAct |
 
 No Work file sets `constraints` or `tradeoffs` (no work entries in the ledger). **None** sets `diagram` or

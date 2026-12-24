@@ -124,7 +124,7 @@ export function buildWorkMarkdown(): string {
   });
   const header = `# Systems I helped build
 
-> Work by ${profile.name} at ${profile.company}: multi-agent LLM orchestration, an AI coding assistant and GenAI front ends. The register is honest, and "co-built" means exactly that.
+> Work by ${profile.name} at ${profile.company}: multi-agent LLM orchestration, an AI coding assistant and GenAI app generators. The register is honest, and "co-built" means exactly that.
 `;
   const reasoning = `See the reasoning behind these systems in ${pageAndTwinLinks("Decisions", "/decisions")}.\n`;
   return joinParts([header, ...items, reasoning, twinFooter("/work")]);
